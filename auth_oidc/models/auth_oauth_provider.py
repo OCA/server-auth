@@ -7,7 +7,7 @@ import secrets
 
 import requests
 
-from odoo import fields, models, tools
+from odoo import api, fields, models
 
 try:
     from jose import jwt
@@ -48,7 +48,7 @@ class AuthOauthProvider(models.Model):
     jwks_uri = fields.Char(string="JWKS URL", help="Required for OpenID Connect.")
     end_session_endpoint = fields.Char(string="End Session URL")
 
-    @tools.ormcache("self.jwks_uri", "kid")
+    @api.ormcache("self.jwks_uri", "kid")
     def _get_keys(self, kid):
         r = requests.get(self.jwks_uri, timeout=10)
         r.raise_for_status()
@@ -95,7 +95,7 @@ class AuthOauthProvider(models.Model):
                 values = jwt.decode(
                     id_token,
                     key,
-                    algorithms=["RS256", "ES256", "ES384", "HS256"],
+                    algorithms=["RS256", "ES256", "ES384"],
                     audience=self.client_id,
                     access_token=access_token,
                 )

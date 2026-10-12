@@ -4,7 +4,6 @@
 import contextlib
 import json
 import logging
-import secrets
 from urllib.parse import parse_qs, urlparse
 
 import responses
@@ -12,7 +11,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec, rsa
 from jose import jwt
 from jose.exceptions import JWTError
-from jose.utils import base64url_encode, long_to_base64
+from jose.utils import long_to_base64
 
 import odoo
 from odoo.exceptions import AccessDenied
@@ -55,15 +54,6 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
             cls.es384_key_public_pem,
             cls.es384_key_public_jwk,
         ) = cls._generate_ec_key(curve=ec.SECP384R1())
-
-        cls.hs256_key = secrets.token_bytes(32)
-        cls.hs256_jwk = {
-            "kty": "oct",
-            "use": "sig",
-            "alg": "HS256",
-            "kid": "hs256-key",
-            "k": base64url_encode(cls.hs256_key).decode("utf-8"),
-        }
 
     @staticmethod
     def _generate_rsa_key():
@@ -145,7 +135,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
         # disable existing providers except our test provider
         self.env["auth.oauth.provider"].search(
             [("client_id", "!=", "auth_oidc-test")]
-        ).write(dict(enabled=False))
+        ).write({"enabled": False})
         with MockRequest(self.env):
             providers = OpenIDLogin().list_providers()
             self.assertEqual(len(providers), 1)
@@ -196,10 +186,6 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
             elif algorithm == "ES384":
                 private_key = self.es384_key_pem
                 public_key_pem = self.es384_key_public_pem
-            elif algorithm == "HS256":
-                private_key = self.hs256_key
-                # For HS256, we don't use public_key_pem as it's a symmetric key
-                public_key_pem = None
         else:
             # For asymmetric algorithms, public_key_pem is needed
             public_key_pem = public_key or private_key
@@ -220,10 +206,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
 
         # Handle the keys parameter based on the algorithm
         if keys is None:
-            if algorithm == "HS256":
-                # For HS256, we use the JWK directly
-                keys = [self.hs256_jwk]
-            elif algorithm == "ES256":
+            if algorithm == "ES256":
                 # For ES256, we use the JWK directly
                 keys = [self.es256_key_public_jwk]
             elif algorithm == "ES384":
@@ -250,7 +233,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
 
         params = {"state": json.dumps({})}
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 params,
             )
@@ -269,7 +252,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
 
         params = {"state": json.dumps({})}
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 params,
             )
@@ -287,7 +270,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
 
         params = {"state": json.dumps({})}
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 params,
             )
@@ -352,12 +335,15 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
             keys=[],
         )
 
-        with self.assertRaises(AccessDenied), MockRequest(self.env):
-            with self.assertLogs(level=logging.ERROR) as logs:
-                self.env["res.users"].auth_oauth(
-                    self.provider_rec.id,
-                    {"state": json.dumps({})},
-                )
+        with (
+            self.assertRaises(AccessDenied),
+            MockRequest(self.env),
+            self.assertLogs(level=logging.ERROR) as logs,
+        ):
+            self.env["res.users"].auth_oauth(
+                self.provider_rec.id,
+                {"state": json.dumps({})},
+            )
         self.assertEqual(len(logs.records), 1)
         self.assertEqual(logs.records[0].levelno, logging.ERROR)
         self.assertEqual(
@@ -381,7 +367,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
         )
 
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 {"state": json.dumps({})},
             )
@@ -402,7 +388,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
         )
 
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 {"state": json.dumps({})},
             )
@@ -423,7 +409,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
         )
 
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 {"state": json.dumps({})},
             )
@@ -442,7 +428,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
         )
 
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 {"state": json.dumps({})},
             )
@@ -462,7 +448,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
         )
 
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 {"state": json.dumps({})},
             )
@@ -482,29 +468,9 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
         )
 
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 {"state": json.dumps({})},
             )
         self.assertEqual(token, "es384token")
-        self.assertEqual(login, user.login)
-
-    @responses.activate
-    def test_login_with_hs256_algorithm(self):
-        """Test that login works with HS256 algorithm"""
-        user = self._prepare_login_test_user()
-
-        self._prepare_login_test_responses(
-            id_token_body={"user_id": user.login},
-            id_token_headers={"kid": self.hs256_jwk["kid"]},
-            algorithm="HS256",
-            access_token="hs256token",
-        )
-
-        with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
-                self.provider_rec.id,
-                {"state": json.dumps({})},
-            )
-        self.assertEqual(token, "hs256token")
         self.assertEqual(login, user.login)
