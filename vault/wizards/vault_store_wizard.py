@@ -12,10 +12,9 @@ class VaultStoreWizard(models.TransientModel):
     _name = "vault.store.wizard"
     _description = "Wizard store a shared secret in a vault"
 
-    vault_id = fields.Many2one("vault", "Vault", required=True)
+    vault_id = fields.Many2one("vault", required=True)
     entry_id = fields.Many2one(
         "vault.entry",
-        "Entry",
         domain="[('vault_id', '=', vault_id)]",
         required=True,
     )

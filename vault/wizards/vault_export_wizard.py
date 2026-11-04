@@ -14,7 +14,7 @@ class ExportWizard(models.TransientModel):
     _name = "vault.export.wizard"
     _description = "Export wizard for vaults"
 
-    vault_id = fields.Many2one("vault", "Vault")
+    vault_id = fields.Many2one("vault")
     entry_id = fields.Many2one(
         "vault.entry", "Entries", domain="[('vault_id', '=', vault_id)]"
     )

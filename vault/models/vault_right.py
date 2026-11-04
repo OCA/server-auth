@@ -12,7 +12,6 @@ class VaultRight(models.Model):
 
     vault_id = fields.Many2one(
         "vault",
-        "Vault",
         readonly=True,
         required=True,
         ondelete="cascade",
@@ -20,7 +19,6 @@ class VaultRight(models.Model):
     master_key = fields.Char(related="vault_id.master_key", readonly=True, store=False)
     user_id = fields.Many2one(
         "res.users",
-        "User",
         domain=[("keys", "!=", False)],
         required=True,
     )
