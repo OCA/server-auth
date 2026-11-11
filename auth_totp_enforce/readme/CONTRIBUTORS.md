@@ -1,2 +1,4 @@
 - ForgeFlow S.L. \<<contact@forgeflow.com>\>
   - Laura Cazorla \<<laura.cazorla@forgeflow.com>\>
+- [Nagarro](https://www.nagarro.com):
+  - Sara Zambrano \<<shirashirodriguez@gmail.com>\>
