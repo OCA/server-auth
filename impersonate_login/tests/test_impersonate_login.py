@@ -373,3 +373,42 @@ class TestImpersonateLogin(HttpCase):
             "You cannot impersonate users with "
             "'Administration: Settings' access rights.",
         )
+
+    def test_09_limit_access_to_admin_through_implied_group(self):
+        """The restriction also applies to a user who gets the
+        'Administration: Settings' access rights through another group"""
+        self.env["ir.config_parameter"].sudo().set_param(
+            "impersonate_login.restrict_impersonate_admin_settings", True
+        )
+        admin_settings_group = self.env.ref("base.group_system")
+        super_group = self.env["res.groups"].create(
+            {
+                "name": "Super Administrators",
+                "implied_ids": [fields.Command.link(admin_settings_group.id)],
+            }
+        )
+        implied_admin = (
+            self.env["res.users"]
+            .with_context(no_reset_password=True)
+            .create(
+                {
+                    "name": "Implied Admin",
+                    "login": "impersonate_implied_admin",
+                    "password": "Implied!2345",
+                    "group_ids": [fields.Command.set([super_group.id])],
+                }
+            )
+        )
+        self.assertNotIn(admin_settings_group, implied_admin.group_ids)
+        self.assertIn(admin_settings_group, implied_admin.all_group_ids)
+
+        self.authenticate(user="admin", password="admin")
+        with mute_logger("odoo.http"):
+            data = self._impersonate_user(implied_admin)
+        self.assertEqual(
+            data["error"]["data"]["message"],
+            "You cannot impersonate users with "
+            "'Administration: Settings' access rights.",
+        )
+        data = self._get_session_info()
+        self.assertEqual(data["result"]["uid"], self.admin_user.id)
