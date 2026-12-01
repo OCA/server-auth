@@ -1,11 +1,12 @@
 # Copyright 2023 Onestein (<https://www.onestein.eu>)
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html).
 
-from datetime import datetime, timedelta
+from datetime import timedelta
 from unittest import mock
 
-from odoo import http
+from odoo import fields
 from odoo.exceptions import UserError, ValidationError
+from odoo.http.session import session_store
 from odoo.modules.registry import Registry
 from odoo.tests.common import HOST, HttpCase, Opener, get_db_name, new_test_user, tagged
 
@@ -23,18 +24,18 @@ class TestPasswordSecurityLogin(HttpCase):
 
     def login(self, username, password):
         """Log in with provided credentials."""
-        self.session = http.root.session_store.new()
+        self.session = session_store().new()
         self.opener = Opener(self)
         self.opener.cookies.set("session_id", self.session.sid, domain=HOST, path="/")
 
-        with mock.patch("odoo.http.db_filter") as db_filter:
+        with mock.patch("odoo.http.router.db_filter") as db_filter:
             db_filter.side_effect = lambda dbs, host=None: [get_db_name()]
             res_post = self.url_open(
                 "/web/login",
                 data={
                     "login": username,
                     "password": password,
-                    "csrf_token": http.Request.csrf_token(self),
+                    "csrf_token": self.csrf_token(),
                 },
             )
         res_post.raise_for_status()
@@ -81,13 +82,13 @@ class TestPasswordSecurityLogin(HttpCase):
         """It should expire password if necessary"""
 
         # Make password expired
-        three_days_ago = datetime.now() - timedelta(days=3)
+        three_days_ago = fields.Datetime.now() - timedelta(days=3)
 
         with Registry(get_db_name()).cursor() as cr:
             env = self.env(cr)
             user = env["res.users"].search([("login", "=", self.username)])
             user.password_write_date = three_days_ago
-            self.env["ir.config_parameter"].sudo().set_param(
+            self.env["ir.config_parameter"].sudo().set_int(
                 "password_security.expiration_days", 1
             )
 
@@ -108,13 +109,13 @@ class TestPasswordSecurityLogin(HttpCase):
         self.assertEqual(response.status_code, 200)
 
         # Make password expired while still logged in
-        three_days_ago = datetime.now() - timedelta(days=3)
+        three_days_ago = fields.Datetime.now() - timedelta(days=3)
 
         with Registry(get_db_name()).cursor() as cr:
             env = self.env(cr)
             user = env["res.users"].search([("login", "=", self.username)])
             user.password_write_date = three_days_ago
-            self.env["ir.config_parameter"].sudo().set_param(
+            self.env["ir.config_parameter"].sudo().set_int(
                 "password_security.expiration_days", 1
             )
 
@@ -175,8 +176,8 @@ class TestPasswordSecurityLogin(HttpCase):
             # user.login_date` only reaches login_date when user.tz is truthy.
             user.tz = tz
             # Expire the password so that web_login() bounces to the reset page
-            user.password_write_date = datetime.now() - timedelta(days=3)
-            env["ir.config_parameter"].sudo().set_param(
+            user.password_write_date = fields.Datetime.now() - timedelta(days=3)
+            env["ir.config_parameter"].sudo().set_int(
                 "password_security.expiration_days", 1
             )
             # A previous login, backdated so the stale and the fresh
@@ -187,7 +188,7 @@ class TestPasswordSecurityLogin(HttpCase):
             # move it, and it cannot be passed in the create values either
             # since LOG_ACCESS_COLUMNS are dropped from them. Patch the cursor
             # clock around the create instead.
-            two_days_ago = datetime.now() - timedelta(days=2)
+            two_days_ago = fields.Datetime.now() - timedelta(days=2)
             with mock.patch.object(type(cr), "now", return_value=two_days_ago):
                 # sudo() keeps env.uid, so create_uid is still the user,
                 # while granting the admin-only create on res.users.log.
@@ -197,21 +198,21 @@ class TestPasswordSecurityLogin(HttpCase):
                 log.create_date, two_days_ago, delta=timedelta(minutes=1)
             )
 
-        self.session = http.root.session_store.new()
+        self.session = session_store().new()
         self.opener = Opener(self)
         self.opener.cookies.set("session_id", self.session.sid, domain=HOST, path="/")
         # Only a real browser sends this cookie, which is why the rest of the
         # suite never reaches the faulty branch.
         self.opener.cookies.set("tz", tz, domain=HOST, path="/")
 
-        with mock.patch("odoo.http.db_filter") as db_filter:
+        with mock.patch("odoo.http.router.db_filter") as db_filter:
             db_filter.side_effect = lambda dbs, host=None: [get_db_name()]
             response = self.url_open(
                 "/web/login",
                 data={
                     "login": self.username,
                     "password": self.passwd,
-                    "csrf_token": http.Request.csrf_token(self),
+                    "csrf_token": self.csrf_token(),
                 },
             )
         response.raise_for_status()
