@@ -97,8 +97,8 @@ msgid ""
 "when enabling/disabling this option)."
 msgstr ""
 "Se selezionata, quando un utente viene archiviato/disattivato, la stessa "
-"modifica viene propagata alla sua chiave API correlata. Non è retroattivo ("
-"non viene fatto nulla quando si abilita/disabilita questa opzione)."
+"modifica viene propagata alla sua chiave API correlata. Non è retroattivo "
+"(non viene fatto nulla quando si abilita/disabilita questa opzione)."
 
 #. module: auth_api_key
 #: model:ir.model.fields,field_description:auth_api_key.field_auth_api_key__key
@@ -119,6 +119,12 @@ msgstr "Ultimo aggiornamento il"
 #: model:ir.model.fields,field_description:auth_api_key.field_auth_api_key__name
 msgid "Name"
 msgstr "Nome"
+
+#. module: auth_api_key
+#. odoo-python
+#: code:addons/auth_api_key/models/auth_api_key.py:0
+msgid "The API key is not allowed"
+msgstr ""
 
 #. module: auth_api_key
 #: model:ir.model.fields,help:auth_api_key.field_auth_api_key__key
