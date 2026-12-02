@@ -2,18 +2,18 @@
 # Copyright 2021 ACSONE SA/NV <https://acsone.eu>
 # License: AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
 
+import base64
 import logging
 import secrets
 
 import requests
 
-from odoo import fields, models, tools
+from odoo import api, fields, models, tools
 
 try:
-    from jose import jwt
-    from jose.exceptions import JWSError, JWTError
+    import jwt
 except ImportError:
-    logging.getLogger(__name__).debug("jose library not installed")
+    logging.getLogger(__name__).debug("pyjwt library not installed")
 
 
 class AuthOauthProvider(models.Model):
@@ -83,24 +83,70 @@ class AuthOauthProvider(models.Model):
             # https://openid.net/specs/openid-connect-core-1_0.html#rfc.section.10.1
             # If there are multiple keys in the referenced JWK Set document, a kid
             # value MUST be provided in the JOSE Header.
-            raise JWTError(
+            raise jwt.InvalidTokenError(
                 "OpenID Connect requires kid to be set if there is more"
                 " than one key in the JWKS"
             )
+        algorithms = ["RS256"]
+        alg = jwt.get_unverified_header(id_token).get("alg")
         error = None
         # we accept multiple keys with the same kid in case a key gets rotated.
         for key in keys:
+            if alg not in algorithms:
+                error = jwt.InvalidAlgorithmError(
+                    "The specified alg value is not allowed"
+                )
+                continue
+            # like python-jose, a key that cannot be loaded stops the login
+            public_key = jwt.PyJWK(key, algorithm=alg).key
             try:
                 values = jwt.decode(
                     id_token,
-                    key,
-                    algorithms=["RS256"],
+                    public_key,
+                    algorithms=algorithms,
                     audience=self.client_id,
-                    access_token=access_token,
+                    # like python-jose: optional aud, no clock check on iat
+                    options={
+                        "verify_aud": "aud" in self._unverified_claims(id_token),
+                        "verify_iat": False,
+                    },
                 )
+                self._validate_iat(values)
+                self._validate_at_hash(values, access_token, alg)
                 return values
-            except (JWTError, JWSError) as e:
+            except jwt.PyJWTError as e:
                 error = e
         if error:
             raise error
         return {}
+
+    @api.model
+    def _unverified_claims(self, id_token):
+        return jwt.decode(id_token, options={"verify_signature": False})
+
+    @api.model
+    def _validate_iat(self, values):
+        if "iat" not in values:
+            return
+        try:
+            int(values["iat"])
+        except (TypeError, ValueError, OverflowError):
+            raise jwt.InvalidIssuedAtError(
+                "Issued At claim (iat) must be an integer."
+            ) from None
+
+    @api.model
+    def _validate_at_hash(self, values, access_token, alg):
+        # https://openid.net/specs/openid-connect-core-1_0.html#CodeIDToken
+        if "at_hash" not in values:
+            return
+        if not access_token:
+            raise jwt.InvalidTokenError(
+                "No access_token provided to compare against at_hash claim."
+            )
+        digest = jwt.get_algorithm_by_name(alg).compute_hash_digest(
+            access_token.encode("utf-8")
+        )
+        at_hash = base64.urlsafe_b64encode(digest[: len(digest) // 2]).rstrip(b"=")
+        if values["at_hash"] != at_hash.decode("ascii"):
+            raise jwt.InvalidTokenError("at_hash claim does not match access_token.")
