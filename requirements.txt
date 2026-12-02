@@ -1,4 +1,4 @@
 # generated from manifests external_dependencies
+pyjwt
 pysaml2
-python-jose
 responses
