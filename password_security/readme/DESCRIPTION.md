@@ -9,3 +9,5 @@ It contains features such as
 - Password minimum number of uppercase letters
 - Password minimum number of numbers
 - Password minimum number of special characters
+- Optionally reject common passwords, and passwords based on the user's
+  login, email, name, phone number, company or database name
