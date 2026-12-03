@@ -67,6 +67,8 @@ class OAuthServerMixin(AuthMethodsMixin):
         # off at installation; the tests turn them off again where needed
         params.set_param("auth_oauth_server.dcr_enabled", True)
         params.set_param("auth_oauth_server.cimd_enabled", True)
+        # from any domain, whatever the database lists
+        params.set_param("auth_oauth_server.cimd_trusted_domains", False)
         cls.resource = env["oauth.server.resource"].create(
             {"name": "Test API", "path": "/test_api", "scopes": "read write"}
         )
