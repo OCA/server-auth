@@ -9,10 +9,12 @@
     "maintainers": ["kobros-tech"],
     "website": "https://github.com/OCA/server-auth",
     "summary": """
-    Adds Authorization Code Flow support to OAuth2 (e.g., GitHub)
+    OAuth2 Authorization Code flow for providers without OpenID Connect
+    (e.g. GitHub)
     """,
     "depends": ["auth_oauth", "auth_oidc"],
     "data": [
+        "views/auth_oauth_provider.xml",
         "data/auth_oauth_data.xml",
     ],
 }
