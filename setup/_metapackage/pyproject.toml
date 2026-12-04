@@ -1,0 +1,11 @@
+[project]
+name = "odoo-addons-oca-server-auth"
+version = "20.0.20261204.0"
+dependencies = [
+    "odoo-addon-impersonate_login==20.0.*",
+]
+classifiers=[
+    "Programming Language :: Python",
+    "Framework :: Odoo",
+    "Framework :: Odoo :: 20.0",
+]
