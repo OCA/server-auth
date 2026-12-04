@@ -28,45 +28,53 @@ Authentication OAuth2 Code Flow
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-This module provides a high-security implementation of the OAuth2
-Authorization Code Flow for Odoo 18. It serves as the essential bridge
-for modern identity providers (like GitHub) that have deprecated the
-insecure Implicit Flow.
+This module adds an **OAuth2 (Authorization Code Flow)** option to OAuth
+providers, for providers that do not implement OpenID Connect and
+therefore return no ID token (for example GitHub).
 
-The Security Problem: Why Implicit Flow is Risky
-------------------------------------------------
+This module depends on ``auth_oauth`` and ``auth_oidc``, and on nothing
+else. ``auth_oidc`` owns the provider's *Auth Flow* selection and the
+*Client Secret*, *Token URL* and *Token Map* fields, which this module
+extends rather than redeclares: declaring a second ``flow`` field would
+replace the OpenID Connect options of ``auth_oidc``. It does not depend
+on ``auth_oauth_multi_token`` or any other optional authentication
+addon.
 
-Standard Odoo and many older modules rely on the OAuth2 Implicit Flow.
-In this flow, the access_token is sent directly to the user's browser in
-the URL fragment
+How it relates to ``auth_oidc``:
 
-- Leakage: Tokens are visible in browser history, server logs, and can
-  be intercepted by malicious browser extensions.
+- **OAuth2 (Authorization Code Flow)** (this module,
+  ``access_token_code``): Odoo exchanges the authorization code for an
+  access token on the server, reads the user's profile from the
+  *Userinfo URL* and signs the user in through the standard Odoo OAuth
+  sign-up/sign-in process. No ID token is validated. If the provider
+  returns one anyway, it is ignored.
+- **OpenID Connect (authorization code flow)** (``auth_oidc``,
+  ``id_token_code``): unchanged. Use it for OpenID Connect providers
+  such as Keycloak or Azure AD; it validates the ID token.
 
-- Exposure: Sensitive credentials "touch" the client side, increasing
-  the attack surface.
+What the new flow does, and what it does not do:
 
-Authorization Code Flow
------------------------
+- The login link uses ``response_type=code``, so the access token is
+  never exposed in the browser URL.
+- Each login attempt gets its own ``state`` nonce, stored in the
+  server-side session of the browser that started it. The callback is
+  rejected if the nonce is unknown, already used, or issued for another
+  provider.
+- Optionally (enabled by default), each attempt also gets its own PKCE
+  S256 verifier, kept in the same server-side session and sent with the
+  token request. The provider-level ``code_verifier`` field of
+  ``auth_oidc`` is not used by this flow.
+- The token endpoint client authentication method is configurable per
+  provider (HTTP Basic, secret in the request body, or none).
+- The access token is sent to the user information endpoint in an
+  ``Authorization: Bearer`` header. This is only done for providers
+  using this flow; the global ``auth_oauth.authorization_header`` system
+  parameter is not modified and other providers keep their behavior.
+- If the profile has no email, an optional *Email URL* can be queried to
+  find the primary verified address.
 
-This module implements the Authorization Code Flow (access_token_code),
-which is the industry standard for secure web applications.
-
-- Server-to-Server: The access_token is exchanged in a secure backend
-  POST request between Odoo and the Provider.
-
-- Invisible Tokens: Sensitive tokens never appear in the browser URL or
-  history.
-
-- PKCE Ready: Supports Proof Key for Code Exchange (PKCE) to prevent
-  authorization code injection attacks.
-
-Key Value for Developers
-
-- Hybrid Support: Works in harmony with the OCA auth_oidc module. It
-  acts as a pre-processor for the token handshake, allowing strict OIDC
-  providers (Keycloak/Cognito) and standard OAuth2 providers (GitHub) to
-  coexist on the same login page.
+The flow requires the user's browser to send the same Odoo session
+cookie to the callback as it used on the login page.
 
 **Table of contents**
 
@@ -76,18 +84,106 @@ Key Value for Developers
 Configuration
 =============
 
-Automatic System Parameters
----------------------------
+Create or edit an OAuth provider (Settings > Users & Companies > OAuth
+Providers) and choose the flow **OAuth2 (Authorization Code Flow)**.
 
-Upon installation, this module automatically configures the following
-system parameter:
++-------------------------------+--------------------------------------+
+| Field                         | Meaning                              |
++===============================+======================================+
+| Client ID / Client Secret     | From your OAuth application at the   |
+|                               | provider.                            |
++-------------------------------+--------------------------------------+
+| Authorization URL             | Provider's authorization endpoint.   |
++-------------------------------+--------------------------------------+
+| Token URL                     | Endpoint where the code is exchanged |
+|                               | for a token.                         |
++-------------------------------+--------------------------------------+
+| Userinfo URL                  | Returns the profile as JSON; must    |
+|                               | contain an ``id``, ``sub`` or        |
+|                               | ``user_id`` (or map one with the     |
+|                               | Token Map, e.g. ``uid:user_id``).    |
++-------------------------------+--------------------------------------+
+| Scope                         | Scopes to request.                   |
++-------------------------------+--------------------------------------+
+| Token endpoint authentication | *HTTP Basic*, *Client ID and secret  |
+|                               | in request body* or *None*. Use what |
+|                               | your provider documents.             |
++-------------------------------+--------------------------------------+
+| Use PKCE                      | Send a per-attempt S256 PKCE         |
+|                               | challenge. Disable only for a        |
+|                               | provider that does not support PKCE. |
++-------------------------------+--------------------------------------+
+| Email URL                     | Optional. See below.                 |
++-------------------------------+--------------------------------------+
 
-- auth_oauth.authorization_header: Set to 1.
+The redirect URI to register at the provider is
+``<your Odoo URL>/auth_oauth/signin``.
 
-Purpose: This forces Odoo to send the access_token in the HTTP
-Authorization Header (Bearer ) rather than as a query parameter in the
-URL. GitHub and most modern providers have deprecated URL-based tokens
-for security reasons.
+The *Userinfo URL* is the only identity source of this flow. The *Data
+URL* of Odoo core providers is not used.
+
+Email lookup
+------------
+
+Some providers omit the email from the profile when it is private. If
+*Email URL* is set and the profile has no email, Odoo calls it with the
+same access token and expects a JSON list of objects with ``email``,
+``primary`` and ``verified``. The primary address is used if it is
+verified; otherwise another verified address is used; unverified
+addresses are never used. Private addresses are fine. If the request
+fails or nothing suitable is returned, the login continues without an
+email.
+
+When no email is available, the provider's ``login`` value (e.g. the
+GitHub username) is used as the Odoo login for newly created users and
+the email field is left empty. Odoo's sign-up normally copies the login
+into the email field; for this flow the module reverts that, in
+``signup()``, only for users created by an OAuth2 (Authorization Code
+Flow) provider. When the user was invited and the invitation partner
+already has an email, that address is kept. Other providers keep Odoo's
+default behavior.
+
+GitHub
+------
+
+A disabled **GitHub** provider is installed. Set the Client ID and
+Client Secret of your GitHub OAuth App, then enable it. It is configured
+with:
+
+- Scope ``read:user user:email`` (``user:email`` is needed to read
+  private email addresses; users do not have to make their email public)
+- Userinfo URL ``https://api.github.com/user``
+- Email URL ``https://api.github.com/user/emails``
+- Token endpoint authentication: *Client ID and secret in request body*
+
+PKCE is enabled by default. GitHub supports it for OAuth Apps and GitHub
+Apps (``code_challenge``, ``code_challenge_method=S256``,
+``code_verifier``), see the `GitHub changelog of
+2025-07-14 <https://github.blog/changelog/2025-07-14-pkce-support-for-oauth-and-github-app-authentication/>`__.
+
+Usage
+=====
+
+- Enable the provider; a button appears on the Odoo login page.
+- On first login, a user is created (subject to the database's sign-up
+  settings) and bound to the provider account through its user id. Later
+  logins match on that id, not on email or login.
+- A newly created user whose login (for example a GitHub username)
+  already belongs to another Odoo user is denied.
+- Combined with ``auth_oauth_multi_token``: users already linked to the
+  provider account can log in, and each login is recorded as an
+  additional token. That addon only signs in OAuth identities that
+  already exist, for every provider, so a first-time login through this
+  flow is refused while it is installed.
+
+Known issues / Roadmap
+======================
+
+- OpenID Connect providers must use the ``id_token_code`` flow of
+  ``auth_oidc``; this flow does not validate ID tokens.
+- The *Data URL* field of Odoo core is not supported by this flow.
+- ``auth_oidc`` keeps one static ``code_verifier`` per provider; this
+  module does not change that for the OpenID Connect flows.
 
 Bug Tracker
 ===========

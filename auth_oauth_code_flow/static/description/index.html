@@ -370,64 +370,189 @@ ul.auto-toc {
 !! source digest: sha256:0c077780615f5637f5a0ca6fffd40821033f390b2d1b6969eabbdb1550546e4e
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 <p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/licence-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/server-auth/tree/18.0/auth_oauth_code_flow"><img alt="OCA/server-auth" src="https://img.shields.io/badge/github-OCA%2Fserver--auth-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/server-auth-18-0/server-auth-18-0-auth_oauth_code_flow"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/server-auth&amp;target_branch=18.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
-<p>This module provides a high-security implementation of the OAuth2
-Authorization Code Flow for Odoo 18. It serves as the essential bridge
-for modern identity providers (like GitHub) that have deprecated the
-insecure Implicit Flow.</p>
-<div class="section" id="the-security-problem-why-implicit-flow-is-risky">
-<h1>The Security Problem: Why Implicit Flow is Risky</h1>
-<p>Standard Odoo and many older modules rely on the OAuth2 Implicit Flow.
-In this flow, the access_token is sent directly to the user’s browser in
-the URL fragment</p>
+<p>This module adds an <strong>OAuth2 (Authorization Code Flow)</strong> option to OAuth
+providers, for providers that do not implement OpenID Connect and
+therefore return no ID token (for example GitHub).</p>
+<p>This module depends on <tt class="docutils literal">auth_oauth</tt> and <tt class="docutils literal">auth_oidc</tt>, and on nothing
+else. <tt class="docutils literal">auth_oidc</tt> owns the provider’s <em>Auth Flow</em> selection and the
+<em>Client Secret</em>, <em>Token URL</em> and <em>Token Map</em> fields, which this module
+extends rather than redeclares: declaring a second <tt class="docutils literal">flow</tt> field would
+replace the OpenID Connect options of <tt class="docutils literal">auth_oidc</tt>. It does not depend
+on <tt class="docutils literal">auth_oauth_multi_token</tt> or any other optional authentication
+addon.</p>
+<p>How it relates to <tt class="docutils literal">auth_oidc</tt>:</p>
 <ul class="simple">
-<li>Leakage: Tokens are visible in browser history, server logs, and can
-be intercepted by malicious browser extensions.</li>
-<li>Exposure: Sensitive credentials “touch” the client side, increasing
-the attack surface.</li>
+<li><strong>OAuth2 (Authorization Code Flow)</strong> (this module,
+<tt class="docutils literal">access_token_code</tt>): Odoo exchanges the authorization code for an
+access token on the server, reads the user’s profile from the
+<em>Userinfo URL</em> and signs the user in through the standard Odoo OAuth
+sign-up/sign-in process. No ID token is validated. If the provider
+returns one anyway, it is ignored.</li>
+<li><strong>OpenID Connect (authorization code flow)</strong> (<tt class="docutils literal">auth_oidc</tt>,
+<tt class="docutils literal">id_token_code</tt>): unchanged. Use it for OpenID Connect providers
+such as Keycloak or Azure AD; it validates the ID token.</li>
 </ul>
-</div>
-<div class="section" id="authorization-code-flow">
-<h1>Authorization Code Flow</h1>
-<p>This module implements the Authorization Code Flow (access_token_code),
-which is the industry standard for secure web applications.</p>
+<p>What the new flow does, and what it does not do:</p>
 <ul class="simple">
-<li>Server-to-Server: The access_token is exchanged in a secure backend
-POST request between Odoo and the Provider.</li>
-<li>Invisible Tokens: Sensitive tokens never appear in the browser URL or
-history.</li>
-<li>PKCE Ready: Supports Proof Key for Code Exchange (PKCE) to prevent
-authorization code injection attacks.</li>
+<li>The login link uses <tt class="docutils literal">response_type=code</tt>, so the access token is
+never exposed in the browser URL.</li>
+<li>Each login attempt gets its own <tt class="docutils literal">state</tt> nonce, stored in the
+server-side session of the browser that started it. The callback is
+rejected if the nonce is unknown, already used, or issued for another
+provider.</li>
+<li>Optionally (enabled by default), each attempt also gets its own PKCE
+S256 verifier, kept in the same server-side session and sent with the
+token request. The provider-level <tt class="docutils literal">code_verifier</tt> field of
+<tt class="docutils literal">auth_oidc</tt> is not used by this flow.</li>
+<li>The token endpoint client authentication method is configurable per
+provider (HTTP Basic, secret in the request body, or none).</li>
+<li>The access token is sent to the user information endpoint in an
+<tt class="docutils literal">Authorization: Bearer</tt> header. This is only done for providers
+using this flow; the global <tt class="docutils literal">auth_oauth.authorization_header</tt> system
+parameter is not modified and other providers keep their behavior.</li>
+<li>If the profile has no email, an optional <em>Email URL</em> can be queried to
+find the primary verified address.</li>
 </ul>
-<p>Key Value for Developers</p>
-<ul class="simple">
-<li>Hybrid Support: Works in harmony with the OCA auth_oidc module. It
-acts as a pre-processor for the token handshake, allowing strict OIDC
-providers (Keycloak/Cognito) and standard OAuth2 providers (GitHub) to
-coexist on the same login page.</li>
-</ul>
+<p>The flow requires the user’s browser to send the same Odoo session
+cookie to the callback as it used on the login page.</p>
 <p><strong>Table of contents</strong></p>
 <div class="contents local topic" id="contents">
 <ul class="simple">
-<li><a class="reference internal" href="#configuration" id="toc-entry-1">Configuration</a></li>
+<li><a class="reference internal" href="#configuration" id="toc-entry-1">Configuration</a><ul>
+<li><a class="reference internal" href="#email-lookup" id="toc-entry-2">Email lookup</a></li>
+<li><a class="reference internal" href="#github" id="toc-entry-3">GitHub</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#usage" id="toc-entry-4">Usage</a></li>
+<li><a class="reference internal" href="#known-issues-roadmap" id="toc-entry-5">Known issues / Roadmap</a></li>
+<li><a class="reference internal" href="#bug-tracker" id="toc-entry-6">Bug Tracker</a></li>
+<li><a class="reference internal" href="#credits" id="toc-entry-7">Credits</a><ul>
+<li><a class="reference internal" href="#authors" id="toc-entry-8">Authors</a></li>
+<li><a class="reference internal" href="#contributors" id="toc-entry-9">Contributors</a></li>
+<li><a class="reference internal" href="#maintainers" id="toc-entry-10">Maintainers</a></li>
+</ul>
+</li>
 </ul>
 </div>
 <div class="section" id="configuration">
-<h2><a class="toc-backref" href="#toc-entry-1">Configuration</a></h2>
+<h1><a class="toc-backref" href="#toc-entry-1">Configuration</a></h1>
+<p>Create or edit an OAuth provider (Settings &gt; Users &amp; Companies &gt; OAuth
+Providers) and choose the flow <strong>OAuth2 (Authorization Code Flow)</strong>.</p>
+<table border="1" class="docutils">
+<colgroup>
+<col width="45%" />
+<col width="55%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head">Field</th>
+<th class="head">Meaning</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td>Client ID / Client Secret</td>
+<td>From your OAuth application at the
+provider.</td>
+</tr>
+<tr><td>Authorization URL</td>
+<td>Provider’s authorization endpoint.</td>
+</tr>
+<tr><td>Token URL</td>
+<td>Endpoint where the code is exchanged
+for a token.</td>
+</tr>
+<tr><td>Userinfo URL</td>
+<td>Returns the profile as JSON; must
+contain an <tt class="docutils literal">id</tt>, <tt class="docutils literal">sub</tt> or
+<tt class="docutils literal">user_id</tt> (or map one with the
+Token Map, e.g. <tt class="docutils literal">uid:user_id</tt>).</td>
+</tr>
+<tr><td>Scope</td>
+<td>Scopes to request.</td>
+</tr>
+<tr><td>Token endpoint authentication</td>
+<td><em>HTTP Basic</em>, <em>Client ID and secret
+in request body</em> or <em>None</em>. Use what
+your provider documents.</td>
+</tr>
+<tr><td>Use PKCE</td>
+<td>Send a per-attempt S256 PKCE
+challenge. Disable only for a
+provider that does not support PKCE.</td>
+</tr>
+<tr><td>Email URL</td>
+<td>Optional. See below.</td>
+</tr>
+</tbody>
+</table>
+<p>The redirect URI to register at the provider is
+<tt class="docutils literal">&lt;your Odoo <span class="pre">URL&gt;/auth_oauth/signin</span></tt>.</p>
+<p>The <em>Userinfo URL</em> is the only identity source of this flow. The <em>Data
+URL</em> of Odoo core providers is not used.</p>
+<div class="section" id="email-lookup">
+<h2><a class="toc-backref" href="#toc-entry-2">Email lookup</a></h2>
+<p>Some providers omit the email from the profile when it is private. If
+<em>Email URL</em> is set and the profile has no email, Odoo calls it with the
+same access token and expects a JSON list of objects with <tt class="docutils literal">email</tt>,
+<tt class="docutils literal">primary</tt> and <tt class="docutils literal">verified</tt>. The primary address is used if it is
+verified; otherwise another verified address is used; unverified
+addresses are never used. Private addresses are fine. If the request
+fails or nothing suitable is returned, the login continues without an
+email.</p>
+<p>When no email is available, the provider’s <tt class="docutils literal">login</tt> value (e.g. the
+GitHub username) is used as the Odoo login for newly created users and
+the email field is left empty. Odoo’s sign-up normally copies the login
+into the email field; for this flow the module reverts that, in
+<tt class="docutils literal">signup()</tt>, only for users created by an OAuth2 (Authorization Code
+Flow) provider. When the user was invited and the invitation partner
+already has an email, that address is kept. Other providers keep Odoo’s
+default behavior.</p>
 </div>
-</div>
-<div class="section" id="automatic-system-parameters">
-<h1>Automatic System Parameters</h1>
-<p>Upon installation, this module automatically configures the following
-system parameter:</p>
+<div class="section" id="github">
+<h2><a class="toc-backref" href="#toc-entry-3">GitHub</a></h2>
+<p>A disabled <strong>GitHub</strong> provider is installed. Set the Client ID and
+Client Secret of your GitHub OAuth App, then enable it. It is configured
+with:</p>
 <ul class="simple">
-<li>auth_oauth.authorization_header: Set to 1.</li>
+<li>Scope <tt class="docutils literal">read:user user:email</tt> (<tt class="docutils literal">user:email</tt> is needed to read
+private email addresses; users do not have to make their email public)</li>
+<li>Userinfo URL <tt class="docutils literal"><span class="pre">https://api.github.com/user</span></tt></li>
+<li>Email URL <tt class="docutils literal"><span class="pre">https://api.github.com/user/emails</span></tt></li>
+<li>Token endpoint authentication: <em>Client ID and secret in request body</em></li>
 </ul>
-<p>Purpose: This forces Odoo to send the access_token in the HTTP
-Authorization Header (Bearer ) rather than as a query parameter in the
-URL. GitHub and most modern providers have deprecated URL-based tokens
-for security reasons.</p>
+<p>PKCE is enabled by default. GitHub supports it for OAuth Apps and GitHub
+Apps (<tt class="docutils literal">code_challenge</tt>, <tt class="docutils literal">code_challenge_method=S256</tt>,
+<tt class="docutils literal">code_verifier</tt>), see the <a class="reference external" href="https://github.blog/changelog/2025-07-14-pkce-support-for-oauth-and-github-app-authentication/">GitHub changelog of
+2025-07-14</a>.</p>
+</div>
+</div>
+<div class="section" id="usage">
+<h1><a class="toc-backref" href="#toc-entry-4">Usage</a></h1>
+<ul class="simple">
+<li>Enable the provider; a button appears on the Odoo login page.</li>
+<li>On first login, a user is created (subject to the database’s sign-up
+settings) and bound to the provider account through its user id. Later
+logins match on that id, not on email or login.</li>
+<li>A newly created user whose login (for example a GitHub username)
+already belongs to another Odoo user is denied.</li>
+<li>Combined with <tt class="docutils literal">auth_oauth_multi_token</tt>: users already linked to the
+provider account can log in, and each login is recorded as an
+additional token. That addon only signs in OAuth identities that
+already exist, for every provider, so a first-time login through this
+flow is refused while it is installed.</li>
+</ul>
+</div>
+<div class="section" id="known-issues-roadmap">
+<h1><a class="toc-backref" href="#toc-entry-5">Known issues / Roadmap</a></h1>
+<ul class="simple">
+<li>OpenID Connect providers must use the <tt class="docutils literal">id_token_code</tt> flow of
+<tt class="docutils literal">auth_oidc</tt>; this flow does not validate ID tokens.</li>
+<li>The <em>Data URL</em> field of Odoo core is not supported by this flow.</li>
+<li><tt class="docutils literal">auth_oidc</tt> keeps one static <tt class="docutils literal">code_verifier</tt> per provider; this
+module does not change that for the OpenID Connect flows.</li>
+</ul>
+</div>
 <div class="section" id="bug-tracker">
-<h2>Bug Tracker</h2>
+<h1><a class="toc-backref" href="#toc-entry-6">Bug Tracker</a></h1>
 <p>Bugs are tracked on <a class="reference external" href="https://github.com/OCA/server-auth/issues">GitHub Issues</a>.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
@@ -435,23 +560,21 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <p>Do not contact contributors directly about support or help with technical issues.</p>
 </div>
 <div class="section" id="credits">
-<h2>Credits</h2>
-</div>
-</div>
+<h1><a class="toc-backref" href="#toc-entry-7">Credits</a></h1>
 <div class="section" id="authors">
-<h1>Authors</h1>
+<h2><a class="toc-backref" href="#toc-entry-8">Authors</a></h2>
 <ul class="simple">
 <li>KOBROS-TECH LTD</li>
 </ul>
 </div>
 <div class="section" id="contributors">
-<h1>Contributors</h1>
+<h2><a class="toc-backref" href="#toc-entry-9">Contributors</a></h2>
 <ul class="simple">
 <li>Mohamed Alkobrosli &lt;<a class="reference external" href="mailto:mohamed&#64;kobros-tech.com">mohamed&#64;kobros-tech.com</a>&gt;</li>
 </ul>
 </div>
 <div class="section" id="maintainers">
-<h1>Maintainers</h1>
+<h2><a class="toc-backref" href="#toc-entry-10">Maintainers</a></h2>
 <p>This module is maintained by the OCA.</p>
 <a class="reference external image-reference" href="https://odoo-community.org">
 <img alt="Odoo Community Association" src="https://odoo-community.org/logo.png" />
@@ -463,6 +586,7 @@ promote its widespread use.</p>
 <p><a class="reference external image-reference" href="https://github.com/kobros-tech"><img alt="kobros-tech" src="https://github.com/kobros-tech.png?size=40px" /></a></p>
 <p>This module is part of the <a class="reference external" href="https://github.com/OCA/server-auth/tree/18.0/auth_oauth_code_flow">OCA/server-auth</a> project on GitHub.</p>
 <p>You are welcome to contribute. To learn how please visit <a class="reference external" href="https://odoo-community.org/page/Contribute">https://odoo-community.org/page/Contribute</a>.</p>
+</div>
 </div>
 </div>
 </body>
