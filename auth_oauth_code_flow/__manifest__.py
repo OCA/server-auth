@@ -5,7 +5,7 @@
     "name": "Authentication OAuth2 Code Flow",
     "version": "18.0.1.0.0",
     "license": "AGPL-3",
-    "author": ("KOBROS-TECH LTD, " "Odoo Community Association (OCA)"),
+    "author": ("KOBROS-TECH LTD, Odoo Community Association (OCA)"),
     "maintainers": ["kobros-tech"],
     "website": "https://github.com/OCA/server-auth",
     "summary": """
