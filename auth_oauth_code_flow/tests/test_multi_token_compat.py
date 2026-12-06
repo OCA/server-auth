@@ -49,7 +49,7 @@ class TestMultiTokenCoexistence(TestCodeFlowCommon):
     def test_linked_user_logs_in_and_every_login_adds_a_token(self):
         user = self._linked_user()
         for i in (1, 2):
-            db, login, token = self._login_with_token(f"gho_{i}", f"n-{i}")
+            _db, login, token = self._login_with_token(f"gho_{i}", f"n-{i}")
             self.assertEqual(login, "linked-user")
             self.assertEqual(token, f"gho_{i}")
         tokens = self.MultiToken.search([("user_id", "=", user.id)])
@@ -59,10 +59,9 @@ class TestMultiTokenCoexistence(TestCodeFlowCommon):
 
     def test_first_time_identity_is_refused_by_multi_token_policy(self):
         users_before = self.Users.with_context(active_test=False).search_count([])
-        with self.assertRaises(AccessDenied):
-            # the controller rolls back on AccessDenied; do the same here
-            with self.env.cr.savepoint():
-                self._login_with_token("gho_new", "n-new")
+        # the controller rolls back on AccessDenied; do the same here
+        with self.assertRaises(AccessDenied), self.env.cr.savepoint():
+            self._login_with_token("gho_new", "n-new")
         self.assertEqual(
             self.Users.with_context(active_test=False).search_count([]), users_before
         )

@@ -12,7 +12,7 @@
         <field name="scope">read:user user:email</field>
         <field name="token_endpoint_auth_method">client_secret_post</field>
         <field name="use_pkce" eval="True" />
-        <field name="css_class">fa fa-fw fa-github</field>
+        <field name="css_class">o_auth_oauth_provider_icon o_github_provider</field>
         <field name="body">Log in with GitHub</field>
     </record>
 </odoo>

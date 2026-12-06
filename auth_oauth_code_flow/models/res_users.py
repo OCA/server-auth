@@ -257,7 +257,8 @@ class ResUsers(models.Model):
             partner = self.env["res.partner"]._signup_retrieve_partner(token)
             invited_email = partner.email
         result = super().signup(values, token)
-        # Odoo 18 contract: (login, password); the caller unpacks two values
+        # Since Odoo 18, signup() returns (login, password), whatever its
+        # docstring says; the caller unpacks two values
         login = result[0]
         user = self.sudo().search([("login", "=", login)], limit=1)
         if user:

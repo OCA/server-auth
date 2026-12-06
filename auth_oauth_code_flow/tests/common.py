@@ -39,6 +39,9 @@ ISOLATED_METHODS = (
     "signup",
 )
 
+MODULE_LOGGER = "odoo.addons.auth_oauth_code_flow"
+RES_USERS_LOGGER = f"{MODULE_LOGGER}.models.res_users"
+
 
 def make_response(
     body=None, status=200, content_type="application/json", raw=None, url=""

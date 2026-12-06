@@ -17,6 +17,7 @@ from .common import (
     EMAILS_URL,
     MODULE_LOGGER,
     PROFILE,
+    RES_USERS_LOGGER,
     SECRETS,
     TOKEN_URL,
     USER_URL,
@@ -30,7 +31,7 @@ class TestTokenExchange(TestCodeFlowCommon):
     def test_post_auth_sends_expected_request(self):
         params = self._begin(verifier="verifier-" + "x" * 40)
         http = self._http(emails=[])
-        db, login, token = self._login(http, params)
+        _db, _login, token = self._login(http, params)
         self.assertEqual(token, "gho_tok")
         (post,) = http.posts
         self.assertEqual(post["url"], TOKEN_URL)
@@ -73,7 +74,7 @@ class TestTokenExchange(TestCodeFlowCommon):
             content_type="application/x-www-form-urlencoded; charset=utf-8",
         )
         http = self._http(token=token, emails=[])
-        db, login, access_token = self._login(http)
+        _db, _login, access_token = self._login(http)
         self.assertEqual(access_token, "gho_form")
         self.assertEqual(http.gets[0]["headers"]["Authorization"], "Bearer gho_form")
 
@@ -87,7 +88,7 @@ class TestTokenExchange(TestCodeFlowCommon):
     def test_caller_supplied_access_token_is_ignored(self):
         params = dict(self._begin(), access_token="attacker-token")
         http = self._http(emails=[])
-        db, login, token = self._login(http, params)
+        _db, _login, token = self._login(http, params)
         self.assertEqual(token, "gho_tok")
         self.assertEqual(http.gets[0]["headers"]["Authorization"], "Bearer gho_tok")
 
@@ -166,7 +167,7 @@ class TestTokenExchange(TestCodeFlowCommon):
         for i, token in enumerate(bad):
             http = self._http(token=token)
             with self._no_log_noise():
-                self._assert_denied(http, self._begin(nonce="n-bad-%d" % i))
+                self._assert_denied(http, self._begin(nonce=f"n-bad-{i}"))
 
     def test_secrets_and_tokens_are_not_logged(self):
         """Nothing the module logs may contain credentials.
@@ -179,6 +180,9 @@ class TestTokenExchange(TestCodeFlowCommon):
         """
         logger = logging.getLogger(MODULE_LOGGER)
         handler = ListHandler()
+        old_propagate = logger.propagate
+        logger.propagate = False
+        self.addCleanup(setattr, logger, "propagate", old_propagate)
         old_level = logger.level
         logger.setLevel(logging.DEBUG)
         logger.addHandler(handler)
@@ -194,7 +198,7 @@ class TestTokenExchange(TestCodeFlowCommon):
         ]
         for i, http in enumerate(denied):
             with mute_logger(MODULE_LOGGER), self.assertRaises(AccessDenied):
-                self._login(http, self._begin(nonce="n-deny-%d" % i))
+                self._login(http, self._begin(nonce=f"n-deny-{i}"))
         # success, with the email endpoint refusing (logs a warning)
         forbidden = make_response({"message": "forbidden"}, status=403)
         self._login(self._http(emails=forbidden), self._begin(nonce="n-ok"))
@@ -213,7 +217,7 @@ class TestIdentity(TestCodeFlowCommon):
     def test_public_email_from_profile(self):
         profile = dict(PROFILE, email="john@example.com")
         # emails endpoint must not even be needed
-        (db, login, token), http = self._ok_login(profile, emails=None)
+        (_db, login, _token), http = self._ok_login(profile, emails=None)
         self.assertEqual(login, "john@example.com")
         self.assertEqual([c["url"] for c in http.gets], [USER_URL])
         user = self.Users.search([("login", "=", login)])
@@ -229,7 +233,7 @@ class TestIdentity(TestCodeFlowCommon):
                 "visibility": "private",
             }
         ]
-        (db, login, token), http = self._ok_login(PROFILE, emails)
+        (_db, login, _token), http = self._ok_login(PROFILE, emails)
         self.assertEqual(login, "private@example.com")
         self.assertEqual([c["url"] for c in http.gets], [USER_URL, EMAILS_URL])
 
@@ -239,7 +243,7 @@ class TestIdentity(TestCodeFlowCommon):
             {"email": "unverified@example.com", "primary": False, "verified": False},
             {"email": "main@example.com", "primary": True, "verified": True},
         ]
-        (db, login, token), _http = self._ok_login(PROFILE, emails)
+        (_db, login, _token), _http = self._ok_login(PROFILE, emails)
         self.assertEqual(login, "main@example.com")
 
     def test_unverified_primary_is_never_used(self):
@@ -247,7 +251,7 @@ class TestIdentity(TestCodeFlowCommon):
             {"email": "main@example.com", "primary": True, "verified": False},
             {"email": "second@example.com", "primary": False, "verified": True},
         ]
-        (db, login, token), _http = self._ok_login(PROFILE, emails)
+        (_db, login, _token), _http = self._ok_login(PROFILE, emails)
         self.assertEqual(login, "second@example.com")
 
     def _validate_with(self, emails, profile=None):
@@ -265,7 +269,8 @@ class TestIdentity(TestCodeFlowCommon):
 
     def test_forbidden_missing_scope(self):
         forbidden = make_response({"message": "Not Found"}, status=403)
-        validation = self._validate_with(forbidden)
+        with mute_logger(RES_USERS_LOGGER):
+            validation = self._validate_with(forbidden)
         self.assertNotIn("email", validation)
         self.assertEqual(validation["user_id"], "12345678")
 
@@ -276,7 +281,8 @@ class TestIdentity(TestCodeFlowCommon):
             make_response(raw=b"garbage", content_type="text/plain"),
             make_response({"message": "no list"}),
         ):
-            validation = self._validate_with(answer)
+            with mute_logger(RES_USERS_LOGGER):
+                validation = self._validate_with(answer)
             self.assertNotIn("email", validation)
 
     def test_empty_email_list(self):
@@ -330,7 +336,7 @@ class TestIdentity(TestCodeFlowCommon):
         for i, profile in enumerate(cases):
             http = self._http(profile=profile, emails=[])
             with self._no_log_noise():
-                self._assert_denied(http, self._begin(nonce="n-ui-%d" % i))
+                self._assert_denied(http, self._begin(nonce=f"n-ui-{i}"))
 
     def test_failed_login_creates_no_user(self):
         before = self.Users.with_context(active_test=False).search_count([])
@@ -433,7 +439,7 @@ class TestOtherProvidersUnaffected(TestCodeFlowCommon):
             }
         )
         icp = self.env["ir.config_parameter"].sudo()
-        icp.set_param("auth_oauth.authorization_header", "")
+        icp.set_bool("auth_oauth.authorization_header", False)
         seen = {}
 
         def fake_get(url, **kwargs):
@@ -446,7 +452,7 @@ class TestOtherProvidersUnaffected(TestCodeFlowCommon):
         self.assertEqual(seen.get("params"), {"access_token": "tok"})
         self.assertNotIn("Authorization", seen.get("headers") or {})
         # and the global parameter was not touched by this module
-        self.assertFalse(icp.get_param("auth_oauth.authorization_header"))
+        self.assertFalse(icp.get_bool("auth_oauth.authorization_header"))
 
 
 class TestSignupPersistence(TestCodeFlowCommon):
@@ -460,7 +466,7 @@ class TestSignupPersistence(TestCodeFlowCommon):
         )
 
     def _token_for(self, partner):
-        # Odoo 18 tokens are signed payloads, not stored fields
+        # signup tokens are signed payloads, not stored fields
         partner.signup_prepare()
         return partner._generate_signup_token()
 
@@ -475,7 +481,7 @@ class TestSignupPersistence(TestCodeFlowCommon):
 
     def test_full_login_without_email_persists_no_email(self):
         http = self._http(emails=[])
-        db, login, token = self._login(http)
+        _db, login, _token = self._login(http)
         self.assertEqual(login, "john-doe")
         user = self.Users.search([("login", "=", "john-doe")])
         self.assertEqual(user.oauth_uid, "12345678")
@@ -485,7 +491,7 @@ class TestSignupPersistence(TestCodeFlowCommon):
     def test_full_login_with_private_email_persists_it(self):
         emails = [{"email": "p@example.com", "primary": True, "verified": True}]
         http = self._http(emails=emails)
-        db, login, token = self._login(http)
+        _db, _login, _token = self._login(http)
         user = self.Users.search([("oauth_uid", "=", "12345678")])
         self.assertEqual(user.login, "p@example.com")
         self.assertEqual(user.email, "p@example.com")
