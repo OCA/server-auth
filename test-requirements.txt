@@ -1,0 +1,1 @@
+odoo-addon-auth-oidc @ git+https://github.com/OCA/server-auth@refs/pull/1094/head#subdirectory=auth_oidc
