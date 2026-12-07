@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Ra Mänd
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <record id="mail_template_email_otp" model="mail.template">
+        <field name="name">Login: email login code</field>
+        <field name="model_id" ref="base.model_res_users" />
+        <!-- The code first, for mail apps to offer copying it. -->
+        <field name="subject">{{ ctx.get('otp_code') }} is your login code</field>
+        <field name="email_to" eval="False" />
+        <field name="use_default_to" eval="True" />
+        <field
+            name="email_from"
+        >{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="email_layout_xmlid">mail.mail_notification_light</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px; font-size: 13px;">
+                <p>Hello <t t-out="object.partner_id.name or ''" />,</p>
+                <p>Enter this code to log in:</p>
+                <div style="margin: 16px 0px 16px 0px; text-align: center;">
+                    <span
+                        t-out="ctx.get('otp_code')"
+                        style="background-color:#faf9fa; border: 1px solid #dad8de; padding: 8px 16px 8px 16px; font-size: 24px; letter-spacing: 4px; border-radius: 5px;"
+                    />
+                    <p>
+                        <small>It expires in <t
+                            t-out="ctx.get('otp_validity')"
+                        /> minutes and works once.</small>
+                    </p>
+                </div>
+                <p t-if="ctx.get('otp_ip')">
+                    <small>
+                        Requested from IP address <t t-out="ctx.get('otp_ip')" />.
+                    </small>
+                </p>
+                <p>
+                    If you did not ask for this code, do not share it with
+                    anyone; you can ignore this email.
+                </p>
+            </div>
+        </field>
+    </record>
+    <record id="mail_template_email_otp_revoked" model="mail.template">
+        <field name="name">Login: email login code cancelled</field>
+        <field name="model_id" ref="base.model_res_users" />
+        <field name="subject">Your login code was cancelled</field>
+        <field name="email_to" eval="False" />
+        <field name="use_default_to" eval="True" />
+        <field
+            name="email_from"
+        >{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="email_layout_xmlid">mail.mail_notification_light</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px; font-size: 13px;">
+                <p>Hello <t t-out="object.partner_id.name or ''" />,</p>
+                <p>
+                    Several wrong codes were entered for your account, so the
+                    login code we last sent you no longer works.
+                </p>
+                <p t-if="ctx.get('otp_ip')">
+                    <small>The last one came from <t
+                        t-out="ctx.get('otp_ip')"
+                    />.</small>
+                </p>
+                <p>
+                    If this was you, ask for a new code. If not, tell your
+                    administrator, and do not share any code.
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>
