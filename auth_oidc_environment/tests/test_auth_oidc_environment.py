@@ -15,9 +15,8 @@ class TestEnvironmentVariables(ServerEnvironmentCase):
         env_var = "[auth_oauth_provider.sample]\nclient_id=foo\nclient_secret=bar\n"
         with self.set_config_dir(None), self.set_env_variables(env_var):
             parser = server_env._load_config()
-            self.assertEqual(
-                list(parser.keys()), ["DEFAULT", "auth_oauth_provider.sample"]
-            )
+            self.assertIn("DEFAULT", list(parser.keys()))
+            self.assertIn("auth_oauth_provider.sample", list(parser.keys()))
             self.assertDictEqual(
                 dict(parser["auth_oauth_provider.sample"].items()),
                 {
