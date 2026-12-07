@@ -1,9 +1,12 @@
 # Copyright 2021 ACSONE SA/NV <https://acsone.eu>
 # License: AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
 
+import base64
 import contextlib
+import hashlib
 import json
 import logging
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
 
 import responses
@@ -91,7 +94,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
         # disable existing providers except our test provider
         self.env["auth.oauth.provider"].search(
             [("client_id", "!=", "auth_oidc-test")]
-        ).write(dict(enabled=False))
+        ).write({"enabled": False})
         with MockRequest(self.env):
             providers = OpenIDLogin().list_providers()
             self.assertEqual(len(providers), 1)
@@ -101,7 +104,14 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
             self.assertEqual(params["response_type"], ["code"])
             self.assertEqual(params["client_id"], [self.provider_rec.client_id])
             self.assertEqual(params["scope"], ["openid email"])
-            self.assertTrue(params["code_challenge"])
+            expected_challenge = (
+                base64.urlsafe_b64encode(
+                    hashlib.sha256(self.provider_rec.code_verifier.encode()).digest()
+                )
+                .rstrip(b"=")
+                .decode()
+            )
+            self.assertEqual(params["code_challenge"], [expected_challenge])
             self.assertEqual(params["code_challenge_method"], ["S256"])
             self.assertTrue(params["nonce"])
             self.assertTrue(params["state"])
@@ -156,7 +166,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
 
         params = {"state": json.dumps({})}
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 params,
             )
@@ -175,7 +185,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
 
         params = {"state": json.dumps({})}
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 params,
             )
@@ -193,7 +203,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
 
         params = {"state": json.dumps({})}
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 params,
             )
@@ -258,12 +268,15 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
             keys=[],
         )
 
-        with self.assertRaises(AccessDenied), MockRequest(self.env):
-            with self.assertLogs(level=logging.ERROR) as logs:
-                self.env["res.users"].auth_oauth(
-                    self.provider_rec.id,
-                    {"state": json.dumps({})},
-                )
+        with (
+            self.assertRaises(AccessDenied),
+            MockRequest(self.env),
+            self.assertLogs(level=logging.ERROR) as logs,
+        ):
+            self.env["res.users"].auth_oauth(
+                self.provider_rec.id,
+                {"state": json.dumps({})},
+            )
         self.assertEqual(len(logs.records), 1)
         self.assertEqual(logs.records[0].levelno, logging.ERROR)
         self.assertEqual(
@@ -286,7 +299,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
         )
 
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 {"state": json.dumps({})},
             )
@@ -307,7 +320,7 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
         )
 
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 {"state": json.dumps({})},
             )
@@ -326,9 +339,119 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
         )
 
         with MockRequest(self.env):
-            db, login, token = self.env["res.users"].auth_oauth(
+            _db, login, token = self.env["res.users"].auth_oauth(
                 self.provider_rec.id,
                 {"state": json.dumps({})},
             )
         self.assertEqual(token, "122/3")
         self.assertEqual(login, user.login)
+
+    def _auth_link_params(self):
+        """Return the parameters of the auth link of the test provider."""
+        self.env["auth.oauth.provider"].search(
+            [("client_id", "!=", "auth_oidc-test")]
+        ).write({"enabled": False})
+        with MockRequest(self.env):
+            (provider,) = OpenIDLogin().list_providers()
+        return parse_qs(urlparse(provider["auth_link"]).query)
+
+    def test_auth_link_implicit_flow(self):
+        """The implicit flow asks for an id_token and an access_token"""
+        self.provider_rec.flow = "id_token"
+        params = self._auth_link_params()
+        self.assertEqual(params["response_type"], ["id_token token"])
+        self.assertTrue(params["nonce"][0])
+        self.assertTrue(params["code_challenge"][0])
+
+    def test_auth_link_scope_without_openid_is_reported(self):
+        """The scope is kept as configured, but a missing openid is logged"""
+        self.provider_rec.scope = "email profile"
+        with self.assertLogs("odoo.addons.auth_oidc.controllers.main", "ERROR") as logs:
+            params = self._auth_link_params()
+        self.assertIn("scope must contain 'openid'", logs.output[0])
+        self.assertEqual(params["scope"], ["email profile"])
+
+    @responses.activate
+    def test_token_request(self):
+        """The client secret is sent with HTTP Basic, the rest in the body."""
+        self.provider_rec.client_secret = "s3cr:et"
+        responses.add(
+            responses.POST,
+            self.provider_rec.token_endpoint,
+            json={"access_token": "at", "id_token": "it"},
+        )
+        with MockRequest(self.env):
+            tokens = self.env["res.users"]._auth_oauth_get_tokens_auth_code_flow(
+                self.provider_rec, {"code": "the-code"}
+            )
+        self.assertEqual(tokens, ("at", "it"))
+        request = responses.calls[0].request
+        basic = base64.b64encode(b"auth_oidc-test:s3cr:et").decode()
+        self.assertEqual(request.headers["Authorization"], f"Basic {basic}")
+        self.assertEqual(
+            parse_qs(request.body),
+            {
+                "client_id": ["auth_oidc-test"],
+                "grant_type": ["authorization_code"],
+                "code": ["the-code"],
+                "code_verifier": [self.provider_rec.code_verifier],
+                "redirect_uri": [BASE_URL + "/auth_oauth/signin"],
+            },
+        )
+
+    def _implicit_login(self, params):
+        """auth_oauth() with the implicit flow, the ID token being valid."""
+        self.provider_rec.flow = "id_token"
+        provider_class = type(self.provider_rec)
+        with (
+            patch.object(provider_class, "_parse_id_token", return_value={"sub": "u"}),
+            MockRequest(self.env),
+        ):
+            return self.env["res.users"].auth_oauth(
+                self.provider_rec.id, dict(params, state=json.dumps({}))
+            )
+
+    def test_login_implicit_flow(self):
+        """Test that login works with the tokens of the callback parameters"""
+        user = self._prepare_login_test_user()
+        users_class = type(self.env["res.users"])
+        with patch.object(users_class, "_auth_oauth_signin", return_value=user.login):
+            _db, login, token = self._implicit_login(
+                {"access_token": "42", "id_token": "it"}
+            )
+        self.assertEqual((login, token), (user.login, "42"))
+
+    def test_login_denied_without_tokens_or_login(self):
+        users_class = type(self.env["res.users"])
+        cases = (
+            ({"id_token": "it"}, "No access_token in response."),
+            ({"access_token": "at"}, "No id_token in response."),
+        )
+        for params, message in cases:
+            with (
+                self.subTest(message=message),
+                self.assertRaises(AccessDenied),
+                self.assertLogs(
+                    "odoo.addons.auth_oidc.models.res_users", "ERROR"
+                ) as logs,
+            ):
+                self._implicit_login(params)
+            self.assertIn(message, logs.output[0])
+        with (
+            self.subTest("no login"),
+            patch.object(users_class, "_auth_oauth_signin", return_value=False),
+            self.assertRaises(AccessDenied),
+        ):
+            self._implicit_login({"access_token": "at", "id_token": "it"})
+
+    def test_other_flows_are_delegated_to_auth_oauth(self):
+        """Providers that are not OpenID Connect providers are left alone"""
+        self.provider_rec.flow = "access_token"
+        params = {"state": json.dumps({}), "access_token": "at"}
+        with patch(
+            "odoo.addons.auth_oauth.models.res_users.ResUsers.auth_oauth",
+            return_value="core",
+        ) as core_auth_oauth:
+            result = self.env["res.users"].auth_oauth(self.provider_rec.id, params)
+        self.assertEqual(result, "core")
+        core_auth_oauth.assert_called_once_with(self.provider_rec.id, params)

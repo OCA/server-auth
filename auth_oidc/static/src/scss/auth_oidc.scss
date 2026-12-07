@@ -1,0 +1,8 @@
+// License: AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
+
+// Font Awesome is not part of Odoo 20: like the Google and Facebook buttons of
+// auth_oauth, the Microsoft login buttons get their icon from an inline SVG.
+// Size and layout come from ``.o_auth_oauth_provider_icon`` of auth_oauth.
+.o_login_auth .o_auth_oauth_provider_icon.o_microsoft_provider {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 21 21'%3E%3Crect x='1' y='1' width='9' height='9' fill='%23f25022'/%3E%3Crect x='11' y='1' width='9' height='9' fill='%237fba00'/%3E%3Crect x='1' y='11' width='9' height='9' fill='%2300a4ef'/%3E%3Crect x='11' y='11' width='9' height='9' fill='%23ffb900'/%3E%3C/svg%3E");
+}

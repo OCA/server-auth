@@ -4,7 +4,7 @@
 
 {
     "name": "Authentication OpenID Connect",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": (
         "ICTSTUDIO, André Schenkels, ACSONE SA/NV, Odoo Community Association (OCA)"
@@ -16,4 +16,7 @@
     "depends": ["auth_oauth"],
     "data": ["views/auth_oauth_provider.xml", "data/auth_oauth_data.xml"],
     "demo": ["demo/local_keycloak.xml"],
+    "assets": {
+        "web.assets_frontend": ["auth_oidc/static/src/scss/auth_oidc.scss"],
+    },
 }
