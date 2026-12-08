@@ -17,5 +17,8 @@
   > - Chandresh Thakkar \<<cthakkar@opensourceintegrators.com>\>
   > - Daniel Reis \<<dreis@opensourceintegrators.com>\>
 
-- [Onestein](https://www.onestein.nl):  
+- [Onestein](https://www.onestein.nl):
   - Andrea Stirpe \<<a.stirpe@onestein.nl>\>
+
+- [Trobz](https://trobz.com):
+  - Chau Le \<<chaulb@trobz.com>\>
