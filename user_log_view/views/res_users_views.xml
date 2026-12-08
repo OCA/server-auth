@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2019 Denis Mudarisov (IT-Projects LLC)
      License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
 <odoo>
@@ -19,13 +19,12 @@
             <search>
                 <field name="create_uid" />
                 <field name="create_date" />
-                <group>
-                    <filter
-                        string="Date"
-                        name="groupby_date"
-                        context="{'group_by': 'create_date:day'}"
-                    />
-                </group>
+                <separator />
+                <filter
+                    string="Date"
+                    name="groupby_date"
+                    context="{'group_by': 'create_date:day'}"
+                />
             </search>
         </field>
     </record>
@@ -40,7 +39,7 @@
                     name="user_log_view.action_user_log"
                     type="action"
                     string="Authentication logs"
-                    icon="fa-user-secret"
+                    icon="history"
                 />
             </xpath>
         </field>
