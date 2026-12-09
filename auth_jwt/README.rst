@@ -141,6 +141,9 @@ Contributors
 
 -  Stéphane Bidoul <stephane.bidoul@acsone.eu>
 -  Mohamed Alkobrosli <malkobrosly@kencove.com>
+-  Therp BV (https://therp.nl):
+
+   -  Nikos Tsirintanis <ntsirintanis@therp.nl>
 
 Maintainers
 -----------

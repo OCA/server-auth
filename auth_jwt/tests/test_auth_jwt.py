@@ -453,3 +453,22 @@ class TestAuthMethod(TransactionCase):
             with self._mock_request(authorization=authorization) as request:
                 self.env["ir.http"]._auth_method_public_or_jwt_validator()
                 assert request.jwt_payload["aud"] == "me"
+
+    def test_auth_method_called_with_routing(self):
+        # Odoo dispatches auth methods as _auth_method_<auth>(routing)
+        IrHttp = self.env["ir.http"]
+        with self._create_validator("validator"):
+            authorization = "Bearer " + self._create_token()
+            for auth in ("jwt_validator", "public_or_jwt_validator"):
+                with self._mock_request(authorization=authorization) as request:
+                    getattr(IrHttp, f"_auth_method_{auth}")({"auth": auth})
+                    self.assertEqual(request.jwt_payload["aud"], "me")
+
+    def test_public_or_jwt_no_token_called_with_routing(self):
+        routing = {"auth": "public_or_jwt_validator"}
+        with (
+            self._create_validator("validator"),
+            self._mock_request(authorization=None) as request,
+        ):
+            self.env["ir.http"]._auth_method_public_or_jwt_validator(routing)
+            self.assertFalse(hasattr(request, "jwt_payload"))

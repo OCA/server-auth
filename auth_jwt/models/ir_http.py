@@ -65,7 +65,7 @@ class IrHttpJwt(models.AbstractModel):
             return validator._decode(token, secret=validator._get_jwt_cookie_secret())
 
     @classmethod
-    def _auth_method_jwt(cls, validator_name=None):
+    def _auth_method_jwt(cls, routing=None, validator_name=None):
         assert not request.uid
         assert not request.session.uid
         # # Use request cursor to allow partner creation strategy in validator
@@ -113,7 +113,7 @@ class IrHttpJwt(models.AbstractModel):
         request.jwt_partner_id = partner_id
 
     @classmethod
-    def _auth_method_public_or_jwt(cls, validator_name=None):
+    def _auth_method_public_or_jwt(cls, routing=None, validator_name=None):
         if "HTTP_AUTHORIZATION" not in request.httprequest.environ:
             env = api.Environment(request.cr, SUPERUSER_ID, {})
             validator = env["auth.jwt.validator"]._get_validator_by_name(validator_name)
@@ -121,8 +121,8 @@ class IrHttpJwt(models.AbstractModel):
             if not validator.cookie_enabled or not request.httprequest.cookies.get(
                 validator.cookie_name
             ):
-                return cls._auth_method_public()
-        return cls._auth_method_jwt(validator_name)
+                return cls._auth_method_public(routing)
+        return cls._auth_method_jwt(routing, validator_name)
 
     @classmethod
     def _get_bearer_token(cls):
