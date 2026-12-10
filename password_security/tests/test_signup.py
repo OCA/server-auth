@@ -10,6 +10,7 @@ from odoo.exceptions import ValidationError
 from odoo.http.session import session_store
 from odoo.tests.common import HOST, HttpCase, Opener, get_db_name, tagged
 
+from odoo.addons.auth_signup.controllers.main import AuthSignupHome
 from odoo.addons.auth_signup.models.res_users import SignupError
 
 
@@ -111,12 +112,15 @@ class TestPasswordSecuritySignup(HttpCase):
         self.opener = Opener(self)
         self.opener.cookies.set("session_id", self.session.sid, domain=HOST, path="/")
 
-        with mock.patch(
-            "odoo.addons.auth_signup.controllers.main.AuthSignupHome.get_auth_signup_qcontext"
-        ) as qcontext:
-            qcontext.side_effect = EndTestException
-            with self.assertRaises(HTTPError):
-                self.signup("jackoneill@example.com", "!asdQWE12345_3")
+        def raise_end_test(*args, **kwargs):
+            raise EndTestException
+
+        # A plain function and not a mock: a mock answers any attribute,
+        # including ``original_routing``, so the routing map would take it
+        # for a route if it were built during the test.
+        self.patch(AuthSignupHome, "get_auth_signup_qcontext", raise_end_test)
+        with self.assertRaises(HTTPError):
+            self.signup("jackoneill@example.com", "!asdQWE12345_3")
 
     def test_06_web_auth_signup_invalid_render(self):
         """It should render & return signup form on invalid"""

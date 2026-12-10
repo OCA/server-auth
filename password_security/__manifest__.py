@@ -5,7 +5,7 @@
 {
     "name": "Password Security",
     "summary": "Allow admin to set password security requirements.",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "author": "LasLabs, "
     "Onestein, "
     "Kaushal Prajapati, "

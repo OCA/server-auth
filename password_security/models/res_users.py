@@ -9,6 +9,8 @@ from datetime import timedelta
 from odoo import api, fields, models, modules, tools
 from odoo.exceptions import UserError, ValidationError
 
+from . import password_guess
+
 
 def delta_now(**kwargs):
     return fields.Datetime.now() + timedelta(**kwargs)
@@ -47,6 +49,26 @@ class ResUsers(models.Model):
             "upper": params.get_int("password_security.upper", default=1),
             "numeric": params.get_int("password_security.numeric", default=1),
             "special": params.get_int("password_security.special", default=1),
+            # Opt-in: a missing parameter means OFF
+            "common": params.get_bool("password_security.common"),
+            "contextual": params.get_bool("password_security.contextual"),
+            # Thresholds of the common and contextual checks
+            "max_extra_letters": params.get_int(
+                "password_security.max_extra_letters",
+                default=password_guess.MAX_EXTRA_LETTERS,
+            ),
+            "min_token_length": params.get_int(
+                "password_security.min_token_length",
+                default=password_guess.MIN_TOKEN_LENGTH,
+            ),
+            "min_login_token_length": params.get_int(
+                "password_security.min_login_token_length",
+                default=password_guess.MIN_LOGIN_TOKEN_LENGTH,
+            ),
+            "min_substring_length": params.get_int(
+                "password_security.min_substring_length",
+                default=password_guess.MIN_SUBSTRING_LENGTH,
+            ),
         }
         return res
 
@@ -126,10 +148,185 @@ class ResUsers(models.Model):
             ] + message
         return "\r".join(message)
 
+    def _set_password(self):
+        # auth_password_policy checks ``self.mapped("password")`` against the
+        # whole recordset, which loses the link between a password and its
+        # user. Set each user's password on its own, so that the contextual
+        # and history checks only see that user's password.
+        res = None
+        for user in self:
+            res = super(ResUsers, user)._set_password()
+        return res
+
     def _check_password(self, password):
         self._check_password_rules(password)
+        self._check_password_common(password)
+        self._check_password_contextual(password)
         self._check_password_history(password)
         return True
+
+    @api.model
+    def _get_password_common_list(self):
+        """Return the raw common passwords: the built-in list and the entries
+        set in the settings. Override to plug a bigger list in."""
+        extra = (
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_str("password_security.common_extra")
+        )
+        return list(password_guess.COMMON_PASSWORDS) + [
+            line.strip() for line in (extra or "").splitlines() if line.strip()
+        ]
+
+    @api.model
+    def _get_password_common_tokens(self):
+        return password_guess.build_tokens(
+            (
+                (entry, password_guess.COMMON, False)
+                for entry in self._get_password_common_list()
+            ),
+            min_token_length=self._get_all_password_params()["min_token_length"],
+        )
+
+    def _get_password_context_sources(self):
+        """Return the raw context tokens of the target user as
+        ``(value, category, substring_allowed)`` tuples."""
+        self.ensure_one()
+        user = self.sudo()
+        partner = user.partner_id
+        sources = []
+        # The login and the email local part may be shorter than other tokens
+        login_min = self._get_all_password_params()["min_login_token_length"]
+
+        def add_address(value, keep_full):
+            value = (value or "").strip()
+            if not value:
+                return
+            if keep_full or "@" not in value:
+                sources.append((value, "login", False, login_min))
+            if "@" in value:
+                local, _sep, domain = value.rpartition("@")
+                sources.append((local, "login", False, login_min))
+                sources.append((domain.split(".")[0], "login", False))
+
+        add_address(user.login, keep_full=True)
+        add_address(user.email, keep_full=False)
+
+        name = partner.name or ""
+        sources.append((name, "name", False))
+        sources.extend((word, "name", False) for word in name.split())
+
+        phone_code = str(partner.country_id.phone_code or "")
+        for field_name in ("phone", "mobile"):
+            if field_name not in partner._fields:
+                continue
+            digits = re.sub(r"\D", "", partner[field_name] or "")
+            if not digits:
+                continue
+            sources.append((digits, "phone", False))
+            if phone_code and digits.startswith(phone_code):
+                sources.append((digits[len(phone_code) :], "phone", False))
+
+        # ``commercial_company_name`` is the partner's own name when it has no
+        # parent: only use the commercial partner of a contact of an organization.
+        commercial_partner = partner.commercial_partner_id
+        company_names = user.company_ids.mapped("name") + [
+            commercial_partner.name if commercial_partner != partner else ""
+        ]
+        for company_name in company_names:
+            if not company_name:
+                continue
+            # The full name, spaces removed by normalization, can be found
+            # anywhere in the password (R3); single words cannot.
+            sources.append((company_name, "company", True))
+            sources.extend((word, "company", False) for word in company_name.split())
+
+        sources.append((self.env.cr.dbname, "database", False))
+        return sources
+
+    def _get_password_context_tokens(self):
+        return password_guess.build_tokens(
+            self._get_password_context_sources(),
+            min_token_length=self._get_all_password_params()["min_token_length"],
+        )
+
+    def _password_guessable_message(self, category):
+        messages = {
+            "common": self.env._(
+                "This password is too easy to guess: it is a common password "
+                "or a variant of one."
+            ),
+            "login": self.env._(
+                "This password is too easy to guess: it must not be based on "
+                "the user's login or email."
+            ),
+            "name": self.env._(
+                "This password is too easy to guess: it must not be based on "
+                "the user's name."
+            ),
+            "phone": self.env._(
+                "This password is too easy to guess: it must not be based on "
+                "the user's phone number."
+            ),
+            "company": self.env._(
+                "This password is too easy to guess: it must not be based on "
+                "the user's company name."
+            ),
+            "database": self.env._(
+                "This password is too easy to guess: it must not be based on "
+                "the database name."
+            ),
+        }
+        return messages[category]
+
+    def _check_password_common(self, password):
+        """Reject common passwords and their variants. Does not depend on
+        the user, so it can run before the target user is known."""
+        if not password or self._skip_password_security():
+            return True
+        pwd_params = self._get_all_password_params()
+        if not pwd_params["common"]:
+            return True
+        tokens = self._get_password_common_tokens()
+        pieces = {token: category for token, (category, _sub) in tokens.items()}
+        category = self._password_find_match(password, tokens, pieces, pwd_params)
+        if category:
+            raise ValidationError(self._password_guessable_message(category))
+        return True
+
+    def _check_password_contextual(self, password):
+        """Reject passwords derived from the target user's own data."""
+        self.ensure_one()
+        if not password or self._skip_password_security():
+            return True
+        pwd_params = self._get_all_password_params()
+        if not pwd_params["contextual"]:
+            return True
+        tokens = self._get_password_context_tokens()
+        pieces = {}
+        if pwd_params["common"]:
+            pieces.update(
+                (token, category)
+                for token, (
+                    category,
+                    _sub,
+                ) in self._get_password_common_tokens().items()
+            )
+        pieces.update((token, category) for token, (category, _sub) in tokens.items())
+        category = self._password_find_match(password, tokens, pieces, pwd_params)
+        if category:
+            raise ValidationError(self._password_guessable_message(category))
+        return True
+
+    @api.model
+    def _password_find_match(self, password, tokens, pieces, pwd_params):
+        return password_guess.find_match(
+            password_guess.password_forms(password),
+            tokens,
+            pieces,
+            max_extra_letters=pwd_params["max_extra_letters"],
+            min_substring_length=pwd_params["min_substring_length"],
+        )
 
     def _check_password_rules(self, password):
         self.ensure_one()
@@ -222,6 +419,13 @@ class ResUsers(models.Model):
             }
         )
         return res
+
+    @api.model
+    def signup(self, values, token=None):
+        # ``signup`` invalidates the token before it sets the password. Roll
+        # back when the password is refused, so the same link can be reused.
+        with self.env.cr.savepoint():
+            return super().signup(values, token=token)
 
     def action_reset_password(self):
         """Disallow password resets inside of Minimum Hours"""
