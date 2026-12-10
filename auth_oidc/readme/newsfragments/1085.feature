@@ -1,1 +1,1 @@
-Use PyJWT instead of python-jose, which is no longer maintained.
+Use PyJWT (2.7 or newer) instead of python-jose, which is no longer maintained. Install PyJWT before upgrading; ID token errors are now raised as `jwt.InvalidTokenError` and its subclasses instead of `jose.JWTError`.
