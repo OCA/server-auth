@@ -17,13 +17,13 @@ OAuth Authorization Server
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fserver--auth-lightgray.png?logo=github
-    :target: https://github.com/OCA/server-auth/tree/18.0/auth_oauth_server
+    :target: https://github.com/OCA/server-auth/tree/17.0/auth_oauth_server
     :alt: OCA/server-auth
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/server-auth-18-0/server-auth-18-0-auth_oauth_server
+    :target: https://translation.odoo-community.org/projects/server-auth-17-0/server-auth-17-0-auth_oauth_server
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
-    :target: https://runboat.odoo-community.org/builds?repo=OCA/server-auth&target_branch=18.0
+    :target: https://runboat.odoo-community.org/builds?repo=OCA/server-auth&target_branch=17.0
     :alt: Try me on Runboat
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
@@ -37,16 +37,16 @@ It supports what the `MCP authorization
 specification <https://modelcontextprotocol.io/specification/latest/basic/authorization>`__
 requires, so MCP clients can connect to an MCP server hosted in Odoo:
 
--  authorization code flow with mandatory PKCE (S256), and refresh
-   tokens, rotated on each use;
--  discovery: authorization server metadata (RFC 8414) and protected
-   resource metadata (RFC 9728);
--  applications may be registered by an administrator or, once enabled,
-   register themselves (RFC 7591) or be identified by the URL of the
-   details they publish (OAuth Client ID Metadata Documents);
--  tokens bound to the API they were asked for (RFC 8707 resource
-   indicators), ``iss`` in authorization responses (RFC 9207), token
-   revocation (RFC 7009).
+- authorization code flow with mandatory PKCE (S256), and refresh
+  tokens, rotated on each use;
+- discovery: authorization server metadata (RFC 8414) and protected
+  resource metadata (RFC 9728);
+- applications may be registered by an administrator or, once enabled,
+  register themselves (RFC 7591) or be identified by the URL of the
+  details they publish (OAuth Client ID Metadata Documents);
+- tokens bound to the API they were asked for (RFC 8707 resource
+  indicators), ``iss`` in authorization responses (RFC 9207), token
+  revocation (RFC 7009).
 
 Access tokens are short-lived JWTs checked by an ``auth_jwt`` validator,
 which the module creates for each protected API. Routes can therefore be
@@ -74,20 +74,20 @@ Configuration
 
 In *Settings > General Settings > OAuth Authorization Server*:
 
--  **OAuth Issuer URL**: the public HTTPS address of Odoo, as
-   applications reach it. It is set from ``web.base.url`` at
-   installation; check it, especially behind a reverse proxy (where
-   ``proxy_mode`` must be enabled too). Changing it invalidates the
-   access tokens issued so far; applications get new ones with their
-   refresh tokens.
--  **Accept Client Metadata Documents**: let applications identify
-   themselves with the URL of the details they publish, without being
-   registered first. Odoo then fetches that URL, from public addresses
-   only. List the domains to accept: when the list is empty, any domain
-   is.
--  **Allow Dynamic Client Registration**: let applications register
-   themselves. Enable it only for applications that publish no metadata
-   document and that you do not want to register by hand.
+- **OAuth Issuer URL**: the public HTTPS address of Odoo, as
+  applications reach it. It is set from ``web.base.url`` at
+  installation; check it, especially behind a reverse proxy (where
+  ``proxy_mode`` must be enabled too). Changing it invalidates the
+  access tokens issued so far; applications get new ones with their
+  refresh tokens.
+- **Accept Client Metadata Documents**: let applications identify
+  themselves with the URL of the details they publish, without being
+  registered first. Odoo then fetches that URL, from public addresses
+  only. List the domains to accept: when the list is empty, any domain
+  is.
+- **Allow Dynamic Client Registration**: let applications register
+  themselves. Enable it only for applications that publish no metadata
+  document and that you do not want to register by hand.
 
 Both are off at installation. Whoever may register an application
 chooses its name, and could pass it off as a well-known one to have
@@ -148,25 +148,25 @@ or check the token yourself, which also gives you the
 Known issues / Roadmap
 ======================
 
--  Tokens are signed with a secret (HS256) known only to this database,
-   so only Odoo itself can check them. Asymmetric keys published as a
-   JWKS would let other servers check them too.
--  No OpenID Connect (ID tokens, userinfo), no token introspection, no
-   ``private_key_jwt`` client authentication.
--  Redirect URIs must use https, or http on localhost: private-use
-   schemes of native applications are not supported.
--  Dynamic client registration is not rate limited: if you enable it,
-   limit it with a reverse proxy. Neither are the client metadata
-   documents fetched for the authorization requests of users allowed on
-   a resource.
--  Client metadata documents are fetched directly, never through the
-   proxy of the ``HTTPS_PROXY`` environment variable: the server
-   connects to the address it checked as public.
--  A resource created while Odoo runs registers its ``auth="jwt_..."``
-   route method only in the worker that created it (an ``auth_jwt``
-   limitation): restart the workers before using it in routes.
--  Users of the portal can authorize applications when a resource allows
-   their group, but cannot see or revoke them from the portal.
+- Tokens are signed with a secret (HS256) known only to this database,
+  so only Odoo itself can check them. Asymmetric keys published as a
+  JWKS would let other servers check them too.
+- No OpenID Connect (ID tokens, userinfo), no token introspection, no
+  ``private_key_jwt`` client authentication.
+- Redirect URIs must use https, or http on localhost: private-use
+  schemes of native applications are not supported.
+- Dynamic client registration is not rate limited: if you enable it,
+  limit it with a reverse proxy. Neither are the client metadata
+  documents fetched for the authorization requests of users allowed on a
+  resource.
+- Client metadata documents are fetched directly, never through the
+  proxy of the ``HTTPS_PROXY`` environment variable: the server connects
+  to the address it checked as public.
+- A resource created while Odoo runs registers its ``auth="jwt_..."``
+  route method only in the worker that created it (an ``auth_jwt``
+  limitation): restart the workers before using it in routes.
+- Users of the portal can authorize applications when a resource allows
+  their group, but cannot see or revoke them from the portal.
 
 Bug Tracker
 ===========
@@ -174,7 +174,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/OCA/server-auth/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/server-auth/issues/new?body=module:%20auth_oauth_server%0Aversion:%2018.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/server-auth/issues/new?body=module:%20auth_oauth_server%0Aversion:%2017.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -189,7 +189,7 @@ Authors
 Contributors
 ------------
 
--  Lorenzo Battistini
+- Lorenzo Battistini
 
 Maintainers
 -----------
@@ -212,6 +212,6 @@ Current `maintainer <https://odoo-community.org/page/maintainer-role>`__:
 
 |maintainer-eLBati| 
 
-This module is part of the `OCA/server-auth <https://github.com/OCA/server-auth/tree/18.0/auth_oauth_server>`_ project on GitHub.
+This module is part of the `OCA/server-auth <https://github.com/OCA/server-auth/tree/17.0/auth_oauth_server>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.

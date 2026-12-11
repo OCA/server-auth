@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
     <record id="oauth_server_client_view_tree" model="ir.ui.view">
-        <field name="name">oauth.server.client.list</field>
+        <field name="name">oauth.server.client.tree</field>
         <field name="model">oauth.server.client</field>
         <field name="arch" type="xml">
-            <list>
+            <tree>
                 <field name="name" />
                 <field name="identifier" />
                 <field name="registration_type" />
                 <field name="client_type" />
                 <field name="authorization_count" />
-            </list>
+            </tree>
         </field>
     </record>
     <record id="oauth_server_client_view_form" model="ir.ui.view">
@@ -48,6 +48,7 @@
                                 readonly="registration_type != 'manual'"
                             />
                             <field name="client_uri" widget="url" />
+                            <field name="active" invisible="1" />
                             <field
                                 name="metadata_expires_at"
                                 invisible="registration_type != 'metadata_document'"
@@ -64,13 +65,13 @@
                     <notebook>
                         <page string="Authorizations" name="authorizations">
                             <field name="authorization_ids">
-                                <list>
+                                <tree>
                                     <field name="create_date" string="Allowed On" />
                                     <field name="user_id" />
                                     <field name="resource_id" />
                                     <field name="scopes" />
                                     <field name="state" />
-                                </list>
+                                </tree>
                             </field>
                         </page>
                     </notebook>
@@ -114,8 +115,7 @@
     <record id="oauth_server_client_action" model="ir.actions.act_window">
         <field name="name">OAuth Applications</field>
         <field name="res_model">oauth.server.client</field>
-        <field name="path">oauth-server-clients</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">tree,form</field>
     </record>
     <record id="oauth_server_client_secret_view_form" model="ir.ui.view">
         <field name="name">oauth.server.client.secret.form</field>
