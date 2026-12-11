@@ -49,7 +49,11 @@
                             <field name="access_token_lifetime" />
                             <field name="refresh_token_lifetime" />
                             <field name="max_lifetime" />
-                            <field name="jwt_validator_id" groups="base.group_no_one" />
+                            <field
+                                name="jwt_validator_id"
+                                groups="base.group_no_one"
+                                required="False"
+                            />
                         </group>
                     </group>
                 </sheet>
