@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Ra Mänd
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.auth_email_otp</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <setting id="module_auth_ldap" position="after">
+                <setting
+                    id="auth_email_otp"
+                    help="Users can also log in with a code sent to their email"
+                >
+                    <field name="auth_email_otp_enabled" />
+                    <div class="content-group" invisible="not auth_email_otp_enabled">
+                        <div class="row mt8">
+                            <label
+                                for="auth_email_otp_validity_minutes"
+                                class="col-lg-6 o_light_label"
+                            />
+                            <field
+                                name="auth_email_otp_validity_minutes"
+                                class="col-lg-2"
+                            />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="auth_email_otp_code_length"
+                                class="col-lg-6 o_light_label"
+                            />
+                            <field name="auth_email_otp_code_length" class="col-lg-2" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="auth_email_otp_max_failures"
+                                class="col-lg-6 o_light_label"
+                            />
+                            <field
+                                name="auth_email_otp_max_failures"
+                                class="col-lg-2"
+                            />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="auth_email_otp_max_sends"
+                                class="col-lg-6 o_light_label"
+                            />
+                            <field name="auth_email_otp_max_sends" class="col-lg-2" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="auth_email_otp_max_sends_user"
+                                class="col-lg-6 o_light_label"
+                            />
+                            <field
+                                name="auth_email_otp_max_sends_user"
+                                class="col-lg-2"
+                            />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="auth_email_otp_max_sends_ip"
+                                class="col-lg-6 o_light_label"
+                            />
+                            <field
+                                name="auth_email_otp_max_sends_ip"
+                                class="col-lg-2"
+                            />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="auth_email_otp_max_failures_ip"
+                                class="col-lg-6 o_light_label"
+                            />
+                            <field
+                                name="auth_email_otp_max_failures_ip"
+                                class="col-lg-2"
+                            />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="auth_email_otp_max_failures_user"
+                                class="col-lg-6 o_light_label"
+                            />
+                            <field
+                                name="auth_email_otp_max_failures_user"
+                                class="col-lg-2"
+                            />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="auth_email_otp_lockout_minutes"
+                                class="col-lg-6 o_light_label"
+                            />
+                            <field
+                                name="auth_email_otp_lockout_minutes"
+                                class="col-lg-2"
+                            />
+                        </div>
+                        <div class="mt8">
+                            <field name="auth_email_otp_disable_password" />
+                            <label for="auth_email_otp_disable_password" />
+                        </div>
+                        <div
+                            class="alert alert-warning mt8"
+                            role="alert"
+                            invisible="not auth_email_otp_disable_password"
+                        >
+                            Internal users will need working outgoing mail to
+                            log in. You are added to <i>Keep password login</i>:
+                            add other administrators and service accounts too.
+                        </div>
+                        <field name="auth_email_otp_sending" invisible="1" />
+                        <div
+                            class="alert alert-danger mt8"
+                            role="alert"
+                            invisible="auth_email_otp_sending"
+                        >
+                            Login codes are not being sent: the scheduled action
+                            <i>Email OTP Login: send login codes</i> is stopped,
+                            deleted or late. Password login is back for internal
+                            users until it runs again.
+                        </div>
+                    </div>
+                </setting>
+            </setting>
+        </field>
+    </record>
+</odoo>

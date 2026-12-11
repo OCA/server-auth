@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Ra Mänd
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="group_password_login" model="res.groups">
+        <field name="name">Keep password login</field>
+        <field name="comment">
+            Members keep their password when "No password login for internal
+            users" is on, for example administrators and service accounts.
+        </field>
+    </record>
+</odoo>

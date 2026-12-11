@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Ra Mänd
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="auth_email_otp_log_view_list" model="ir.ui.view">
+        <field name="model">auth.email.otp.log</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false">
+                <field name="create_date" string="Date" />
+                <field name="kind" />
+                <field name="user_id" />
+                <field name="ip" />
+                <field name="pending" optional="hide" />
+                <field name="user_agent" optional="hide" />
+                <field name="website_id" optional="hide" />
+            </list>
+        </field>
+    </record>
+    <record id="auth_email_otp_log_view_search" model="ir.ui.view">
+        <field name="model">auth.email.otp.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id" />
+                <field name="ip" />
+                <filter
+                    name="filter_send"
+                    string="Code requests"
+                    domain="[('kind', '=', 'send')]"
+                />
+                <filter
+                    name="filter_failure"
+                    string="Wrong codes"
+                    domain="[('kind', '=', 'failure')]"
+                />
+                <filter
+                    name="filter_email_change"
+                    string="Email changes"
+                    domain="[('kind', '=', 'email_change')]"
+                />
+                <group>
+                    <filter
+                        name="group_user"
+                        string="User"
+                        context="{'group_by': 'user_id'}"
+                    />
+                    <filter
+                        name="group_ip"
+                        string="IP address"
+                        context="{'group_by': 'ip'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="auth_email_otp_log_action" model="ir.actions.act_window">
+        <field name="name">Login Code Attempts</field>
+        <field name="res_model">auth.email.otp.log</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No login code attempts</p>
+            <p>
+                Code requests and wrong codes count toward the limits, and an
+                email change holds back codes for a day. Delete entries to lift
+                a limit or the wait.
+            </p>
+        </field>
+    </record>
+    <menuitem
+        id="auth_email_otp_log_menu"
+        action="auth_email_otp_log_action"
+        parent="base.menu_security"
+        sequence="60"
+    />
+</odoo>
