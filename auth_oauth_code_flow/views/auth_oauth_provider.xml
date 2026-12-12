@@ -3,15 +3,27 @@
     <record id="view_oauth_provider_form_code_flow" model="ir.ui.view">
         <field name="name">auth.oauth.provider.form.code.flow</field>
         <field name="model">auth.oauth.provider</field>
-        <field name="inherit_id" ref="auth_oidc.view_oidc_provider_form" />
+        <field name="inherit_id" ref="auth_oauth.view_oauth_provider_form" />
         <field name="arch" type="xml">
-            <field name="token_endpoint" position="after">
+            <field name="name" position="after">
+                <field name="use_code_flow" />
+            </field>
+            <field name="client_id" position="after">
+                <field name="code_flow_client_secret" invisible="not use_code_flow" />
+            </field>
+            <field name="validation_endpoint" position="after">
+                <field
+                    name="code_flow_token_endpoint"
+                    invisible="not use_code_flow"
+                    required="use_code_flow"
+                />
+                <field name="code_flow_token_map" invisible="not use_code_flow" />
                 <field
                     name="token_endpoint_auth_method"
-                    invisible="flow != 'access_token_code'"
+                    invisible="not use_code_flow"
                 />
-                <field name="use_pkce" invisible="flow != 'access_token_code'" />
-                <field name="email_endpoint" invisible="flow != 'access_token_code'" />
+                <field name="use_pkce" invisible="not use_code_flow" />
+                <field name="email_endpoint" invisible="not use_code_flow" />
             </field>
         </field>
     </record>

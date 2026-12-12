@@ -58,7 +58,7 @@ class ResUsers(models.Model):
         if not code or not isinstance(code, str):
             _logger.error("OAuth2 callback without authorization code.")
             raise AccessDenied()
-        if not oauth_provider.token_endpoint:
+        if not oauth_provider.code_flow_token_endpoint:
             _logger.error("Provider %s has no token endpoint.", oauth_provider.id)
             raise AccessDenied()
         session = getattr(request, "session", None)
@@ -89,14 +89,17 @@ class ResUsers(models.Model):
             data["code_verifier"] = verifier
         auth = None
         method = oauth_provider.token_endpoint_auth_method
-        if oauth_provider.client_secret:
+        if oauth_provider.code_flow_client_secret:
             if method == "client_secret_post":
-                data["client_secret"] = oauth_provider.client_secret
+                data["client_secret"] = oauth_provider.code_flow_client_secret
             elif method == "client_secret_basic":
-                auth = (oauth_provider.client_id, oauth_provider.client_secret)
+                auth = (
+                    oauth_provider.client_id,
+                    oauth_provider.code_flow_client_secret,
+                )
         try:
             response = requests.post(
-                oauth_provider.token_endpoint,
+                oauth_provider.code_flow_token_endpoint,
                 data=data,
                 headers={"Accept": "application/json"},
                 auth=auth,
@@ -129,17 +132,16 @@ class ResUsers(models.Model):
     @api.model
     def auth_oauth(self, provider, params):
         oauth_provider = self.env["auth.oauth.provider"].browse(provider)
-        if oauth_provider.flow != "access_token_code":
+        if not oauth_provider.use_code_flow:
             return super().auth_oauth(provider, params)
         access_token = self._auth_oauth_code_flow_get_access_token(
             oauth_provider, params
         )
         # Overwrite anything the caller put in the query string; an id_token
-        # (if any) is deliberately ignored: OpenID Connect providers must use
-        # the "id_token_code" flow of auth_oidc.
+        # (if any) is deliberately ignored: this flow never validates JWTs.
         params = dict(params, access_token=access_token)
-        # auth_oidc does not know this flow and delegates to Odoo core, which
-        # calls _auth_oauth_validate / _auth_oauth_signin below.
+        # Hand over to the standard Odoo OAuth process, which calls
+        # _auth_oauth_validate / _auth_oauth_signin below.
         return super().auth_oauth(provider, params)
 
     # ------------------------------------------------------------------
@@ -172,7 +174,7 @@ class ResUsers(models.Model):
     @api.model
     def _auth_oauth_validate(self, provider, access_token):
         oauth_provider = self.env["auth.oauth.provider"].browse(provider)
-        if oauth_provider.flow != "access_token_code":
+        if not oauth_provider.use_code_flow:
             # other providers keep Odoo's behaviour, including the global
             # auth_oauth.authorization_header parameter
             return super()._auth_oauth_validate(provider, access_token)
@@ -186,7 +188,7 @@ class ResUsers(models.Model):
             _logger.error("Invalid user information response.")
             raise AccessDenied()
         try:
-            validation = oauth_provider._map_token_values(validation)
+            validation = oauth_provider._code_flow_map_token_values(validation)
         except ValueError as e:
             _logger.error("Invalid token map on provider %s.", provider)
             raise AccessDenied() from e
@@ -223,7 +225,7 @@ class ResUsers(models.Model):
     def _generate_signup_values(self, provider, validation, params):
         values = super()._generate_signup_values(provider, validation, params)
         oauth_provider = self.env["auth.oauth.provider"].browse(provider)
-        if oauth_provider.flow != "access_token_code" or validation.get("email"):
+        if not oauth_provider.use_code_flow or validation.get("email"):
             return values
         # No real email. Core would use its "provider_X_user_Y" placeholder as
         # login *and* email. Keep the provider username as login and leave the
@@ -248,7 +250,7 @@ class ResUsers(models.Model):
         """
         provider_id = values.get("oauth_provider_id")
         provider = self.env["auth.oauth.provider"].browse(provider_id or [])
-        if provider.flow != "access_token_code" or values.get("email"):
+        if not provider.use_code_flow or values.get("email"):
             return super().signup(values, token)
         # the token is invalidated by super(): read the invited address first
         invited_email = False

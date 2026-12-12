@@ -312,7 +312,7 @@ class TestIdentity(TestCodeFlowCommon):
         self.assertEqual(values["email"], "a@example.com")
 
     def test_token_map_is_applied(self):
-        self.provider.token_map = "uid:user_id handle:login"
+        self.provider.code_flow_token_map = "uid:user_id handle:login"
         validation = self._validate_with([], profile={"uid": "u-1", "handle": "johnny"})
         self.assertEqual(validation["user_id"], "u-1")
         self.assertEqual(validation["login"], "johnny")
@@ -352,7 +352,7 @@ class TestIdentity(TestCodeFlowCommon):
             return [
                 {
                     "id": self.provider.id,
-                    "flow": "access_token_code",
+                    "use_code_flow": True,
                     "use_pkce": True,
                     "auth_endpoint": self.provider.auth_endpoint,
                     "auth_link": self.provider.auth_endpoint
@@ -427,7 +427,6 @@ class TestOtherProvidersUnaffected(TestCodeFlowCommon):
                 "client_id": "c",
                 "auth_endpoint": "https://idp.example/auth",
                 "validation_endpoint": "https://idp.example/userinfo",
-                "flow": "access_token",
                 "body": "Plain",
                 "enabled": True,
             }
@@ -531,7 +530,6 @@ class TestSignupPersistence(TestCodeFlowCommon):
                 "client_id": "c",
                 "auth_endpoint": "https://idp.example/auth",
                 "validation_endpoint": "https://idp.example/userinfo",
-                "flow": "access_token",
                 "body": "Plain",
             }
         )
@@ -550,10 +548,33 @@ class TestSignupPersistence(TestCodeFlowCommon):
 class TestGithubDataRecord(TestCodeFlowCommon):
     def test_installed_github_provider(self):
         github = self.env.ref("auth_oauth_code_flow.provider_github")
-        self.assertEqual(github.flow, "access_token_code")
-        self.assertFalse(github.enabled)
+        self.assertTrue(github.use_code_flow)
+        # ``enabled`` is deliberately not asserted: the record is noupdate and
+        # an administrator may have enabled it in this database.
         self.assertTrue(github.use_pkce)
         self.assertEqual(github.token_endpoint_auth_method, "client_secret_post")
         self.assertEqual(github.email_endpoint, EMAILS_URL)
         self.assertEqual(github.validation_endpoint, USER_URL)
         self.assertIn("user:email", github.scope.split())
+
+
+class TestIndependenceFromOidc(TestCodeFlowCommon):
+    def test_token_map_never_overwrites_existing_keys(self):
+        self.provider.code_flow_token_map = "uid:user_id login:name"
+        result = self.provider._code_flow_map_token_values(
+            {"uid": "1", "login": "x", "name": "kept"}
+        )
+        self.assertEqual(result["user_id"], "1")
+        self.assertEqual(result["name"], "kept")
+
+    def test_malformed_token_map_raises_value_error(self):
+        self.provider.code_flow_token_map = "no-colon"
+        with self.assertRaises(ValueError):
+            self.provider._code_flow_map_token_values({})
+
+    def test_does_not_redeclare_fields_of_other_addons(self):
+        fields_ = self.env["auth.oauth.provider"]._fields
+        for name in ("use_code_flow", "code_flow_token_endpoint"):
+            self.assertEqual(fields_[name]._module, "auth_oauth_code_flow")
+        if "flow" in fields_:  # auth_oidc installed: its field must stay untouched
+            self.assertNotIn("access_token_code", dict(fields_["flow"].selection))

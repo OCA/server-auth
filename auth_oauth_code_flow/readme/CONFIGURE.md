@@ -1,11 +1,12 @@
 Create or edit an OAuth provider (Settings > Users & Companies > OAuth
-Providers) and choose the flow **OAuth2 (Authorization Code Flow)**.
+Providers) and tick **OAuth2 Authorization Code Flow**.
 
 | Field | Meaning |
 |---|---|
 | Client ID / Client Secret | From your OAuth application at the provider. |
 | Authorization URL | Provider's authorization endpoint. |
 | Token URL | Endpoint where the code is exchanged for a token. |
+| Token Map | Optional ``from:to`` pairs applied to the userinfo response. |
 | Userinfo URL | Returns the profile as JSON; must contain an ``id``, ``sub`` or ``user_id`` (or map one with the Token Map, e.g. ``uid:user_id``). |
 | Scope | Scopes to request. |
 | Token endpoint authentication | *HTTP Basic*, *Client ID and secret in request body* or *None*. Use what your provider documents. |

@@ -3,10 +3,12 @@
     <!-- Disabled by default: set Client ID / Client Secret, then enable. -->
     <record id="provider_github" model="auth.oauth.provider">
         <field name="name">GitHub</field>
-        <field name="flow">access_token_code</field>
+        <field name="use_code_flow" eval="True" />
         <field name="enabled">False</field>
         <field name="auth_endpoint">https://github.com/login/oauth/authorize</field>
-        <field name="token_endpoint">https://github.com/login/oauth/access_token</field>
+        <field
+            name="code_flow_token_endpoint"
+        >https://github.com/login/oauth/access_token</field>
         <field name="validation_endpoint">https://api.github.com/user</field>
         <field name="email_endpoint">https://api.github.com/user/emails</field>
         <field name="scope">read:user user:email</field>

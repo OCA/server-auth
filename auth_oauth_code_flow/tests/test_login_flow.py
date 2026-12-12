@@ -34,10 +34,10 @@ class TestLoginPageToCallback(HttpCase):
             {
                 "name": "GitHub e2e",
                 "client_id": "e2e_client",
-                "client_secret": "e2e_secret",
-                "flow": "access_token_code",
+                "code_flow_client_secret": "e2e_secret",
+                "use_code_flow": True,
                 "auth_endpoint": "https://github.com/login/oauth/authorize",
-                "token_endpoint": TOKEN_URL,
+                "code_flow_token_endpoint": TOKEN_URL,
                 "validation_endpoint": USER_URL,
                 "email_endpoint": EMAILS_URL,
                 "scope": "read:user user:email",
@@ -49,7 +49,7 @@ class TestLoginPageToCallback(HttpCase):
 
     def setUp(self):
         super().setUp()
-        # run against core + auth_oidc + this addon only; coexistence with
+        # run against core + this addon only; coexistence with
         # other addons is covered by test_multi_token_compat
         stack = ExitStack()
         stack.enter_context(without_foreign_overrides(self.env["res.users"]))

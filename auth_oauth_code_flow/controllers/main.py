@@ -8,18 +8,18 @@ from urllib.parse import parse_qsl, urlencode, urlsplit
 
 from odoo.http import request
 
-from odoo.addons.auth_oidc.controllers.main import OpenIDLogin
+from odoo.addons.auth_oauth.controllers.main import OAuthLogin
 
 from ..utils import pkce_challenge, store_transaction
 
 _logger = logging.getLogger(__name__)
 
 
-class OAuthCodeFlowLogin(OpenIDLogin):
+class OAuthCodeFlowLogin(OAuthLogin):
     def list_providers(self):
         providers = super().list_providers()
         for provider in providers:
-            if provider.get("flow") != "access_token_code":
+            if not provider.get("use_code_flow"):
                 continue
             params = dict(parse_qsl(urlsplit(provider["auth_link"]).query))
             params["response_type"] = "code"
