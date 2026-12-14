@@ -9,50 +9,59 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-02-22 00:55+0000\n"
-"PO-Revision-Date: 2017-02-22 00:55+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2016\n"
+"PO-Revision-Date: 2026-12-14 18:46+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: password_security
 #. odoo-python
 #: code:addons/password_security/models/res_users.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "\n"
 "* Lowercase letter (at least %s characters)"
 msgstr ""
+"\n"
+"* Letra minúscula (polo menos %s caracteres)"
 
 #. module: password_security
 #. odoo-python
 #: code:addons/password_security/models/res_users.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "\n"
 "* Numeric digit (at least %s characters)"
 msgstr ""
+"\n"
+"* Díxito numérico (polo menos %s caracteres)"
 
 #. module: password_security
 #. odoo-python
 #: code:addons/password_security/models/res_users.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "\n"
 "* Special character (at least %s characters)"
 msgstr ""
+"\n"
+"* Carácter especial (polo menos %s caracteres)"
 
 #. module: password_security
 #. odoo-python
 #: code:addons/password_security/models/res_users.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "\n"
 "* Uppercase letter (at least %s characters)"
 msgstr ""
+"\n"
+"* Letra maiúscula (polo menos %s caracteres)"
 
 #. module: password_security
 #: model_terms:ir.ui.view,arch_db:password_security.res_config_settings_view_form
@@ -71,9 +80,9 @@ msgstr ""
 #. module: password_security
 #. odoo-python
 #: code:addons/password_security/models/res_users.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Cannot use the most recent %d passwords"
-msgstr ""
+msgstr "Non se poden usar as %d contrasinais máis recentes"
 
 #. module: password_security
 #: model:ir.model,name:password_security.model_res_company
@@ -82,8 +91,9 @@ msgstr ""
 
 #. module: password_security
 #: model:ir.model,name:password_security.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: password_security
 #: model:ir.model.fields,field_description:password_security.field_res_users_pass_history__create_uid
@@ -103,43 +113,52 @@ msgstr "Data"
 #. module: password_security
 #: model:ir.model.fields,field_description:password_security.field_res_company__password_expiration
 #: model:ir.model.fields,field_description:password_security.field_res_config_settings__password_expiration
+#, fuzzy
 msgid "Days"
-msgstr ""
+msgstr "Días"
 
 #. module: password_security
 #: model_terms:ir.ui.view,arch_db:password_security.res_config_settings_view_form
+#, fuzzy
 msgid "Disallow reuse of"
-msgstr ""
+msgstr "Non permitir a reutilización de"
 
 #. module: password_security
 #: model:ir.model.fields,help:password_security.field_res_company__password_history
 #: model:ir.model.fields,help:password_security.field_res_config_settings__password_history
+#, fuzzy
 msgid ""
 "Disallow reuse of this many previous passwords - use negative number for "
 "infinite, or 0 to disable"
 msgstr ""
+"Non permitir a reutilización deste número de contrasinais anteriores - use "
+"un número negativo para infinito, ou 0 para desactivalo"
 
 #. module: password_security
 #: model:ir.model.fields,field_description:password_security.field_res_users_pass_history__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: password_security
 #: model:ir.model.fields,field_description:password_security.field_res_users_pass_history__password_crypt
+#, fuzzy
 msgid "Encrypted Password"
-msgstr ""
+msgstr "Contrasinal cifrado"
 
 #. module: password_security
 #: model:ir.model.fields,field_description:password_security.field_res_company__password_history
 #: model:ir.model.fields,field_description:password_security.field_res_config_settings__password_history
+#, fuzzy
 msgid "History"
-msgstr ""
+msgstr "Historial"
 
 #. module: password_security
 #: model:ir.model.fields,help:password_security.field_res_company__password_expiration
 #: model:ir.model.fields,help:password_security.field_res_config_settings__password_expiration
+#, fuzzy
 msgid "How many days until passwords expire"
-msgstr ""
+msgstr "Cantos días ata que caducan os contrasinais"
 
 #. module: password_security
 #: model:ir.model.fields,field_description:password_security.field_res_users_pass_history__id
@@ -163,130 +182,151 @@ msgstr "Última actualización en"
 
 #. module: password_security
 #: model:ir.model.fields,field_description:password_security.field_res_users__password_write_date
+#, fuzzy
 msgid "Last password update"
-msgstr ""
+msgstr "Última actualización do contrasinal"
 
 #. module: password_security
 #: model:ir.model.fields,field_description:password_security.field_res_company__password_lower
 #: model:ir.model.fields,field_description:password_security.field_res_config_settings__password_lower
+#, fuzzy
 msgid "Lowercase"
-msgstr ""
+msgstr "Minúscula"
 
 #. module: password_security
 #: model:ir.model.fields,field_description:password_security.field_res_company__password_minimum
 #: model:ir.model.fields,field_description:password_security.field_res_config_settings__password_minimum
+#, fuzzy
 msgid "Minimum Hours"
-msgstr ""
+msgstr "Horas mínimas"
 
 #. module: password_security
 #: model_terms:ir.ui.view,arch_db:password_security.res_config_settings_view_form
+#, fuzzy
 msgid "Minimum number of lowercase characters"
-msgstr ""
+msgstr "Número mínimo de caracteres en minúscula"
 
 #. module: password_security
 #: model_terms:ir.ui.view,arch_db:password_security.res_config_settings_view_form
+#, fuzzy
 msgid "Minimum number of numeric characters"
-msgstr ""
+msgstr "Número mínimo de caracteres numéricos"
 
 #. module: password_security
 #: model_terms:ir.ui.view,arch_db:password_security.res_config_settings_view_form
+#, fuzzy
 msgid "Minimum number of special characters"
-msgstr ""
+msgstr "Número mínimo de caracteres especiais"
 
 #. module: password_security
 #: model_terms:ir.ui.view,arch_db:password_security.res_config_settings_view_form
+#, fuzzy
 msgid "Minimum number of uppercase characters"
-msgstr ""
+msgstr "Número mínimo de caracteres en maiúscula"
 
 #. module: password_security
 #. odoo-python
 #: code:addons/password_security/models/res_users.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Must contain the following:"
-msgstr ""
+msgstr "Debe conter o seguinte:"
 
 #. module: password_security
 #: model:ir.model.fields,field_description:password_security.field_res_company__password_numeric
 #: model:ir.model.fields,field_description:password_security.field_res_config_settings__password_numeric
+#, fuzzy
 msgid "Numeric"
-msgstr ""
+msgstr "Numérico"
 
 #. module: password_security
 #: model:ir.model.fields,field_description:password_security.field_res_users__password_history_ids
+#, fuzzy
 msgid "Password History"
-msgstr ""
+msgstr "Historial de contrasinais"
 
 #. module: password_security
 #: model_terms:ir.ui.view,arch_db:password_security.res_config_settings_view_form
+#, fuzzy
 msgid "Password Policy"
-msgstr ""
+msgstr "Política de contrasinais"
 
 #. module: password_security
 #: model_terms:ir.ui.view,arch_db:password_security.res_config_settings_view_form
+#, fuzzy
 msgid "Password expires in"
-msgstr ""
+msgstr "O contrasinal caduca en"
 
 #. module: password_security
 #. odoo-python
 #: code:addons/password_security/models/res_users.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Password must be %d characters or more."
-msgstr ""
+msgstr "O contrasinal debe ter polo menos %d caracteres."
 
 #. module: password_security
 #. odoo-python
 #: code:addons/password_security/models/res_users.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Passwords can only be reset every %d hour(s). Please contact an "
 "administrator for assistance."
 msgstr ""
+"Os contrasinais só se poden restablecer cada %d hora(s). Póñase en contacto "
+"cun administrador para obter axuda."
 
 #. module: password_security
 #: model:ir.model.fields,help:password_security.field_res_company__password_lower
 #: model:ir.model.fields,help:password_security.field_res_config_settings__password_lower
+#, fuzzy
 msgid "Require number of lowercase letters"
-msgstr ""
+msgstr "Esixir número de letras minúsculas"
 
 #. module: password_security
 #: model:ir.model.fields,help:password_security.field_res_company__password_numeric
 #: model:ir.model.fields,help:password_security.field_res_config_settings__password_numeric
+#, fuzzy
 msgid "Require number of numeric digits"
-msgstr ""
+msgstr "Esixir número de díxitos numéricos"
 
 #. module: password_security
 #: model:ir.model.fields,help:password_security.field_res_company__password_special
 #: model:ir.model.fields,help:password_security.field_res_config_settings__password_special
+#, fuzzy
 msgid "Require number of unique special characters"
-msgstr ""
+msgstr "Esixir número de caracteres especiais únicos"
 
 #. module: password_security
 #: model:ir.model.fields,help:password_security.field_res_company__password_upper
 #: model:ir.model.fields,help:password_security.field_res_config_settings__password_upper
+#, fuzzy
 msgid "Require number of uppercase letters"
-msgstr ""
+msgstr "Esixir número de letras maiúsculas"
 
 #. module: password_security
 #: model:ir.model,name:password_security.model_res_users_pass_history
+#, fuzzy
 msgid "Res Users Password History"
-msgstr ""
+msgstr "Historial de contrasinais dos usuarios"
 
 #. module: password_security
 #: model:ir.model.fields,field_description:password_security.field_res_company__password_special
 #: model:ir.model.fields,field_description:password_security.field_res_config_settings__password_special
+#, fuzzy
 msgid "Special"
-msgstr ""
+msgstr "Especial"
 
 #. module: password_security
 #: model:ir.model.fields,field_description:password_security.field_res_company__password_upper
 #: model:ir.model.fields,field_description:password_security.field_res_config_settings__password_upper
+#, fuzzy
 msgid "Uppercase"
-msgstr ""
+msgstr "Maiúscula"
 
 #. module: password_security
 #: model_terms:ir.ui.view,arch_db:password_security.res_config_settings_view_form
+#, fuzzy
 msgid "Use negative number for infinite, or 0 to disable"
-msgstr ""
+msgstr "Utilizar un número negativo para infinito, ou 0 para desactivalo"
 
 #. module: password_security
 #: model:ir.model,name:password_security.model_res_users
@@ -296,20 +336,24 @@ msgstr "Usuario"
 
 #. module: password_security
 #: model_terms:ir.ui.view,arch_db:password_security.res_config_settings_view_form
+#, fuzzy
 msgid "User can change password in"
-msgstr ""
+msgstr "O usuario pode volver cambiar o contrasinal en"
 
 #. module: password_security
 #: model_terms:ir.ui.view,arch_db:password_security.res_config_settings_view_form
+#, fuzzy
 msgid "days."
-msgstr ""
+msgstr "días."
 
 #. module: password_security
 #: model_terms:ir.ui.view,arch_db:password_security.res_config_settings_view_form
+#, fuzzy
 msgid "hours again."
-msgstr ""
+msgstr "horas de novo."
 
 #. module: password_security
 #: model_terms:ir.ui.view,arch_db:password_security.res_config_settings_view_form
+#, fuzzy
 msgid "previous passwords."
-msgstr ""
+msgstr "contrasinais anteriores."
