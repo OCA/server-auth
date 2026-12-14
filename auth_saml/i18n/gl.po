@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 17:47+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.providers
@@ -213,8 +213,9 @@ msgstr "Metadatos do provedor de identidade"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__idp_metadata_url
+#, fuzzy
 msgid "Identity Provider Metadata URL"
-msgstr ""
+msgstr "URL dos metadatos do provedor de identidade"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
@@ -228,8 +229,9 @@ msgstr "Atributo de coincidencia do provedor de identidade"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid "If you provider gives you a URL, use this field preferably"
-msgstr ""
+msgstr "Se o provedor lle fornece un URL, use preferentemente este campo"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__authn_requests_signed
@@ -394,8 +396,9 @@ msgstr "Provedores"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid "Refresh"
-msgstr ""
+msgstr "Actualizar"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_users_form
@@ -482,11 +485,16 @@ msgstr "Algoritmo de firma"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__idp_metadata_url
+#, fuzzy
 msgid ""
 "Some SAML providers, notably Office365 can have a metadata document which "
 "changes over time, and they provide a URL to the document instead. When this"
 " field is set, the metadata can be fetched from the provided URL."
 msgstr ""
+"Algúns provedores SAML, especialmente Office365, poden ter un documento de "
+"metadatos que cambia co tempo e, no seu lugar, proporcionan un URL ao "
+"documento. Cando este campo está definido, os metadatos pódense obter desde "
+"o URL proporcionado."
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_ir_config_parameter
@@ -583,8 +591,9 @@ msgstr ""
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid "Your ACS url will be base_url + /auth_saml/signin"
-msgstr "O seu url ACS será basee_url + /auth_saml/signin"
+msgstr "A súa URL ACS será base_url + /auth_saml/signin"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
