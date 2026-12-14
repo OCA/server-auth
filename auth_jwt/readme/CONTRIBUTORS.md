@@ -2,3 +2,5 @@
 - Mohamed Alkobrosli \<<malkobrosly@kencove.com>\>
 - Therp BV (https://therp.nl):
   - Nikos Tsirintanis \<<ntsirintanis@therp.nl>\>
+- Open2S (https://www.open2s.com.ec):
+  - Danilo Moya \<<danilo.moya@open2s.com.ec>\>
