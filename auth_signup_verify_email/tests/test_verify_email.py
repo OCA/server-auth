@@ -8,6 +8,7 @@ try:
 except ImportError:
     from unittest.mock import patch
 
+from odoo import http
 from odoo.tests.common import HttpCase
 from odoo.tools.misc import mute_logger
 
@@ -68,3 +69,30 @@ class UICase(HttpCase):
         self.data["login"] = "contributors@odoo-community.org"
         doc = self.html_doc(data=self.data)
         self.assertTrue(doc.xpath('//p[@class="alert alert-success"]'))
+
+    @mute_logger("odoo.addons.auth_signup_verify_email.controllers.main")
+    def test_posted_password_ignored(self):
+        """A posted password must not skip the email verification."""
+        login = "attacker@odoo-community.org"
+        self.data.update(
+            login=login,
+            email="victim@odoo-community.org",
+            password="Sup3rSecret!",
+            confirm_password="Sup3rSecret!",
+        )
+        with patch(mail_template.__name__ + ".MailTemplate.send_mail") as send_mail:
+            resp = self.url_open("/web/signup", data=self.data)
+        doc = document_fromstring(resp.content)
+        self.assertTrue(doc.xpath('//p[@class="alert alert-success"]'))
+        self.assertTrue(send_mail.called)
+
+        user = self.env["res.users"].search([("login", "=", login)])
+        self.assertEqual(user.email, login)
+        self.env.cr.execute(
+            "SELECT COALESCE(password, '') FROM res_users WHERE id = %s", [user.id]
+        )
+        hashed = self.env.cr.fetchone()[0]
+        self.assertFalse(user._crypt_context().verify("Sup3rSecret!", hashed))
+
+        session = http.root.session_store.get(self.opener.cookies["session_id"])
+        self.assertFalse(session.uid)
