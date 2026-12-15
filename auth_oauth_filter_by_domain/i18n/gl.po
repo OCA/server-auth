@@ -6,25 +6,30 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: auth_oauth_filter_by_domain
 #: model:ir.model.fields,field_description:auth_oauth_filter_by_domain.field_auth_oauth_provider__allowed_domains
+#, fuzzy
 msgid "Allowed Domains"
-msgstr ""
+msgstr "Dominios permitidos"
 
 #. module: auth_oauth_filter_by_domain
 #: model:ir.model.fields,help:auth_oauth_filter_by_domain.field_auth_oauth_provider__allowed_domains
+#, fuzzy
 msgid "Comma-separated list of domains that can use this provider."
-msgstr ""
+msgstr "Lista de dominios separados por comas que poden usar este provedor."
 
 #. module: auth_oauth_filter_by_domain
 #: model:ir.model,name:auth_oauth_filter_by_domain.model_auth_oauth_provider
+#, fuzzy
 msgid "OAuth2 provider"
-msgstr ""
+msgstr "Provedor OAuth2"
