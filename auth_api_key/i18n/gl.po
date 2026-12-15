@@ -6,142 +6,175 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: auth_api_key
 #: model:ir.model,name:auth_api_key.model_auth_api_key
+#, fuzzy
 msgid "API Key"
-msgstr ""
+msgstr "Clave da API"
 
 #. module: auth_api_key
 #: model:ir.model.fields,field_description:auth_api_key.field_auth_api_key__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: auth_api_key
 #: model:ir.model.constraint,message:auth_api_key.constraint_auth_api_key_name_uniq
+#, fuzzy
 msgid "Api Key name must be unique."
-msgstr ""
+msgstr "O nome da clave API debe ser único."
 
 #. module: auth_api_key
 #: model_terms:ir.ui.view,arch_db:auth_api_key.auth_api_key_form_view
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: auth_api_key
 #: model:ir.actions.act_window,name:auth_api_key.auth_api_key_act_window
 #: model:ir.ui.menu,name:auth_api_key.auth_api_key_menu
+#, fuzzy
 msgid "Auth Api Key"
-msgstr ""
+msgstr "Clave API de autenticación"
 
 #. module: auth_api_key
 #: model:ir.model,name:auth_api_key.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: auth_api_key
 #: model:ir.model,name:auth_api_key.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: auth_api_key
 #: model:ir.model.fields,field_description:auth_api_key.field_auth_api_key__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: auth_api_key
 #: model:ir.model.fields,field_description:auth_api_key.field_auth_api_key__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: auth_api_key
 #: model:ir.model.fields,field_description:auth_api_key.field_res_company__archived_user_disable_auth_api_key
 #: model:ir.model.fields,field_description:auth_api_key.field_res_config_settings__archived_user_disable_auth_api_key
+#, fuzzy
 msgid "Disable API key for archived user"
-msgstr ""
+msgstr "Desactivar a clave API dos usuarios arquivados"
 
 #. module: auth_api_key
 #: model_terms:ir.ui.view,arch_db:auth_api_key.res_config_settings_view_form
+#, fuzzy
 msgid "Disable API key when archiving user"
-msgstr ""
+msgstr "Desactivar a clave API ao arquivar o usuario"
 
 #. module: auth_api_key
 #: model:ir.model.fields,field_description:auth_api_key.field_auth_api_key__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: auth_api_key
 #: model:ir.model,name:auth_api_key.model_ir_http
+#, fuzzy
 msgid "HTTP Routing"
-msgstr ""
+msgstr "Enrutamento HTTP"
 
 #. module: auth_api_key
 #: model:ir.model.fields,field_description:auth_api_key.field_auth_api_key__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: auth_api_key
 #: model:ir.model.fields,help:auth_api_key.field_res_company__archived_user_disable_auth_api_key
 #: model:ir.model.fields,help:auth_api_key.field_res_config_settings__archived_user_disable_auth_api_key
+#, fuzzy
 msgid ""
 "If checked, when a user is archived/unactivated the same change is "
 "propagated to his related api key. It is not retroactive (nothing is done  "
 "when enabling/disabling this option)."
 msgstr ""
+"Se se marca, cando se arquiva ou desactiva un usuario, o mesmo cambio "
+"propágase á súa clave API relacionada. Non é retroactivo (non se fai nada ao "
+"activar ou desactivar esta opción)."
 
 #. module: auth_api_key
 #: model:ir.model.fields,field_description:auth_api_key.field_auth_api_key__key
+#, fuzzy
 msgid "Key"
-msgstr ""
+msgstr "Clave"
 
 #. module: auth_api_key
 #: model:ir.model.fields,field_description:auth_api_key.field_auth_api_key__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: auth_api_key
 #: model:ir.model.fields,field_description:auth_api_key.field_auth_api_key__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: auth_api_key
 #: model:ir.model.fields,field_description:auth_api_key.field_auth_api_key__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: auth_api_key
 #. odoo-python
 #: code:addons/auth_api_key/models/auth_api_key.py:0
+#, fuzzy
 msgid "The API key is not allowed"
-msgstr ""
+msgstr "A clave API non está permitida"
 
 #. module: auth_api_key
 #: model:ir.model.fields,help:auth_api_key.field_auth_api_key__key
+#, fuzzy
 msgid ""
 "The API key. Enter a dummy value in this field if it is\n"
 "        obtained from the server environment configuration."
 msgstr ""
+"A clave API. Introduza un valor ficticio neste campo se se\n"
+"        obtén da configuración da contorna do servidor."
 
 #. module: auth_api_key
 #: model:ir.model.fields,help:auth_api_key.field_auth_api_key__user_id
+#, fuzzy
 msgid ""
 "The user used to process the requests authenticated by\n"
 "        the api key"
 msgstr ""
+"O usuario que se usa para procesar as solicitudes autenticadas pola\n"
+"        clave API"
 
 #. module: auth_api_key
 #: model:ir.model.fields,field_description:auth_api_key.field_auth_api_key__user_id
+#, fuzzy
 msgid "User"
-msgstr ""
+msgstr "Usuario"
 
 #. module: auth_api_key
 #. odoo-python
 #: code:addons/auth_api_key/models/auth_api_key.py:0
+#, fuzzy
 msgid "User is not allowed"
-msgstr ""
+msgstr "O usuario non está permitido"
