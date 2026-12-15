@@ -6,80 +6,103 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.providers
+#, fuzzy
 msgid "- or -"
-msgstr ""
+msgstr "- o -"
 
 #. module: auth_saml
 #. odoo-python
 #: code:addons/auth_saml/controllers/main.py:0
+#, fuzzy
 msgid "Access Denied"
-msgstr ""
+msgstr "Acceso denegado"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__css_class
+#, fuzzy
 msgid "Add a CSS class that serves you to style the login button."
 msgstr ""
+"Engada unha clase CSS que lle sirva para dar estilo ao botón de inicio de "
+"sesión."
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid "Algorithm used to sign requests."
-msgstr ""
+msgstr "Algoritmo utilizado para asinar as solicitudes."
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_res_config_settings__allow_saml_uid_and_internal_password
 #: model_terms:ir.ui.view,arch_db:auth_saml.auth_saml_base_settings_form
+#, fuzzy
 msgid ""
 "Allow SAML users to possess an Odoo password (warning: decreases security)"
 msgstr ""
+"Permitir que os usuarios SAML teñan un contrasinal de Odoo (advertencia: "
+"diminúe a seguridade)"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.auth_saml_provider_view_search
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__attribute_mapping_ids
+#, fuzzy
 msgid "Attribute Mapping"
-msgstr ""
+msgstr "Mapeo de atributos"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__matching_attribute
+#, fuzzy
 msgid ""
 "Attribute to look for in the returned IDP response to match against an Odoo "
 "user."
 msgstr ""
+"Atributo que buscar na resposta IDP devolta para comparar cun usuario de "
+"Odoo."
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid ""
 "Attribute to match the user in Odoo with against the IDP (Identity "
 "Provider). You may use the special case \"subject.nameId\" to match against "
 "the nameId in the IDP response."
 msgstr ""
+"Atributo para comparar o usuario en Odoo co IDP (Provedor de Identidade). "
+"Pode usar o caso especial \"subject.nameId\" para comparar co nameId na "
+"resposta IDP."
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__requested_authn_context_comparison
+#, fuzzy
 msgid "Authentication Context Comparison"
-msgstr ""
+msgstr "Comparación do contexto de autenticación"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__requested_authn_context_class_refs
+#, fuzzy
 msgid ""
 "Authentication context class references (AuthnContextClassRef) to request "
 "from the IDP, one per line, for example "
@@ -87,525 +110,661 @@ msgid ""
 " a RequestedAuthnContext element is added to the authentication requests. "
 "Leave empty to not send it."
 msgstr ""
+"Referencias de clase de contexto de autenticación (AuthnContextClassRef) que "
+"solicitar ao IDP, unha por liña, por exemplo "
+"urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport. Cando se "
+"define, engádese un elemento RequestedAuthnContext ás solicitudes de "
+"autenticación. Deixe baleiro para non envialo."
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__authn_requests_signed
+#, fuzzy
 msgid "Authn Requests Signed"
-msgstr ""
+msgstr "Solicitudes de autenticación asinadas"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__autoredirect
+#, fuzzy
 msgid "Automatic Redirection"
-msgstr ""
+msgstr "Redirección automática"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid ""
 "Available after first save. The URL will change if the provider is deleted "
 "&amp; recreated or the database is renamed."
 msgstr ""
+"Dispoñible despois de gardar por primeira vez. A URL cambiará se se elimina "
+"o provedor &amp; se volve crear ou se cambia o nome da base de datos."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__sp_baseurl
+#, fuzzy
 msgid ""
 "Base URL sent to Odoo with this, rather than automatically\n"
 "        detecting from request or system parameter web.base.url"
 msgstr ""
+"URL base enviada a Odoo con isto, no canto de detectala automaticamente "
+"desde a petición ou o parámetro do sistema web.base.url"
 
 #. module: auth_saml
 #: model:ir.model.fields.selection,name:auth_saml.selection__auth_saml_provider__requested_authn_context_comparison__better
+#, fuzzy
 msgid "Better"
-msgstr ""
+msgstr "Mellor"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__css_class
+#, fuzzy
 msgid "Button Icon CSS class"
-msgstr ""
+msgstr "Clase CSS de icona de botón"
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__idp_metadata
+#, fuzzy
 msgid ""
 "Configuration for this Identity Provider. Supplied by the provider, in XML "
 "format."
 msgstr ""
+"Configuración deste provedor de identidades. Proporcionada polo provedor, en "
+"formato XML."
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__create_uid
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__create_uid
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__create_uid
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__create_date
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__create_date
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__create_date
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__saml_request_id
+#, fuzzy
 msgid "Current Request ID"
-msgstr ""
+msgstr "ID de solicitude actual"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__saml_access_token
+#, fuzzy
 msgid "Current SAML token for this user"
-msgstr ""
+msgstr "Ficha SAML actual para este usuario"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__display_name
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__display_name
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__display_name
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid "Display Settings"
-msgstr ""
+msgstr "Axustes de visualización"
 
 #. module: auth_saml
 #. odoo-python
 #: code:addons/auth_saml/models/auth_saml_provider.py:0
+#, fuzzy
 msgid ""
 "Each requested authentication context must be a single URI, one per line. "
 "Invalid values: %(values)s"
 msgstr ""
+"Cada contexto de autenticación solicitado debe ser un único URI, un por "
+"liña. Valores non válidos: %(values)s"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__entity_id
+#, fuzzy
 msgid "Entity ID"
-msgstr ""
+msgstr "ID de entidade"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid ""
 "Entity Identifier sent to the IDP. Often this would be the metadata URL, but"
 " it can be any string."
 msgstr ""
+"Identificador de entidade enviado ao IDP. Adoita ser a URL dos metadatos, "
+"pero pode ser calquera cadea."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__entity_id
+#, fuzzy
 msgid "EntityID passed to IDP, used to identify the Odoo"
-msgstr ""
+msgstr "EntityID pasado ao IDP, utilizado para identificar o Odoo"
 
 #. module: auth_saml
 #: model:ir.model.fields.selection,name:auth_saml.selection__auth_saml_provider__requested_authn_context_comparison__exact
+#, fuzzy
 msgid "Exact"
-msgstr ""
+msgstr "Exacto"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__matching_attribute_to_lower
+#, fuzzy
 msgid "Force matching_attribute to lower case before passing back to Odoo."
-msgstr ""
+msgstr "Forzar matching_attribute a minúsculas antes de pasalo de novo a Odoo."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__requested_authn_context_comparison
+#, fuzzy
 msgid ""
 "How the IDP compares the authentication method used with the requested "
 "context classes. Only used when at least one class is set."
 msgstr ""
+"Como o IDP compara o método de autenticación empregado coas clases de "
+"contexto solicitadas. Só se usa cando se define polo menos unha clase."
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__id
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__id
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__id
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__attribute_name
+#, fuzzy
 msgid "IDP Response Attribute"
-msgstr ""
+msgstr "Atributo da resposta do PDI"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__idp_metadata
+#, fuzzy
 msgid "Identity Provider Metadata"
-msgstr ""
+msgstr "Metadatos do provedor de identidade"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__idp_metadata_url
+#, fuzzy
 msgid "Identity Provider Metadata URL"
-msgstr ""
+msgstr "URL dos metadatos do provedor de identidade"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid "Identity Provider Settings"
-msgstr ""
+msgstr "Axustes do provedor de identidades"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__matching_attribute
+#, fuzzy
 msgid "Identity Provider matching attribute"
-msgstr ""
+msgstr "Atributo de coincidencia do provedor de identidade"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__authn_requests_signed
+#, fuzzy
 msgid ""
 "Indicates if the Authentication Requests sent by this SP should be signed by"
 " default."
 msgstr ""
+"Indica se as solicitudes de autenticación enviadas por este SP deben "
+"asinarse de forma predeterminada."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__want_assertions_signed
+#, fuzzy
 msgid "Indicates if this SP wants the IdP to send the assertions signed."
-msgstr ""
+msgstr "Indica se este SP quere que o IdP envíe as asercións asinadas."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__logout_requests_signed
+#, fuzzy
 msgid ""
 "Indicates if this entity will sign the Logout Requests originated from it."
 msgstr ""
+"Indica se esta entidade asinará as solicitudes de peche de sesión orixinadas "
+"nela."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__want_response_signed
+#, fuzzy
 msgid "Indicates that Authentication Responses to this SP must be signed."
 msgstr ""
+"Indica que as respostas de autenticación a este SP deben estar asinadas."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__want_assertions_or_response_signed
+#, fuzzy
 msgid ""
 "Indicates that either the Authentication Response or the assertions "
 "contained within the response to this SP must be signed."
 msgstr ""
+"Indica que a resposta de autenticación ou as afirmacións contidas na "
+"resposta a este SP deben estar asinadas."
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__write_uid
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__write_uid
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__write_uid
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__write_date
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__write_date
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__write_date
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__body
+#, fuzzy
 msgid "Link text in Login Dialog"
-msgstr ""
+msgstr "Texto da ligazón na xanela de acceso"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__body
+#, fuzzy
 msgid "Login button label"
-msgstr ""
+msgstr "Etiqueta do botón de inicio de sesión"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__logout_requests_signed
+#, fuzzy
 msgid "Logout Requests Signed"
-msgstr ""
+msgstr "Solicitudes de peche de sesión asinadas"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__matching_attribute_to_lower
+#, fuzzy
 msgid "Lowercase IDP Matching Attribute"
-msgstr ""
+msgstr "Atributo de coincidencia de IDP en minúsculas"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid ""
 "Mapped attributes are copied from the SAML response at every logon, if "
 "available. If multiple values are returned (i.e. a list) then the first "
 "value is used."
 msgstr ""
+"Os atributos asignados cópianse da resposta SAML en cada inicio de sesión, "
+"se están dispoñibles. Se se devolven varios valores (é dicir, unha lista), "
+"utilízase o primeiro."
 
 #. module: auth_saml
 #: model:ir.model.fields.selection,name:auth_saml.selection__auth_saml_provider__requested_authn_context_comparison__maximum
+#, fuzzy
 msgid "Maximum"
-msgstr ""
+msgstr "Máximo"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sp_metadata_url
+#, fuzzy
 msgid "Metadata URL"
-msgstr ""
+msgstr "URL de metadatos"
 
 #. module: auth_saml
 #: model:ir.model.fields.selection,name:auth_saml.selection__auth_saml_provider__requested_authn_context_comparison__minimum
+#, fuzzy
 msgid "Minimum"
-msgstr ""
+msgstr "Mínimo"
 
 #. module: auth_saml
 #. odoo-python
 #: code:addons/auth_saml/controllers/main.py:0
+#, fuzzy
 msgid "Missing parameters"
-msgstr ""
+msgstr "Faltan parámetros"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__field_name
+#, fuzzy
 msgid "Odoo Field"
-msgstr ""
+msgstr "Campo de Odoo"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sp_pem_private
+#, fuzzy
 msgid "Odoo Private Key"
-msgstr ""
+msgstr "Clave privada de Odoo"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sp_pem_private_filename
+#, fuzzy
 msgid "Odoo Private Key File Name"
-msgstr ""
+msgstr "Nome de ficheiro da clave privada de Odoo"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sp_pem_public
+#, fuzzy
 msgid "Odoo Public Certificate"
-msgstr ""
+msgstr "Certificado público de Odoo"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sp_pem_public_filename
+#, fuzzy
 msgid "Odoo Public Certificate File Name"
-msgstr ""
+msgstr "Nome de ficheiro do certificado público de Odoo"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid "Odoo Settings"
-msgstr ""
+msgstr "Axustes Odoo"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid ""
 "One URI per line. Leave empty to let the IDP choose the authentication "
 "method."
 msgstr ""
+"Un URI por liña. Déixeo baleiro para que o IDP escolla o método de "
+"autenticación."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__autoredirect
+#, fuzzy
 msgid ""
 "Only the provider with the higher priority will be automatically redirected"
-msgstr ""
+msgstr "Só se redirixirá automaticamente ao provedor coa prioridade máis alta"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sp_baseurl
+#, fuzzy
 msgid "Override Base URL"
-msgstr ""
+msgstr "Anular URL base"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__provider_id
+#, fuzzy
 msgid "Provider"
-msgstr ""
+msgstr "Provedor"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__name
+#, fuzzy
 msgid "Provider Name"
-msgstr ""
+msgstr "Nome do provedor"
 
 #. module: auth_saml
 #: model:ir.actions.act_window,name:auth_saml.action_saml_provider
 #: model_terms:ir.ui.view,arch_db:auth_saml.auth_saml_provider_view_search
+#, fuzzy
 msgid "Providers"
-msgstr ""
+msgstr "Provedores"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid "Refresh"
-msgstr ""
+msgstr "Actualizar"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__requested_authn_context_class_refs
+#, fuzzy
 msgid "Requested Authentication Context"
-msgstr ""
+msgstr "Contexto de autenticación solicitado"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.auth_saml_base_settings_form
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_users_form
+#, fuzzy
 msgid "SAML"
-msgstr ""
+msgstr "SAML"
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_auth_saml_request
+#, fuzzy
 msgid "SAML Outstanding Requests"
-msgstr ""
+msgstr "Solicitudes SAML pendentes"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__saml_provider_id
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid "SAML Provider"
-msgstr ""
+msgstr "Provedor SAML"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__saml_provider_id
+#, fuzzy
 msgid "SAML Provider that issued the token"
-msgstr ""
+msgstr "Provedor SAML que emitiu o código"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_res_users_saml__saml_uid
+#, fuzzy
 msgid "SAML Provider user_id"
-msgstr ""
+msgstr "user_id do provedor SAML"
 
 #. module: auth_saml
 #: model:ir.ui.menu,name:auth_saml.menu_saml_providers
+#, fuzzy
 msgid "SAML Providers"
-msgstr ""
+msgstr "Provedores SAML"
 
 #. module: auth_saml
 #: model:ir.model.constraint,message:auth_saml.constraint_res_users_saml_uniq_users_saml_provider_saml_uid
+#, fuzzy
 msgid "SAML UID must be unique per provider"
-msgstr ""
+msgstr "O UID de SAML debe ser único por provedor"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__saml_uid
+#, fuzzy
 msgid "SAML User ID"
-msgstr ""
+msgstr "ID de usuario SAML"
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_auth_saml_provider
+#, fuzzy
 msgid "SAML2 Provider"
-msgstr ""
+msgstr "Provedor de SAML2"
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_auth_saml_attribute_mapping
+#, fuzzy
 msgid "SAML2 attribute mapping"
-msgstr ""
+msgstr "Asignación de atributos SAML2"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_res_users__saml_ids
+#, fuzzy
 msgid "Saml"
-msgstr ""
+msgstr "Saml"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sign_authenticate_requests
+#, fuzzy
 msgid "Sign Authenticate Requests"
-msgstr ""
+msgstr "Asinar solicitudes de autenticación"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sign_metadata
+#, fuzzy
 msgid "Sign Metadata"
-msgstr ""
+msgstr "Asinar metadatos"
 
 #. module: auth_saml
 #. odoo-python
 #: code:addons/auth_saml/controllers/main.py:0
+#, fuzzy
 msgid "Sign up is not allowed on this database."
-msgstr ""
+msgstr "Non se permiten rexistros nesta base de datos."
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sig_alg
+#, fuzzy
 msgid "Signature Algorithm"
-msgstr ""
+msgstr "Algoritmo de sinatura"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__idp_metadata_url
+#, fuzzy
 msgid ""
 "Some SAML providers, notably Office365 can have a metadata document which "
 "changes over time, and they provide a URL to the document instead. When this"
 " field is set, the metadata can be fetched from the provided URL."
 msgstr ""
+"Algúns provedores SAML, especialmente Office365, poden ter un documento de "
+"metadatos que cambia co tempo e, no seu lugar, proporcionan un URL ao "
+"documento. Cando este campo está definido, os metadatos pódense obter desde "
+"o URL proporcionado."
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_ir_config_parameter
+#, fuzzy
 msgid "System Parameter"
-msgstr ""
+msgstr "Parámetro do sistema"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid ""
 "The URL configured for the ACS must exactly match what is sent. If you have "
 "odoo responding on multiple URLs you can use this to force it to send a "
 "specific address rather than rely on automatically detecting."
 msgstr ""
+"A URL configurada para o ACS debe coincidir exactamente co que se envía. Se "
+"ten odoo respondendo en múltiples URLs pode usar isto para forzalo a enviar "
+"un enderezo específico en lugar de confiar na detección automática."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_res_users_saml__saml_access_token
+#, fuzzy
 msgid "The current SAML token in use"
-msgstr ""
+msgstr "O código SAML actual en uso"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid ""
 "The metadata may be automatically redownloaded from that URL. If that's okay"
 " for you and you provider gives you a URL, use this field "
 "preferably. Otherwise use the next one"
 msgstr ""
+"Os metadatos poden descargarse de novo automaticamente desde ese URL. Se iso "
+"lle parece ben e o seu provedor lle proporciona un URL, use preferentemente "
+"este campo. En caso contrario, use o seguinte"
 
 #. module: auth_saml
 #. odoo-python
 #: code:addons/auth_saml/models/res_users.py:0
+#, fuzzy
 msgid ""
 "This database disallows users to have both passwords and SAML IDs. Error for"
 " logins %s"
 msgstr ""
+"Esta base de datos non permite que os usuarios teñan contrasinais nin ID de "
+"SAML. Erro ao iniciar sesión %s"
 
 #. module: auth_saml
 #. odoo-python
 #: code:addons/auth_saml/controllers/main.py:0
+#, fuzzy
 msgid "Unknown provider"
-msgstr ""
+msgstr "Provedor descoñecido"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid ""
 "Used to sign requests sent to the IDP. You can use openssl to generate a "
 "certificate and key."
 msgstr ""
+"Utilízase para asinar as solicitudes enviadas ao IDP. Pode utilizar openssl "
+"para xerar un certificado e unha clave."
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_res_users
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__user_id
+#, fuzzy
 msgid "User"
-msgstr ""
+msgstr "Usuario"
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_res_users_saml
+#, fuzzy
 msgid "User to SAML Provider Mapping"
-msgstr ""
+msgstr "Asignación de usuario a provedor SAML"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__want_assertions_or_response_signed
+#, fuzzy
 msgid "Want Assertions Or Response Signed"
-msgstr ""
+msgstr "Quere afirmacións ou respostas asinadas"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__want_assertions_signed
+#, fuzzy
 msgid "Want Assertions Signed"
-msgstr ""
+msgstr "Desexa que se asinen as afirmacións"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__want_response_signed
+#, fuzzy
 msgid "Want Response Signed"
-msgstr ""
+msgstr "Desexa resposta asinada"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__sign_metadata
+#, fuzzy
 msgid "Whether metadata should be signed or not"
-msgstr ""
+msgstr "Se os metadatos deben asinarse ou non"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__sign_authenticate_requests
+#, fuzzy
 msgid "Whether the request should be signed or not"
-msgstr ""
+msgstr "Se a solicitude debe asinarse ou non"
 
 #. module: auth_saml
 #. odoo-python
 #: code:addons/auth_saml/controllers/main.py:0
+#, fuzzy
 msgid "You do not have access to this database. Please contact support."
 msgstr ""
+"Non ten acceso a esta base de datos. Póñase en contacto co servizo de "
+"asistencia."
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid "Your ACS url will be base_url + /auth_saml/signin"
-msgstr ""
+msgstr "A súa URL ACS será base_url + /auth_saml/signin"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
+#, fuzzy
 msgid "Your provider will give you this XML once configured."
-msgstr ""
+msgstr "O seu provedor proporcionaralle este XML unha vez configurado."
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
