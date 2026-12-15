@@ -292,3 +292,38 @@ class TestImpersonateLogin(HttpCase):
             data["error"]["data"]["message"],
             "You cannot impersonate users with 'Administration: Settings' access rights.",
         )
+
+    def test_06_back_to_origin_without_access_to_impersonator(self):
+        """Going back works when the impersonated user cannot read the
+        partner of the impersonating user"""
+        admin_partner = self.admin_user.partner_id
+        self.env["ir.rule"].create(
+            {
+                "name": "Hide the admin partner from other users",
+                "model_id": self.env.ref("base.model_res_partner").id,
+                "domain_force": (
+                    f"['|', ('id', '!=', {admin_partner.id}),"
+                    " ('id', '=', user.partner_id.id)]"
+                ),
+            }
+        )
+        self.assertFalse(
+            self.env["res.partner"]
+            .with_user(self.demo_user)
+            .search([("id", "=", admin_partner.id)])
+        )
+
+        self.authenticate(user="admin", password="admin")
+        self._impersonate_user(self.demo_user)
+        data = self._get_session_info()
+        self.assertEqual(data["result"]["uid"], self.demo_user.id)
+
+        data = self._impersonate_user(self.admin_user)
+        self.assertNotIn("error", data)
+        self.assertEqual(data["result"]["tag"], "reload")
+
+        data = self._get_session_info()
+        self.assertEqual(data["result"]["uid"], self.admin_user.id)
+        self.assertFalse(data["result"]["impersonate_from_uid"])
+        log = self.env["impersonate.log"].search([], order="id desc", limit=1)
+        self.assertTrue(log.date_end)
