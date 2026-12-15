@@ -17,19 +17,23 @@ _logger = logging.getLogger(__name__)
 class SignupVerifyEmail(AuthSignupHome):
     @route()
     def web_auth_signup(self, *args, **kw):
-        if request.params.get("login") and not request.params.get("password"):
+        if (
+            request.httprequest.method == "POST"
+            and request.params.get("login")
+            and not self.get_auth_signup_qcontext().get("token")
+        ):
             return self.passwordless_signup()
         return super().web_auth_signup(*args, **kw)
 
     def passwordless_signup(self):
-        values = request.params
         qcontext = self.get_auth_signup_qcontext()
+        login = qcontext.get("login", "")
 
         # Check good format of e-mail
         try:
             if not request.env["ir.http"]._verify_request_recaptcha_token("signup"):
                 raise UserError(_("Suspicious activity detected by Google reCaptcha."))
-            validate_email(values.get("login", ""))
+            validate_email(login)
         except EmailSyntaxError as error:
             qcontext["error"] = getattr(
                 error,
@@ -43,15 +47,15 @@ class SignupVerifyEmail(AuthSignupHome):
         except Exception as error:
             qcontext["error"] = str(error)
             return request.render("auth_signup.signup", qcontext)
-        if not values.get("email"):
-            values["email"] = values.get("login")
-
-        # remove values that could raise "Invalid field '*' on model 'res.users'"
-        values.pop("redirect", "")
-        values.pop("token", "")
-
-        # Remove password
-        values["password"] = ""
+        values = {
+            "login": login,
+            "name": qcontext.get("name"),
+            "email": login,
+            "password": "",
+        }
+        lang = request.context.get("lang", "")
+        if lang in [code for code, __ in request.env["res.lang"].get_installed()]:
+            values["lang"] = lang
         sudo_users = request.env["res.users"].with_context(create_user=True).sudo()
 
         try:
