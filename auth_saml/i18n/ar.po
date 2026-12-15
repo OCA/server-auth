@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Rachid Al Assir <rachidalassir@gmail.com>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -14,57 +14,59 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 "Language: ar\n"
+"PO-Revision-Date: 2026-12-15 18:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.providers
 msgid "- or -"
-msgstr ""
+msgstr "- أو -"
 
 #. module: auth_saml
 #. odoo-python
 #: code:addons/auth_saml/controllers/main.py:0
 msgid "Access Denied"
-msgstr ""
+msgstr "تم رفض الوصول"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__active
 msgid "Active"
-msgstr ""
+msgstr "نشط"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__css_class
 msgid "Add a CSS class that serves you to style the login button."
-msgstr ""
+msgstr "أضف فئة CSS تُستخدم لتنسيق زر تسجيل الدخول."
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
 msgid "Algorithm used to sign requests."
-msgstr ""
+msgstr "الخوارزمية المستخدمة لتوقيع الطلبات."
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_res_config_settings__allow_saml_uid_and_internal_password
 #: model_terms:ir.ui.view,arch_db:auth_saml.auth_saml_base_settings_form
 msgid ""
 "Allow SAML users to possess an Odoo password (warning: decreases security)"
-msgstr ""
+msgstr "السماح لمستخدمي SAML بامتلاك كلمة مرور في أودو (تنبيه: يُضعف الأمان)"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.auth_saml_provider_view_search
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
 msgid "Archived"
-msgstr ""
+msgstr "مؤرشف"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__attribute_mapping_ids
 msgid "Attribute Mapping"
-msgstr ""
+msgstr "ربط السمات"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__matching_attribute
 msgid ""
 "Attribute to look for in the returned IDP response to match against an Odoo "
 "user."
-msgstr ""
+msgstr "السمة التي يُبحث عنها في رد مزوّد الهوية لمطابقتها مع مستخدم في أودو."
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
@@ -73,11 +75,13 @@ msgid ""
 "Provider). You may use the special case \"subject.nameId\" to match against "
 "the nameId in the IDP response."
 msgstr ""
+"السمة التي يُطابَق بها المستخدم في أودو مع مزوّد الهوية (IDP). يمكنك استخدام "
+"القيمة الخاصة \"subject.nameId\" للمطابقة مع nameId في رد مزوّد الهوية."
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__requested_authn_context_comparison
 msgid "Authentication Context Comparison"
-msgstr ""
+msgstr "مقارنة سياق المصادقة"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__requested_authn_context_class_refs
@@ -88,16 +92,21 @@ msgid ""
 " a RequestedAuthnContext element is added to the authentication requests. "
 "Leave empty to not send it."
 msgstr ""
+"مراجع فئات سياق المصادقة (AuthnContextClassRef) المطلوبة من مزوّد الهوية، "
+"مرجع واحد في كل سطر، مثل "
+"urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport. عند "
+"تعبئته يُضاف العنصر RequestedAuthnContext إلى طلبات المصادقة. اتركه فارغاً "
+"لعدم إرساله."
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__authn_requests_signed
 msgid "Authn Requests Signed"
-msgstr ""
+msgstr "طلبات المصادقة موقّعة"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__autoredirect
 msgid "Automatic Redirection"
-msgstr ""
+msgstr "إعادة التوجيه التلقائي"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
@@ -105,6 +114,8 @@ msgid ""
 "Available after first save. The URL will change if the provider is deleted "
 "&amp; recreated or the database is renamed."
 msgstr ""
+"متاح بعد الحفظ الأول. يتغير الرابط إذا حُذف المزوّد وأُعيد إنشاؤه أو أُعيدت تسمية "
+"قاعدة البيانات."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__sp_baseurl
@@ -112,28 +123,30 @@ msgid ""
 "Base URL sent to Odoo with this, rather than automatically\n"
 "        detecting from request or system parameter web.base.url"
 msgstr ""
+"الرابط الأساسي المُرسل إلى أودو بدلاً من اكتشافه تلقائياً من الطلب أو من معامل "
+"النظام web.base.url"
 
 #. module: auth_saml
 #: model:ir.model.fields.selection,name:auth_saml.selection__auth_saml_provider__requested_authn_context_comparison__better
 msgid "Better"
-msgstr ""
+msgstr "أفضل"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__css_class
 msgid "Button Icon CSS class"
-msgstr ""
+msgstr "فئة CSS لأيقونة الزر"
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_res_config_settings
 msgid "Config Settings"
-msgstr ""
+msgstr "تهيئة الإعدادات"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__idp_metadata
 msgid ""
 "Configuration for this Identity Provider. Supplied by the provider, in XML "
 "format."
-msgstr ""
+msgstr "إعدادات مزوّد الهوية هذا، يقدّمها المزوّد بصيغة XML."
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__create_uid
@@ -141,7 +154,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__create_uid
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "أنشئ بواسطة"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__create_date
@@ -149,17 +162,17 @@ msgstr ""
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__create_date
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__create_date
 msgid "Created on"
-msgstr ""
+msgstr "أنشئ في"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__saml_request_id
 msgid "Current Request ID"
-msgstr ""
+msgstr "معرّف الطلب الحالي"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__saml_access_token
 msgid "Current SAML token for this user"
-msgstr ""
+msgstr "رمز SAML الحالي لهذا المستخدم"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__display_name
@@ -167,12 +180,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__display_name
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "اسم العرض"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
 msgid "Display Settings"
-msgstr ""
+msgstr "إعدادات العرض"
 
 #. module: auth_saml
 #. odoo-python
@@ -181,11 +194,13 @@ msgid ""
 "Each requested authentication context must be a single URI, one per line. "
 "Invalid values: %(values)s"
 msgstr ""
+"يجب أن يكون كل سياق مصادقة مطلوب معرّف URI واحداً، واحداً في كل سطر. القيم غير "
+"الصالحة: %(values)s"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__entity_id
 msgid "Entity ID"
-msgstr ""
+msgstr "معرّف الكيان"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
@@ -193,21 +208,23 @@ msgid ""
 "Entity Identifier sent to the IDP. Often this would be the metadata URL, but"
 " it can be any string."
 msgstr ""
+"معرّف الكيان المُرسل إلى مزوّد الهوية. غالباً ما يكون رابط البيانات الوصفية، "
+"ويمكن أن يكون أي نص."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__entity_id
 msgid "EntityID passed to IDP, used to identify the Odoo"
-msgstr ""
+msgstr "معرّف الكيان المُمرَّر إلى مزوّد الهوية للتعريف بأودو"
 
 #. module: auth_saml
 #: model:ir.model.fields.selection,name:auth_saml.selection__auth_saml_provider__requested_authn_context_comparison__exact
 msgid "Exact"
-msgstr ""
+msgstr "مطابق تماماً"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__matching_attribute_to_lower
 msgid "Force matching_attribute to lower case before passing back to Odoo."
-msgstr ""
+msgstr "تحويل قيمة سمة المطابقة إلى أحرف صغيرة قبل إعادتها إلى أودو."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__requested_authn_context_comparison
@@ -215,6 +232,8 @@ msgid ""
 "How the IDP compares the authentication method used with the requested "
 "context classes. Only used when at least one class is set."
 msgstr ""
+"طريقة مقارنة مزوّد الهوية لأسلوب المصادقة المستخدم مع فئات السياق المطلوبة. لا "
+"تُستخدم إلا عند تحديد فئة واحدة على الأقل."
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__id
@@ -222,32 +241,32 @@ msgstr ""
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__id
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__id
 msgid "ID"
-msgstr ""
+msgstr "المُعرف"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__attribute_name
 msgid "IDP Response Attribute"
-msgstr ""
+msgstr "سمة رد مزوّد الهوية"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__idp_metadata
 msgid "Identity Provider Metadata"
-msgstr ""
+msgstr "البيانات الوصفية لمزوّد الهوية"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__idp_metadata_url
 msgid "Identity Provider Metadata URL"
-msgstr ""
+msgstr "رابط البيانات الوصفية لمزوّد الهوية"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
 msgid "Identity Provider Settings"
-msgstr ""
+msgstr "إعدادات مزوّد الهوية"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__matching_attribute
 msgid "Identity Provider matching attribute"
-msgstr ""
+msgstr "سمة المطابقة لدى مزوّد الهوية"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__authn_requests_signed
@@ -255,22 +274,24 @@ msgid ""
 "Indicates if the Authentication Requests sent by this SP should be signed by"
 " default."
 msgstr ""
+"يحدد ما إذا كانت طلبات المصادقة المرسلة من مزوّد الخدمة هذا تُوقَّع افتراضياً."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__want_assertions_signed
 msgid "Indicates if this SP wants the IdP to send the assertions signed."
 msgstr ""
+"يحدد ما إذا كان مزوّد الخدمة هذا يطلب من مزوّد الهوية إرسال التأكيدات موقّعة."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__logout_requests_signed
 msgid ""
 "Indicates if this entity will sign the Logout Requests originated from it."
-msgstr ""
+msgstr "يحدد ما إذا كان هذا الكيان يوقّع طلبات تسجيل الخروج الصادرة عنه."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__want_response_signed
 msgid "Indicates that Authentication Responses to this SP must be signed."
-msgstr ""
+msgstr "يشترط أن تكون ردود المصادقة الموجّهة إلى مزوّد الخدمة هذا موقّعة."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__want_assertions_or_response_signed
@@ -278,6 +299,8 @@ msgid ""
 "Indicates that either the Authentication Response or the assertions "
 "contained within the response to this SP must be signed."
 msgstr ""
+"يشترط أن يكون رد المصادقة الموجّه إلى مزوّد الخدمة هذا، أو التأكيدات التي "
+"يتضمنها، موقّعاً."
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__write_uid
@@ -285,7 +308,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__write_uid
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "آخر تحديث بواسطة"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__write_date
@@ -293,27 +316,27 @@ msgstr ""
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__write_date
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "آخر تحديث في"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__body
 msgid "Link text in Login Dialog"
-msgstr ""
+msgstr "ربط النص في حوار تسجيل الدخول"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__body
 msgid "Login button label"
-msgstr ""
+msgstr "بطاقة عنوان زر تسجيل الدخول"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__logout_requests_signed
 msgid "Logout Requests Signed"
-msgstr ""
+msgstr "طلبات تسجيل الخروج موقّعة"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__matching_attribute_to_lower
 msgid "Lowercase IDP Matching Attribute"
-msgstr ""
+msgstr "تحويل سمة المطابقة إلى أحرف صغيرة"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
@@ -322,57 +345,59 @@ msgid ""
 "available. If multiple values are returned (i.e. a list) then the first "
 "value is used."
 msgstr ""
+"تُنسخ السمات المربوطة من رد SAML عند كل تسجيل دخول إن وُجدت. وإذا أُعيدت عدة "
+"قيم (قائمة) تُستخدم القيمة الأولى."
 
 #. module: auth_saml
 #: model:ir.model.fields.selection,name:auth_saml.selection__auth_saml_provider__requested_authn_context_comparison__maximum
 msgid "Maximum"
-msgstr ""
+msgstr "الحد الأقصى"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sp_metadata_url
 msgid "Metadata URL"
-msgstr ""
+msgstr "رابط البيانات الوصفية"
 
 #. module: auth_saml
 #: model:ir.model.fields.selection,name:auth_saml.selection__auth_saml_provider__requested_authn_context_comparison__minimum
 msgid "Minimum"
-msgstr ""
+msgstr "الحد الأدنى"
 
 #. module: auth_saml
 #. odoo-python
 #: code:addons/auth_saml/controllers/main.py:0
 msgid "Missing parameters"
-msgstr ""
+msgstr "معاملات ناقصة"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__field_name
 msgid "Odoo Field"
-msgstr ""
+msgstr "حقل أودو"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sp_pem_private
 msgid "Odoo Private Key"
-msgstr ""
+msgstr "المفتاح الخاص لأودو"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sp_pem_private_filename
 msgid "Odoo Private Key File Name"
-msgstr ""
+msgstr "اسم ملف المفتاح الخاص لأودو"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sp_pem_public
 msgid "Odoo Public Certificate"
-msgstr ""
+msgstr "الشهادة العامة لأودو"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sp_pem_public_filename
 msgid "Odoo Public Certificate File Name"
-msgstr ""
+msgstr "اسم ملف الشهادة العامة لأودو"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
 msgid "Odoo Settings"
-msgstr ""
+msgstr "إعدادات أودو"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
@@ -380,126 +405,127 @@ msgid ""
 "One URI per line. Leave empty to let the IDP choose the authentication "
 "method."
 msgstr ""
+"معرّف URI واحد في كل سطر. اتركه فارغاً ليختار مزوّد الهوية أسلوب المصادقة."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__autoredirect
 msgid ""
 "Only the provider with the higher priority will be automatically redirected"
-msgstr ""
+msgstr "يُعاد التوجيه تلقائياً إلى المزوّد ذي الأولوية الأعلى فقط"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sp_baseurl
 msgid "Override Base URL"
-msgstr ""
+msgstr "تجاوز الرابط الأساسي"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_attribute_mapping__provider_id
 msgid "Provider"
-msgstr ""
+msgstr "المزود"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__name
 msgid "Provider Name"
-msgstr ""
+msgstr "اسم المزوّد"
 
 #. module: auth_saml
 #: model:ir.actions.act_window,name:auth_saml.action_saml_provider
 #: model_terms:ir.ui.view,arch_db:auth_saml.auth_saml_provider_view_search
 msgid "Providers"
-msgstr ""
+msgstr "المزودون"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
 msgid "Refresh"
-msgstr ""
+msgstr "تحديث"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__requested_authn_context_class_refs
 msgid "Requested Authentication Context"
-msgstr ""
+msgstr "سياق المصادقة المطلوب"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.auth_saml_base_settings_form
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_users_form
 msgid "SAML"
-msgstr ""
+msgstr "SAML"
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_auth_saml_request
 msgid "SAML Outstanding Requests"
-msgstr ""
+msgstr "طلبات SAML المعلّقة"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__saml_provider_id
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
 msgid "SAML Provider"
-msgstr ""
+msgstr "مزوّد SAML"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_request__saml_provider_id
 msgid "SAML Provider that issued the token"
-msgstr ""
+msgstr "مزوّد SAML الذي أصدر الرمز"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_res_users_saml__saml_uid
 msgid "SAML Provider user_id"
-msgstr ""
+msgstr "معرّف المستخدم لدى مزوّد SAML"
 
 #. module: auth_saml
 #: model:ir.ui.menu,name:auth_saml.menu_saml_providers
 msgid "SAML Providers"
-msgstr ""
+msgstr "مزوّدو SAML"
 
 #. module: auth_saml
 #: model:ir.model.constraint,message:auth_saml.constraint_res_users_saml_uniq_users_saml_provider_saml_uid
 msgid "SAML UID must be unique per provider"
-msgstr ""
+msgstr "يجب أن يكون معرّف SAML للمستخدم فريداً لكل مزوّد"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__saml_uid
 msgid "SAML User ID"
-msgstr ""
+msgstr "معرّف مستخدم SAML"
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_auth_saml_provider
 msgid "SAML2 Provider"
-msgstr ""
+msgstr "مزوّد SAML2"
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_auth_saml_attribute_mapping
 msgid "SAML2 attribute mapping"
-msgstr ""
+msgstr "ربط سمات SAML2"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_res_users__saml_ids
 msgid "Saml"
-msgstr ""
+msgstr "SAML"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sequence
 msgid "Sequence"
-msgstr ""
+msgstr "تسلسل"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sign_authenticate_requests
 msgid "Sign Authenticate Requests"
-msgstr ""
+msgstr "توقيع طلبات المصادقة"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sign_metadata
 msgid "Sign Metadata"
-msgstr ""
+msgstr "توقيع البيانات الوصفية"
 
 #. module: auth_saml
 #. odoo-python
 #: code:addons/auth_saml/controllers/main.py:0
 msgid "Sign up is not allowed on this database."
-msgstr ""
+msgstr "لا تسمح قاعدة البيانات هذه بالتسجيل فيها."
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__sig_alg
 msgid "Signature Algorithm"
-msgstr ""
+msgstr "خوارزمية التوقيع"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__idp_metadata_url
@@ -508,11 +534,14 @@ msgid ""
 "changes over time, and they provide a URL to the document instead. When this"
 " field is set, the metadata can be fetched from the provided URL."
 msgstr ""
+"بعض مزوّدي SAML، ولا سيما Office365، لديهم مستند بيانات وصفية يتغير مع الوقت "
+"ويقدّمون رابطاً له بدلاً من المستند. عند تعبئة هذا الحقل يمكن جلب البيانات "
+"الوصفية من الرابط المقدَّم."
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_ir_config_parameter
 msgid "System Parameter"
-msgstr ""
+msgstr "معيار النظام"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
@@ -521,11 +550,14 @@ msgid ""
 "odoo responding on multiple URLs you can use this to force it to send a "
 "specific address rather than rely on automatically detecting."
 msgstr ""
+"يجب أن يطابق رابط ACS المُعدّ ما يُرسَل تماماً. إذا كان أودو يستجيب على عدة روابط "
+"فيمكنك استخدام هذا الحقل لفرض إرسال عنوان محدد بدلاً من الاعتماد على الاكتشاف "
+"التلقائي."
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_res_users_saml__saml_access_token
 msgid "The current SAML token in use"
-msgstr ""
+msgstr "رمز SAML المستخدم حالياً"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
@@ -534,6 +566,8 @@ msgid ""
 " for you and you provider gives you a URL, use this field "
 "preferably. Otherwise use the next one"
 msgstr ""
+"يمكن إعادة تنزيل البيانات الوصفية تلقائياً من هذا الرابط. إذا كان ذلك مناسباً "
+"لك وقدّم لك المزوّد رابطاً، فالأفضل استخدام هذا الحقل، وإلا فاستخدم الحقل التالي"
 
 #. module: auth_saml
 #. odoo-python
@@ -542,12 +576,14 @@ msgid ""
 "This database disallows users to have both passwords and SAML IDs. Error for"
 " logins %s"
 msgstr ""
+"لا تسمح قاعدة البيانات هذه بأن يملك المستخدم كلمة مرور ومعرّف SAML معاً. الخطأ "
+"في أسماء الدخول: %s"
 
 #. module: auth_saml
 #. odoo-python
 #: code:addons/auth_saml/controllers/main.py:0
 msgid "Unknown provider"
-msgstr ""
+msgstr "مزوّد غير معروف"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
@@ -555,60 +591,63 @@ msgid ""
 "Used to sign requests sent to the IDP. You can use openssl to generate a "
 "certificate and key."
 msgstr ""
+"تُستخدم لتوقيع الطلبات المرسلة إلى مزوّد الهوية. يمكنك استخدام openssl لإنشاء "
+"شهادة ومفتاح."
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_res_users
 #: model:ir.model.fields,field_description:auth_saml.field_res_users_saml__user_id
 msgid "User"
-msgstr ""
+msgstr "المستخدم"
 
 #. module: auth_saml
 #: model:ir.model,name:auth_saml.model_res_users_saml
 msgid "User to SAML Provider Mapping"
-msgstr ""
+msgstr "ربط المستخدم بمزوّد SAML"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__want_assertions_or_response_signed
 msgid "Want Assertions Or Response Signed"
-msgstr ""
+msgstr "طلب توقيع التأكيدات أو الرد"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__want_assertions_signed
 msgid "Want Assertions Signed"
-msgstr ""
+msgstr "طلب توقيع التأكيدات"
 
 #. module: auth_saml
 #: model:ir.model.fields,field_description:auth_saml.field_auth_saml_provider__want_response_signed
 msgid "Want Response Signed"
-msgstr ""
+msgstr "طلب توقيع الرد"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__sign_metadata
 msgid "Whether metadata should be signed or not"
-msgstr ""
+msgstr "ما إذا كانت البيانات الوصفية تُوقَّع أم لا"
 
 #. module: auth_saml
 #: model:ir.model.fields,help:auth_saml.field_auth_saml_provider__sign_authenticate_requests
 msgid "Whether the request should be signed or not"
-msgstr ""
+msgstr "ما إذا كان الطلب يُوقَّع أم لا"
 
 #. module: auth_saml
 #. odoo-python
 #: code:addons/auth_saml/controllers/main.py:0
 msgid "You do not have access to this database. Please contact support."
 msgstr ""
+"ليس لديك صلاحية الدخول إلى قاعدة البيانات هذه. يُرجى التواصل مع الدعم الفني."
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
 msgid "Your ACS url will be base_url + /auth_saml/signin"
-msgstr ""
+msgstr "سيكون رابط ACS هو base_url + /auth_saml/signin"
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
 msgid "Your provider will give you this XML once configured."
-msgstr ""
+msgstr "سيزوّدك المزوّد بملف XML هذا بعد إعداده."
 
 #. module: auth_saml
 #: model_terms:ir.ui.view,arch_db:auth_saml.view_saml_provider_form
 msgid "urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport"
-msgstr ""
+msgstr "urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport"
