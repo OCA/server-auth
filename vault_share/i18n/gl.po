@@ -6,269 +6,325 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__accesses
+#, fuzzy
 msgid "Access counter"
-msgstr ""
+msgstr "Contador de accesos"
 
 #. module: vault_share
 #: model:ir.actions.server,name:vault_share.cron_share_clean_ir_actions_server
+#, fuzzy
 msgid "Clean outgoing share"
-msgstr ""
+msgstr "Limpar recursos compartidos de saída"
 
 #. module: vault_share
 #: model:ir.model,name:vault_share.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: vault_share
 #: model:ir.model,name:vault_share.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__create_uid
 #: model:ir.model.fields,field_description:vault_share.field_vault_share_log__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__create_date
 #: model:ir.model.fields,field_description:vault_share.field_vault_share_log__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: vault_share
 #: model_terms:ir.ui.view,arch_db:vault_share.res_config_settings_view_form
+#, fuzzy
 msgid "Days"
-msgstr ""
+msgstr "Días"
 
 #. module: vault_share
 #: model_terms:ir.ui.view,arch_db:vault_share.res_config_settings_view_form
+#, fuzzy
 msgid "Delay the deletion of shares"
-msgstr ""
+msgstr "Atrasar a eliminación dos recursos compartidos"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_res_config_settings__vault_share_delay
+#, fuzzy
 msgid "Delayed Deletion"
-msgstr ""
+msgstr "Atrasar eliminación"
 
 #. module: vault_share
 #: model:ir.model.fields,help:vault_share.field_res_config_settings__vault_share_delay
+#, fuzzy
 msgid ""
 "Delays the deletion of a share. After the expiration date it continues to "
 "stay inaccessible"
 msgstr ""
+"Atrasa a eliminación dun recurso compartido. Despois da data de caducidade "
+"segue sendo inaccesible"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__display_name
 #: model:ir.model.fields,field_description:vault_share.field_vault_share_log__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: vault_share
 #: model_terms:ir.ui.view,arch_db:vault_share.share
+#, fuzzy
 msgid "Enter the pin:"
-msgstr ""
+msgstr "Introduza o pin:"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__expiration
+#, fuzzy
 msgid "Expiration"
-msgstr ""
+msgstr "Vencemento"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__filename
+#, fuzzy
 msgid "Filename"
-msgstr ""
+msgstr "Nome do ficheiro"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__id
 #: model:ir.model.fields,field_description:vault_share.field_vault_share_log__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: vault_share
 #. odoo-python
 #: code:addons/vault_share/controllers/main.py:0
+#, fuzzy
 msgid "Invalid token"
-msgstr ""
+msgstr "Token non válido"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__iterations
+#, fuzzy
 msgid "Iterations"
-msgstr ""
+msgstr "Iteracións"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__iv
+#, fuzzy
 msgid "Iv"
-msgstr ""
+msgstr "Iv"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__write_uid
 #: model:ir.model.fields,field_description:vault_share.field_vault_share_log__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__write_date
 #: model:ir.model.fields,field_description:vault_share.field_vault_share_log__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__log_ids
+#, fuzzy
 msgid "Log"
-msgstr ""
+msgstr "Rexistrar"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__name
 #: model:ir.model.fields,field_description:vault_share.field_vault_share_log__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: vault_share
 #: model:ir.model.constraint,message:vault_share.constraint_vault_share_value_check
+#, fuzzy
 msgid "No value found"
-msgstr ""
+msgstr "Non se atopou ningún valor"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__pin
+#, fuzzy
 msgid "Pin"
-msgstr ""
+msgstr "Fixar"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__salt
+#, fuzzy
 msgid "Salt"
-msgstr ""
+msgstr "Sal"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__secret
+#, fuzzy
 msgid "Secret"
-msgstr ""
+msgstr "Segredo"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__secret_file
+#, fuzzy
 msgid "Secret File"
-msgstr ""
+msgstr "Ficheiro secreto"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share_log__share_id
+#, fuzzy
 msgid "Share"
-msgstr ""
+msgstr "Compartir"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__share_link
+#, fuzzy
 msgid "Share URL"
-msgstr ""
+msgstr "Compartir URL"
 
 #. module: vault_share
 #. odoo-javascript
 #: code:addons/vault_share/static/src/backend/fields/vault_field.esm.js:0
+#, fuzzy
 msgid "Share the secret"
-msgstr ""
+msgstr "Compartir o segredo"
 
 #. module: vault_share
 #. odoo-javascript
 #: code:addons/vault_share/static/src/backend/fields/templates.xml:0
+#, fuzzy
 msgid "Share the secret with an external user"
-msgstr ""
+msgstr "Compartir o segredo cun usuario externo"
 
 #. module: vault_share
 #: model_terms:ir.ui.view,arch_db:vault_share.share
+#, fuzzy
 msgid "Shared file:"
-msgstr ""
+msgstr "Ficheiro compartido:"
 
 #. module: vault_share
 #: model_terms:ir.ui.view,arch_db:vault_share.share
+#, fuzzy
 msgid "Shared secret:"
-msgstr ""
+msgstr "Segredo compartido:"
 
 #. module: vault_share
 #: model:ir.actions.act_window,name:vault_share.action_vault_share
 #: model:ir.ui.menu,name:vault_share.menu_vault_share
+#, fuzzy
 msgid "Shares"
-msgstr ""
+msgstr "Recursos compartidos"
 
 #. module: vault_share
 #: model:ir.model.fields,help:vault_share.field_vault_share__expiration
+#, fuzzy
 msgid "Specifies how long a share can be accessed until deletion."
 msgstr ""
+"Especifica o tempo durante o que se pode acceder a un recurso compartido ata "
+"a súa eliminación."
 
 #. module: vault_share
 #: model:ir.model.fields,help:vault_share.field_vault_share__accesses
+#, fuzzy
 msgid "Specifies how often a share can be accessed before deletion."
 msgstr ""
+"Especifica a frecuencia coa que se pode acceder a un recurso compartido "
+"antes de eliminalo."
 
 #. module: vault_share
 #: model:ir.model.fields,help:vault_share.field_vault_share__pin
+#, fuzzy
 msgid "The pin needed to decrypt the share."
-msgstr ""
+msgstr "O pin necesario para descifrar o recurso compartido."
 
 #. module: vault_share
 #. odoo-python
 #: code:addons/vault_share/controllers/main.py:0
+#, fuzzy
 msgid "The secret expired"
-msgstr ""
+msgstr "O segredo caducou"
 
 #. module: vault_share
 #. odoo-python
 #: code:addons/vault_share/models/vault_share.py:0
+#, fuzzy
 msgid "The share was accessed by %(name)s via %(ip)s"
-msgstr ""
+msgstr "%(name)s accedeu ao recurso compartido a través de %(ip)s"
 
 #. module: vault_share
 #. odoo-python
 #: code:addons/vault_share/models/vault_share.py:0
+#, fuzzy
 msgid "The share was created by %(name)s"
-msgstr ""
+msgstr "O recurso compartido foi creado por %(name)s"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__token
+#, fuzzy
 msgid "Token"
-msgstr ""
+msgstr "Token"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_vault_share__user_id
+#, fuzzy
 msgid "User"
-msgstr ""
+msgstr "Usuario"
 
 #. module: vault_share
 #: model:ir.model.fields,help:vault_share.field_vault_share__share_link
+#, fuzzy
 msgid "Using this link and pin people can access the secret."
-msgstr ""
+msgstr "Usando esta ligazón e o pin pódese acceder ao segredo."
 
 #. module: vault_share
 #. odoo-javascript
 #: code:addons/vault_share/static/src/backend/fields/vault_pin_field.esm.js:0
+#, fuzzy
 msgid "Vault Pin Field"
-msgstr ""
+msgstr "Campo de pin da bóveda"
 
 #. module: vault_share
 #: model:ir.model.fields,field_description:vault_share.field_res_company__vault_share_delay
+#, fuzzy
 msgid "Vault Share Delay"
-msgstr ""
+msgstr "Atraso da compartición da bóveda"
 
 #. module: vault_share
 #. odoo-javascript
 #: code:addons/vault_share/static/src/backend/fields/vault_share_field.esm.js:0
 #: code:addons/vault_share/static/src/backend/fields/vault_share_file.esm.js:0
+#, fuzzy
 msgid "Vault Share Field"
-msgstr ""
+msgstr "Campo de compartición da bóveda"
 
 #. module: vault_share
 #: model:ir.model,name:vault_share.model_vault_share_log
+#, fuzzy
 msgid "Vault share log"
-msgstr ""
+msgstr "Rexistro de compartición da bóveda"
 
 #. module: vault_share
 #: model:ir.model,name:vault_share.model_vault_share
+#, fuzzy
 msgid "Vault share outgoing secrets"
-msgstr ""
+msgstr "Segredos de saída da compartición da bóveda"
