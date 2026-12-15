@@ -6,33 +6,40 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/models/vault_entry.py:0
+#, fuzzy
 msgid "%(action)s entry %(name)s by %(user)s"
-msgstr ""
+msgstr "%(action)s entrada %(name)s por %(user)s"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/models/vault_entry.py:0
+#, fuzzy
 msgid "%s (copy)"
-msgstr ""
+msgstr "%s (copia)"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/controller.esm.js:0
+#, fuzzy
 msgid ""
 "A secure browser context is required. Please switch to https or contact your"
 " administrator"
 msgstr ""
+"Requírese un contexto de navegador seguro. Cambie a https ou póñase en "
+"contacto co seu administrador"
 
 #. module: vault
 #. odoo-javascript
@@ -42,74 +49,90 @@ msgstr ""
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_abstract_field
+#, fuzzy
 msgid "Abstract model to implement basic fields for encryption"
-msgstr ""
+msgstr "Modelo abstracto para implementar os campos básicos de cifrado"
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_abstract
+#, fuzzy
 msgid "Abstract model to implement general access rights"
-msgstr ""
+msgstr "Modelo abstracto para aplicar os dereitos de acceso xerais"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_inbox__accesses
+#, fuzzy
 msgid "Access counter"
-msgstr ""
+msgstr "Contador de accesos"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users__active_key
+#, fuzzy
 msgid "Active Key"
-msgstr ""
+msgstr "Clave activa"
 
 #. module: vault
 #: model:ir.actions.act_window,name:vault.action_vault_entry
 #: model:ir.ui.menu,name:vault.menu_vault_entry
+#, fuzzy
 msgid "All Entries"
-msgstr ""
+msgstr "Todos os asentos"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.res_config_settings_view_form
+#, fuzzy
 msgid "Allow all users to export vaults accessible to them"
 msgstr ""
+"Permitir que todos os usuarios exporten os segredos accesibles para eles"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.res_config_settings_view_form
+#, fuzzy
 msgid "Allow all users to import vaults accessible to them"
 msgstr ""
+"Permitir que todos os usuarios importen os segredos accesibles para eles"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.res_config_settings_view_form
+#, fuzzy
 msgid "Allow the usage to share secrets with external users"
-msgstr ""
+msgstr "Permitir o uso para compartir segredos con usuarios externos"
 
 #. module: vault
 #: model:ir.model.fields,help:vault.field_vault_right__perm_create
+#, fuzzy
 msgid "Allow to create in the vault"
-msgstr ""
+msgstr "Permitir crear no almacén de segredos"
 
 #. module: vault
 #: model:ir.model.fields,help:vault.field_vault_right__perm_delete
+#, fuzzy
 msgid "Allow to delete a vault"
-msgstr ""
+msgstr "Permitir borrar un segredo"
 
 #. module: vault
 #: model:res.groups,name:vault.group_vault_export
+#, fuzzy
 msgid "Allow to export vaults"
-msgstr ""
+msgstr "Permitir exportar segredos"
 
 #. module: vault
 #: model:res.groups,name:vault.group_vault_import
+#, fuzzy
 msgid "Allow to import vaults"
-msgstr ""
+msgstr "Permitir importar segredos"
 
 #. module: vault
 #: model:ir.model.fields,help:vault.field_vault_right__perm_share
+#, fuzzy
 msgid "Allow to share a vault with new users"
-msgstr ""
+msgstr "Permitir compartir un segredo con novos usuarios"
 
 #. module: vault
 #: model:ir.model.fields,help:vault.field_vault_right__perm_write
+#, fuzzy
 msgid "Allow to write to the vault"
-msgstr ""
+msgstr "Permitir escribir nun segredo"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault__allowed_create
@@ -118,8 +141,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_field__allowed_create
 #: model:ir.model.fields,field_description:vault.field_vault_file__allowed_create
 #: model:ir.model.fields,field_description:vault.field_vault_right__allowed_create
+#, fuzzy
 msgid "Allowed Create"
-msgstr ""
+msgstr "Permitido crear"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault__allowed_delete
@@ -128,8 +152,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_field__allowed_delete
 #: model:ir.model.fields,field_description:vault.field_vault_file__allowed_delete
 #: model:ir.model.fields,field_description:vault.field_vault_right__allowed_delete
+#, fuzzy
 msgid "Allowed Delete"
-msgstr ""
+msgstr "Permitido borrar"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault__allowed_read
@@ -138,8 +163,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_field__allowed_read
 #: model:ir.model.fields,field_description:vault.field_vault_file__allowed_read
 #: model:ir.model.fields,field_description:vault.field_vault_right__allowed_read
+#, fuzzy
 msgid "Allowed Read"
-msgstr ""
+msgstr "Permitido ler"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault__allowed_share
@@ -148,8 +174,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_field__allowed_share
 #: model:ir.model.fields,field_description:vault.field_vault_file__allowed_share
 #: model:ir.model.fields,field_description:vault.field_vault_right__allowed_share
+#, fuzzy
 msgid "Allowed Share"
-msgstr ""
+msgstr "Permitido engadir usuarios"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault__allowed_write
@@ -158,24 +185,28 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_field__allowed_write
 #: model:ir.model.fields,field_description:vault.field_vault_file__allowed_write
 #: model:ir.model.fields,field_description:vault.field_vault_right__allowed_write
+#, fuzzy
 msgid "Allowed Write"
-msgstr ""
+msgstr "Permitido escribir"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/controllers/main.py:0
+#, fuzzy
 msgid "An error occured. Please contact the user or administrator"
-msgstr ""
+msgstr "Produciuse un erro. Póñase en contacto co usuario ou co administrador"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_right_overview_search
+#, fuzzy
 msgid "By user"
-msgstr ""
+msgstr "Por usuario"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_right_overview_search
+#, fuzzy
 msgid "By vault"
-msgstr ""
+msgstr "Por segredo"
 
 #. module: vault
 #. odoo-javascript
@@ -184,70 +215,82 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_import_wizard
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_send_wizard
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_store_wizard
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/templates.xml:0
+#, fuzzy
 msgid "Characters:"
-msgstr ""
+msgstr "Caracteres:"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_entry__child_ids
+#, fuzzy
 msgid "Child"
-msgstr ""
+msgstr "Fillo"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_entry_form
+#, fuzzy
 msgid "Childs"
-msgstr ""
+msgstr "Fillas"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_export_wizard
+#, fuzzy
 msgid "Close"
-msgstr ""
+msgstr "Pechar"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_abstract_field__entry_name
 #: model:ir.model.fields,field_description:vault.field_vault_entry__complete_name
 #: model:ir.model.fields,field_description:vault.field_vault_field__entry_name
 #: model:ir.model.fields,field_description:vault.field_vault_file__entry_name
+#, fuzzy
 msgid "Complete Name"
-msgstr ""
+msgstr "Nome completo"
 
 #. module: vault
 #: model:ir.model,name:vault.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/controller.esm.js:0
+#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/templates.xml:0
+#, fuzzy
 msgid "Confirm your password:"
-msgstr ""
+msgstr "Confirme o seu contrasinal:"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_entry_form
+#, fuzzy
 msgid "Content"
-msgstr ""
+msgstr "Contido"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/templates.xml:0
+#, fuzzy
 msgid "Copy to clipboard"
-msgstr ""
+msgstr "Copiar ao portapapeis"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_right__perm_create
+#, fuzzy
 msgid "Create"
-msgstr ""
+msgstr "Crear"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__create_uid
@@ -265,20 +308,23 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__create_uid
 #: model:ir.model.fields,field_description:vault.field_vault_store_wizard__create_uid
 #: model:ir.model.fields,field_description:vault.field_vault_tag__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/models/vault_inbox.py:0
+#, fuzzy
 msgid "Created by %(name)s via %(ip)s"
-msgstr ""
+msgstr "Creado por %(name)s a través de %(ip)s"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/wizards/vault_send_wizard.py:0
+#, fuzzy
 msgid "Created by %s"
-msgstr ""
+msgstr "Creado por %s"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__create_date
@@ -296,39 +342,46 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__create_date
 #: model:ir.model.fields,field_description:vault.field_vault_store_wizard__create_date
 #: model:ir.model.fields,field_description:vault.field_vault_tag__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_import_wizard__crypted_content
+#, fuzzy
 msgid "Crypted Content"
-msgstr ""
+msgstr "Contido cifrado"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__current
+#, fuzzy
 msgid "Current"
-msgstr ""
+msgstr "Actual"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_import_wizard
+#, fuzzy
 msgid "Custom JSON format <b>.json</b>"
-msgstr ""
+msgstr "Formato JSON personalizado <b>.json</b>"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_import_wizard__content
+#, fuzzy
 msgid "Database"
-msgstr ""
+msgstr "Base de datos"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_right__perm_delete
+#, fuzzy
 msgid "Delete"
-msgstr ""
+msgstr "Eliminar"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/controller.esm.js:0
+#, fuzzy
 msgid "Discard"
-msgstr ""
+msgstr "Descartar"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__display_name
@@ -346,31 +399,36 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__display_name
 #: model:ir.model.fields,field_description:vault.field_vault_store_wizard__display_name
 #: model:ir.model.fields,field_description:vault.field_vault_tag__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/controller.esm.js:0
+#, fuzzy
 msgid "Do you really want to create a new key pair and set it active?"
-msgstr ""
+msgstr "Realmente quere crear un novo par de claves e activalo?"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_export_wizard__content
+#, fuzzy
 msgid "Download"
-msgstr ""
+msgstr "Descargar"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/templates.xml:0
+#, fuzzy
 msgid "Enter"
-msgstr ""
+msgstr "Intro"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/templates.xml:0
+#, fuzzy
 msgid "Enter your password:"
-msgstr ""
+msgstr "Ingrese o seu contrasinal:"
 
 #. module: vault
 #: model:ir.actions.act_window,name:vault.action_open_entries
@@ -378,8 +436,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_export_wizard__entry_id
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_entry_search
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_form
+#, fuzzy
 msgid "Entries"
-msgstr ""
+msgstr "Asentos"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_abstract_field__entry_id
@@ -387,40 +446,47 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_file__entry_id
 #: model:ir.model.fields,field_description:vault.field_vault_log__entry_id
 #: model:ir.model.fields,field_description:vault.field_vault_store_wizard__entry_id
+#, fuzzy
 msgid "Entry"
-msgstr ""
+msgstr "Asento"
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_entry
+#, fuzzy
 msgid "Entry inside a vault"
-msgstr ""
+msgstr "Entrada dentro dun segredo"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/models/vault_log.py:0
+#, fuzzy
 msgid "Error"
-msgstr ""
+msgstr "Erro"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_inbox__expiration
+#, fuzzy
 msgid "Expiration"
-msgstr ""
+msgstr "Vencemento"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_entry__expired
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_entry_search
+#, fuzzy
 msgid "Expired"
-msgstr ""
+msgstr "Caducado"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_entry__expire_date
+#, fuzzy
 msgid "Expires on"
-msgstr ""
+msgstr "Expira en"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_config_settings__group_vault_export
+#, fuzzy
 msgid "Export Vaults"
-msgstr ""
+msgstr "Exportar segredos"
 
 #. module: vault
 #. odoo-python
@@ -428,92 +494,108 @@ msgstr ""
 #: code:addons/vault/models/vault_entry.py:0
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_entry_form
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_form
+#, fuzzy
 msgid "Export to file"
-msgstr ""
+msgstr "Exportar a ficheiro"
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_export_wizard
+#, fuzzy
 msgid "Export wizard for vaults"
-msgstr ""
+msgstr "Asistente de exportación para segredos"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/vault.esm.js:0
+#, fuzzy
 msgid "Failed to export keys to object store"
-msgstr ""
+msgstr "Fallo na exportación de claves ao almacén de obxectos"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/vault.esm.js:0
+#, fuzzy
 msgid "Failed to export the keys to the database"
-msgstr ""
+msgstr "Fallo na exportación de claves á base de datos"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/vault.esm.js:0
+#, fuzzy
 msgid "Failed to import keys from database"
-msgstr ""
+msgstr "Fallo na importación de claves desde a base de datos"
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_field
+#, fuzzy
 msgid "Field of a vault"
-msgstr ""
+msgstr "Campo dun segredo"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault__field_ids
 #: model:ir.model.fields,field_description:vault.field_vault_entry__field_ids
+#, fuzzy
 msgid "Fields"
-msgstr ""
+msgstr "Campos"
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_file
+#, fuzzy
 msgid "File of a vault"
-msgstr ""
+msgstr "Ficheiro dun segredo"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.inbox
+#, fuzzy
 msgid "File to share:"
-msgstr ""
+msgstr "Ficheiro para compartir:"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_inbox__filename
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__filename
+#, fuzzy
 msgid "Filename"
-msgstr ""
+msgstr "Nome do ficheiro"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault__file_ids
 #: model:ir.model.fields,field_description:vault.field_vault_entry__file_ids
+#, fuzzy
 msgid "Files"
-msgstr ""
+msgstr "Ficheiros"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__fingerprint
+#, fuzzy
 msgid "Fingerprint"
-msgstr ""
+msgstr "Pegada dixital"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/templates.xml:0
+#, fuzzy
 msgid "Generate"
-msgstr ""
+msgstr "Xerar"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/templates.xml:0
+#, fuzzy
 msgid "Generate a new secret:"
-msgstr ""
+msgstr "Xerar un novo segredo:"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_right_overview_search
+#, fuzzy
 msgid "Grouped"
-msgstr ""
+msgstr "Agrupado"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/templates.xml:0
+#, fuzzy
 msgid "Hide"
-msgstr ""
+msgstr "Ocultar"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__id
@@ -531,28 +613,35 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__id
 #: model:ir.model.fields,field_description:vault.field_vault_store_wizard__id
 #: model:ir.model.fields,field_description:vault.field_vault_tag__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: vault
 #: model:ir.model.fields,help:vault.field_vault_inbox__expiration
+#, fuzzy
 msgid "If expired the inbox can't be written using the link"
 msgstr ""
+"Se caducou, non se pode escribir na bandexa de entrada utilizando a ligazón"
 
 #. module: vault
 #: model:ir.model.fields,help:vault.field_vault_inbox__accesses
+#, fuzzy
 msgid "If this is 0 the inbox can't be written using the link"
 msgstr ""
+"Se isto é 0, non se pode escribir na bandexa de entrada usando a ligazón"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_import_wizard
+#, fuzzy
 msgid "Import"
-msgstr ""
+msgstr "Importar"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_config_settings__group_vault_import
+#, fuzzy
 msgid "Import Vaults"
-msgstr ""
+msgstr "Importar segredos"
 
 #. module: vault
 #. odoo-python
@@ -560,81 +649,95 @@ msgstr ""
 #: code:addons/vault/models/vault_entry.py:0
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_entry_form
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_form
+#, fuzzy
 msgid "Import from file"
-msgstr ""
+msgstr "Importar desde ficheiro"
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_import_wizard
+#, fuzzy
 msgid "Import wizard for vaults"
-msgstr ""
+msgstr "Asistente de importación para segredos"
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_import_wizard_path
+#, fuzzy
 msgid "Import wizard path for vaults"
-msgstr ""
+msgstr "Ruta do asistente de importación para segredos"
 
 #. module: vault
 #: model:ir.actions.act_window,name:vault.action_vault_inbox
 #: model:ir.model.fields,field_description:vault.field_res_users__inbox_ids
 #: model:ir.model.fields,field_description:vault.field_vault_inbox_log__inbox_id
 #: model:ir.ui.menu,name:vault.menu_vault_inbox
+#, fuzzy
 msgid "Inbox"
-msgstr ""
+msgstr "Bandexa de entrada"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users__inbox_enabled
+#, fuzzy
 msgid "Inbox Enabled"
-msgstr ""
+msgstr "Bandexa de entrada activada"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users__inbox_link
 #: model:ir.model.fields,field_description:vault.field_vault_inbox__inbox_link
+#, fuzzy
 msgid "Inbox Link"
-msgstr ""
+msgstr "Ligazón da bandexa de entrada"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users__inbox_token
+#, fuzzy
 msgid "Inbox Token"
-msgstr ""
+msgstr "Token da bandexa de entrada"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_export_wizard__include_childs
+#, fuzzy
 msgid "Include Childs"
-msgstr ""
+msgstr "Incluír fillos"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/models/vault_log.py:0
+#, fuzzy
 msgid "Information"
-msgstr ""
+msgstr "Información"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/wizards/vault_import_wizard.py:0
+#, fuzzy
 msgid "Invalid file to import from"
-msgstr ""
+msgstr "Ficheiro non válido para importar"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/models/res_users_key.py:0
+#, fuzzy
 msgid "Invalid parameter"
-msgstr ""
+msgstr "Parámetro non válido"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/controllers/main.py:0
+#, fuzzy
 msgid "Invalid token"
-msgstr ""
+msgstr "Token non válido"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_users_form_keys_modif
+#, fuzzy
 msgid "Invalidate private key"
-msgstr ""
+msgstr "Invalidar clave privada"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__iterations
+#, fuzzy
 msgid "Iterations"
-msgstr ""
+msgstr "Iteracións"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__iv
@@ -644,43 +747,50 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_inbox__iv
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__iv
 #: model:ir.model.fields,field_description:vault.field_vault_store_wizard__iv
+#, fuzzy
 msgid "Iv"
-msgstr ""
+msgstr "Iv"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_import_wizard
+#, fuzzy
 msgid "Keepass Database <b>.kdbx</b>"
-msgstr ""
+msgstr "Base de datos Keepass <b>.kdbx</b>"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_inbox__key
 #: model:ir.model.fields,field_description:vault.field_vault_right__key
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__key
 #: model:ir.model.fields,field_description:vault.field_vault_store_wizard__key
+#, fuzzy
 msgid "Key"
-msgstr ""
+msgstr "Clave"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/user_menu.esm.js:0
+#, fuzzy
 msgid "Key Management"
-msgstr ""
+msgstr "Xestión de claves"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__key_user
+#, fuzzy
 msgid "Key User"
-msgstr ""
+msgstr "Clave de usuario"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/templates.xml:0
+#, fuzzy
 msgid "Keyfile:"
-msgstr ""
+msgstr "Ficheiro de chaves:"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users__keys
+#, fuzzy
 msgid "Keys"
-msgstr ""
+msgstr "Claves"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__write_uid
@@ -698,8 +808,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__write_uid
 #: model:ir.model.fields,field_description:vault.field_vault_store_wizard__write_uid
 #: model:ir.model.fields,field_description:vault.field_vault_tag__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__write_date
@@ -717,14 +828,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__write_date
 #: model:ir.model.fields,field_description:vault.field_vault_store_wizard__write_date
 #: model:ir.model.fields,field_description:vault.field_vault_tag__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/templates.xml:0
+#, fuzzy
 msgid "Length:"
-msgstr ""
+msgstr "Lonxitude:"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault__log_ids
@@ -732,18 +845,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_inbox__log_ids
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_entry_form
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_form
+#, fuzzy
 msgid "Log"
-msgstr ""
+msgstr "Rexistrar"
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_log
+#, fuzzy
 msgid "Log entry of a vault"
-msgstr ""
+msgstr "Rexistro de entrada dun segredo"
 
 #. module: vault
 #: model:ir.actions.act_window,name:vault.action_res_users_keys
+#, fuzzy
 msgid "Manage my keys"
-msgstr ""
+msgstr "Xestionar as miñas claves"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault__master_key
@@ -754,35 +870,41 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_import_wizard__master_key
 #: model:ir.model.fields,field_description:vault.field_vault_right__master_key
 #: model:ir.model.fields,field_description:vault.field_vault_store_wizard__master_key
+#, fuzzy
 msgid "Master Key"
-msgstr ""
+msgstr "Clave mestra"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_log__message
+#, fuzzy
 msgid "Message"
-msgstr ""
+msgstr "Mensaxe"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/controllers/main.py:0
+#, fuzzy
 msgid "Missing filename"
-msgstr ""
+msgstr "Falta o nome do ficheiro"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/common/vault_utils_service.esm.js:0
+#, fuzzy
 msgid "Missing password"
-msgstr ""
+msgstr "Falta o contrasinal"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_store_wizard__model
+#, fuzzy
 msgid "Model"
-msgstr ""
+msgstr "Modelo"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_config_settings__module_vault_share
+#, fuzzy
 msgid "Module Vault Share"
-msgstr ""
+msgstr "Módulo Vault Share"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault__name
@@ -798,80 +920,94 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__name
 #: model:ir.model.fields,field_description:vault.field_vault_store_wizard__name
 #: model:ir.model.fields,field_description:vault.field_vault_tag__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.inbox
+#, fuzzy
 msgid "Name of your secret:"
-msgstr ""
+msgstr "Nome do seu segredo:"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/wizards/vault_send_wizard.py:0
+#, fuzzy
 msgid "Neither a secret nor file was given"
-msgstr ""
+msgstr "Non se proporcionou un segredo nin un ficheiro"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_users_form_keys_modif
+#, fuzzy
 msgid "New inbox link"
-msgstr ""
+msgstr "Nova ligazón da bandexa de entrada"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_users_form_keys_modif
+#, fuzzy
 msgid "New private key"
-msgstr ""
+msgstr "Nova clave privada"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/controllers/main.py:0
+#, fuzzy
 msgid "No secret found"
-msgstr ""
+msgstr "Non se atopou ningún segredo"
 
 #. module: vault
 #: model:ir.model.constraint,message:vault.constraint_vault_inbox_value_check
 #: model:ir.model.constraint,message:vault.constraint_vault_send_wizard_value_check
+#, fuzzy
 msgid "No value found"
-msgstr ""
+msgstr "Non se atopou ningún valor"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_entry_search
+#, fuzzy
 msgid "Not Expired"
-msgstr ""
+msgstr "Non caducou"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault__note
 #: model:ir.model.fields,field_description:vault.field_vault_entry__note
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_entry_form
+#, fuzzy
 msgid "Note"
-msgstr ""
+msgstr "Nota"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault__user_id
 #: model:ir.model.fields,field_description:vault.field_vault_entry__user_id
+#, fuzzy
 msgid "Owner"
-msgstr ""
+msgstr "Propietario"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_entry__parent_id
+#, fuzzy
 msgid "Parent"
-msgstr ""
+msgstr "Pai"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_import_wizard__parent_id
+#, fuzzy
 msgid "Parent Entry"
-msgstr ""
+msgstr "Rexistro pai"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/templates.xml:0
+#, fuzzy
 msgid "Password:"
-msgstr ""
+msgstr "Contrasinal:"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_import_wizard__path
+#, fuzzy
 msgid "Path to import"
-msgstr ""
+msgstr "Ruta de importación"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault__perm_user
@@ -880,262 +1016,309 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_field__perm_user
 #: model:ir.model.fields,field_description:vault.field_vault_file__perm_user
 #: model:ir.model.fields,field_description:vault.field_vault_right__perm_user
+#, fuzzy
 msgid "Perm User"
-msgstr ""
+msgstr "Usuario permanente"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/export.esm.js:0
 #: code:addons/vault/static/src/backend/import.esm.js:0
+#, fuzzy
 msgid "Please enter the password for the database"
-msgstr ""
+msgstr "Por favor, introduza o contrasinal da base de datos"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/import.esm.js:0
+#, fuzzy
 msgid "Please enter the password for the keepass database"
-msgstr ""
+msgstr "Por favor, introduza o contrasinal da base de datos de Keepass"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/vault.esm.js:0
+#, fuzzy
 msgid "Please enter the password for your private key"
-msgstr ""
+msgstr "Por favor, introduza o contrasinal da súa clave privada"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/templates.xml:0
+#, fuzzy
 msgid "Please enter your password or upload a keyfile:"
-msgstr ""
+msgstr "Por favor, introduza o seu contrasinal ou suba un ficheiro de chaves:"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/controllers/main.py:0
+#, fuzzy
 msgid "Please specify a name"
-msgstr ""
+msgstr "Por favor, especifique un nome"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__private
+#, fuzzy
 msgid "Private"
-msgstr ""
+msgstr "Privado"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__public
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__public
+#, fuzzy
 msgid "Public"
-msgstr ""
+msgstr "Público"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_right__public_key
+#, fuzzy
 msgid "Public Key"
-msgstr ""
+msgstr "Clave pública"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_form
+#, fuzzy
 msgid "Re-encrypt"
-msgstr ""
+msgstr "Reencriptar"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault__reencrypt_required
+#, fuzzy
 msgid "Reencrypt Required"
-msgstr ""
+msgstr "Necesita reencriptarse"
 
 #. module: vault
 #: model:ir.actions.act_window,name:vault.action_vault_right
 #: model:ir.model.fields,field_description:vault.field_vault__right_ids
 #: model:ir.ui.menu,name:vault.menu_vault_right
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_form
+#, fuzzy
 msgid "Rights"
-msgstr ""
+msgstr "Dereitos"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__salt
+#, fuzzy
 msgid "Salt"
-msgstr ""
+msgstr "Sal"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/vault_export_file.esm.js:0
 #: code:addons/vault/static/src/backend/fields/vault_file.esm.js:0
+#, fuzzy
 msgid "Save As..."
-msgstr ""
+msgstr "Gardar como..."
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/templates.xml:0
+#, fuzzy
 msgid "Save in a vault"
-msgstr ""
+msgstr "Gardar nun vault"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_inbox__secret
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__secret
 #: model:ir.model.fields,field_description:vault.field_vault_store_wizard__secret
 #: model_terms:ir.ui.view,arch_db:vault.inbox
+#, fuzzy
 msgid "Secret"
-msgstr ""
+msgstr "Segredo"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_inbox__secret_file
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__secret_file
+#, fuzzy
 msgid "Secret File"
-msgstr ""
+msgstr "Ficheiro secreto"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_store_wizard__secret_temporary
+#, fuzzy
 msgid "Secret Temporary"
-msgstr ""
+msgstr "Segredo temporal"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.inbox
+#, fuzzy
 msgid "Secret to share:"
-msgstr ""
+msgstr "Segredo para compartir:"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/common/vault_utils_service.esm.js:0
+#, fuzzy
 msgid "Select at least one character set"
-msgstr ""
+msgstr "Seleccione polo menos un conxunto de caracteres"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_send_wizard
+#, fuzzy
 msgid "Send"
-msgstr ""
+msgstr "Enviar"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/templates.xml:0
+#, fuzzy
 msgid "Send the secret to an user"
-msgstr ""
+msgstr "Enviar o segredo a un usuario"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/vault_mixin.esm.js:0
+#, fuzzy
 msgid "Send the secret to another user"
-msgstr ""
+msgstr "Enviar o segredo a outro usuario"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_right__perm_share
+#, fuzzy
 msgid "Share"
-msgstr ""
+msgstr "Compartir"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/templates.xml:0
+#, fuzzy
 msgid "Show"
-msgstr ""
+msgstr "Mostrar"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/controllers/main.py:0
+#, fuzzy
 msgid "Something went wrong with the encryption"
-msgstr ""
+msgstr "Algo foi mal no cifrado"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/templates.xml:0
+#, fuzzy
 msgid "Special"
-msgstr ""
+msgstr "Especial"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_log__state
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_store_wizard
+#, fuzzy
 msgid "Store"
-msgstr ""
+msgstr "Tenda"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/vault_inbox_mixin.esm.js:0
+#, fuzzy
 msgid "Store the secret in a vault"
-msgstr ""
+msgstr "Garde o segredo nun almacén de segredos"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.inbox
+#, fuzzy
 msgid "Submit secret"
-msgstr ""
+msgstr "Enviar segredo"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/controllers/main.py:0
+#, fuzzy
 msgid "Successfully stored"
-msgstr ""
+msgstr "Gardado correctamente"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_entry__tags
+#, fuzzy
 msgid "Tags"
-msgstr ""
+msgstr "Etiquetas"
 
 #. module: vault
 #: model:ir.model.constraint,message:vault.constraint_vault_entry_vault_uuid_uniq
 #: model:ir.model.constraint,message:vault.constraint_vault_uuid_uniq
+#, fuzzy
 msgid "The UUID must be unique."
-msgstr ""
+msgstr "O UUID debe ser único."
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/vault_export_file.esm.js:0
 #: code:addons/vault/static/src/backend/fields/vault_file.esm.js:0
+#, fuzzy
 msgid "The field is empty, there's nothing to save!"
-msgstr ""
+msgstr "O campo está baleiro, non hai nada que gardar!"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_import_wizard
+#, fuzzy
 msgid "The files must end on one of the supported file type:"
-msgstr ""
+msgstr "Os ficheiros deben rematar nun dos tipos de ficheiro admitidos:"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/controller.esm.js:0
+#, fuzzy
 msgid "The following entries are broken:"
-msgstr ""
+msgstr "Os seguintes rexistros están rotos:"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/common/vault_utils_service.esm.js:0
+#, fuzzy
 msgid "The passwords aren't matching"
-msgstr ""
+msgstr "Os contrasinais non coinciden"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/models/abstract_vault.py:0
+#, fuzzy
 msgid ""
 "The requested operation can not be completed due to security restrictions."
 msgstr ""
+"A operación solicitada non se pode completar debido a restricións de "
+"seguridade."
 
 #. module: vault
 #: model:ir.model.constraint,message:vault.constraint_vault_tag_name_uniq
+#, fuzzy
 msgid "The tag must be unique!"
-msgstr ""
+msgstr "A etiqueta debe ser única!"
 
 #. module: vault
 #: model:ir.model.constraint,message:vault.constraint_vault_right_user_uniq
+#, fuzzy
 msgid "The user must be unique"
-msgstr ""
+msgstr "O usuario debe ser único"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_inbox__token
+#, fuzzy
 msgid "Token"
-msgstr ""
+msgstr "Token"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/import.esm.js:0
+#, fuzzy
 msgid "Unsupported file to import"
-msgstr ""
+msgstr "Ficheiro non compatible para importar"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_entry__url
+#, fuzzy
 msgid "Url"
-msgstr ""
+msgstr "URL"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/templates.xml:0
+#, fuzzy
 msgid "Use password"
-msgstr ""
+msgstr "Usar contrasinal"
 
 #. module: vault
 #: model:ir.model,name:vault.model_res_users
@@ -1143,21 +1326,27 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_log__user_id
 #: model:ir.model.fields,field_description:vault.field_vault_right__user_id
 #: model:ir.model.fields,field_description:vault.field_vault_send_wizard__user_id
+#, fuzzy
 msgid "User"
-msgstr ""
+msgstr "Usuario"
 
 #. module: vault
 #: model:ir.model,name:vault.model_res_users_key
+#, fuzzy
 msgid "User data of a vault"
-msgstr ""
+msgstr "Datos de usuario dun segredo"
 
 #. module: vault
 #: model:ir.model.fields,help:vault.field_vault_inbox__inbox_link
+#, fuzzy
 msgid ""
 "Using this link you can write to the current inbox. If you want people to "
 "create new inboxes you should give them your inbox link from your key "
 "management."
 msgstr ""
+"Con esta ligazón pode escribir na bandexa de entrada actual. Se quere que a "
+"xente cree novas bandexas de entrada, deberá darlle a ligazón da súa bandexa "
+"de entrada desde o seu xestor de claves."
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__uuid
@@ -1165,14 +1354,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:vault.field_vault_entry__uuid
 #: model:ir.model.fields,field_description:vault.field_vault_import_wizard__uuid
 #: model:ir.model.fields,field_description:vault.field_vault_import_wizard_path__uuid
+#, fuzzy
 msgid "Uuid"
-msgstr ""
+msgstr "Uuid"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_field__value
 #: model:ir.model.fields,field_description:vault.field_vault_file__value
+#, fuzzy
 msgid "Value"
-msgstr ""
+msgstr "Valor"
 
 #. module: vault
 #: model:ir.actions.act_window,name:vault.action_vault
@@ -1190,145 +1381,175 @@ msgstr ""
 #: model:ir.ui.menu,name:vault.menu_vault
 #: model_terms:ir.ui.view,arch_db:vault.res_config_settings_view_form
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_entry_search
+#, fuzzy
 msgid "Vault"
-msgstr ""
+msgstr "Segredos"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/vault_field.esm.js:0
+#, fuzzy
 msgid "Vault Field"
-msgstr ""
+msgstr "Campo de segredo"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/vault_file.esm.js:0
+#, fuzzy
 msgid "Vault File"
-msgstr ""
+msgstr "Ficheiro de segredo"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/vault_inbox_field.esm.js:0
+#, fuzzy
 msgid "Vault Inbox Field"
-msgstr ""
+msgstr "Campo da bandexa de entrada de segredos"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/vault_inbox_file.esm.js:0
+#, fuzzy
 msgid "Vault Inbox File"
-msgstr ""
+msgstr "Ficheiro da bandexa de entrada de segredos"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users__vault_right_ids
+#, fuzzy
 msgid "Vault Right"
-msgstr ""
+msgstr "Permiso de segredos"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.res_config_settings_view_form
+#, fuzzy
 msgid "Vault Share"
-msgstr ""
+msgstr "Compartir segredo"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/fields/vault_export_file.esm.js:0
+#, fuzzy
 msgid "Vault export file"
-msgstr ""
+msgstr "Ficheiro de exportación de vault"
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_inbox_log
+#, fuzzy
 msgid "Vault inbox log"
-msgstr ""
+msgstr "Rexistro da bandexa de entrada de segredos"
 
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/controller.esm.js:0
+#, fuzzy
 msgid "Vault is not supported"
-msgstr ""
+msgstr "Segredos non é compatible"
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_right
+#, fuzzy
 msgid "Vault rights"
-msgstr ""
+msgstr "Permisos de segredos"
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_inbox
+#, fuzzy
 msgid "Vault share incoming secrets"
-msgstr ""
+msgstr "Compartir os segredos entrantes do almacén de segredos"
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_tag
+#, fuzzy
 msgid "Vault tag"
-msgstr ""
+msgstr "Etiqueta de vault"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_entry_search
+#, fuzzy
 msgid "Vaults"
-msgstr ""
+msgstr "Segredos"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_form
+#, fuzzy
 msgid "Verify"
-msgstr ""
+msgstr "Verificar"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_res_users_key__version
+#, fuzzy
 msgid "Version"
-msgstr ""
+msgstr "Versión"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/models/vault_log.py:0
+#, fuzzy
 msgid "Warning"
-msgstr ""
+msgstr "Advertencia"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_entry_search
+#, fuzzy
 msgid "With Content"
-msgstr ""
+msgstr "Con contido"
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_entry_search
+#, fuzzy
 msgid "Without Content"
-msgstr ""
+msgstr "Sen contido"
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_store_wizard
+#, fuzzy
 msgid "Wizard store a shared secret in a vault"
-msgstr ""
+msgstr "Asistente para almacenar un segredo compartido nunha bóveda"
 
 #. module: vault
 #: model:ir.model,name:vault.model_vault_send_wizard
+#, fuzzy
 msgid "Wizard to send another user a secret"
-msgstr ""
+msgstr "Asistente para enviar un segredo a outro usuario"
 
 #. module: vault
 #: model:ir.model.fields,field_description:vault.field_vault_right__perm_write
+#, fuzzy
 msgid "Write"
-msgstr ""
+msgstr "Escribir"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/models/vault_inbox.py:0
+#, fuzzy
 msgid "Written by %(name)s via %(ip)s"
-msgstr ""
+msgstr "Escrito por %(name)s vía %(ip)s"
 
 #. module: vault
 #. odoo-python
 #: code:addons/vault/models/vault_entry.py:0
+#, fuzzy
 msgid "You can not create recursive entries."
-msgstr ""
+msgstr "Non pode crear rexistros recursivos."
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_vault_send_wizard
+#, fuzzy
 msgid ""
 "You can only send the secret to the user who has generated a key-pair.\n"
 "                        If an user is not showing please ask him to generate these."
 msgstr ""
+"Só se pode enviar o segredo ao usuario que xerou un par de claves.\n"
+"                        Se un usuario non aparece, pídalle que as xere."
 
 #. module: vault
 #: model_terms:ir.ui.view,arch_db:vault.view_users_form_keys_modif
+#, fuzzy
 msgid ""
 "You will loose access to all vaults and your inbox. Do you want to continue?"
 msgstr ""
+"Perderá o acceso a todos os seus segredos e á súa bandexa de entrada. Desexa "
+"continuar?"
 
 #. module: vault
 #. odoo-javascript
@@ -1339,5 +1560,6 @@ msgstr ""
 #. module: vault
 #. odoo-javascript
 #: code:addons/vault/static/src/backend/controller.esm.js:0
+#, fuzzy
 msgid "of entry"
-msgstr ""
+msgstr "de entrada"
