@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_auth_email_otp_system,auth.email.otp system,auth.email.otp,base.group_system,rd,
+access_auth_email_otp_log_system,auth.email.otp.log system,auth.email.otp.log,base.group_system,rd,

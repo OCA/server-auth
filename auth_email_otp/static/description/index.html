@@ -1,0 +1,553 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="generator" content="Docutils: https://docutils.sourceforge.io/" />
+<title>Email OTP Login</title>
+<style type="text/css">
+
+/*
+:Author: David Goodger (goodger@python.org)
+:Id: $Id: html4css1.css 9511 2024-01-13 09:50:07Z milde $
+:Copyright: This stylesheet has been placed in the public domain.
+
+Default cascading style sheet for the HTML output of Docutils.
+Despite the name, some widely supported CSS2 features are used.
+
+See https://docutils.sourceforge.io/docs/howto/html-stylesheets.html for how to
+customize this style sheet.
+*/
+
+/* used to remove borders from tables and images */
+.borderless, table.borderless td, table.borderless th {
+  border: 0 }
+
+table.borderless td, table.borderless th {
+  /* Override padding for "table.docutils td" with "! important".
+     The right padding separates the table cells. */
+  padding: 0 0.5em 0 0 ! important }
+
+.first {
+  /* Override more specific margin styles with "! important". */
+  margin-top: 0 ! important }
+
+.last, .with-subtitle {
+  margin-bottom: 0 ! important }
+
+.hidden {
+  display: none }
+
+.subscript {
+  vertical-align: sub;
+  font-size: smaller }
+
+.superscript {
+  vertical-align: super;
+  font-size: smaller }
+
+a.toc-backref {
+  text-decoration: none ;
+  color: black }
+
+blockquote.epigraph {
+  margin: 2em 5em ; }
+
+dl.docutils dd {
+  margin-bottom: 0.5em }
+
+object[type="image/svg+xml"], object[type="application/x-shockwave-flash"] {
+  overflow: hidden;
+}
+
+/* Uncomment (and remove this text!) to get bold-faced definition list terms
+dl.docutils dt {
+  font-weight: bold }
+*/
+
+div.abstract {
+  margin: 2em 5em }
+
+div.abstract p.topic-title {
+  font-weight: bold ;
+  text-align: center }
+
+div.admonition, div.attention, div.caution, div.danger, div.error,
+div.hint, div.important, div.note, div.tip, div.warning {
+  margin: 2em ;
+  border: medium outset ;
+  padding: 1em }
+
+div.admonition p.admonition-title, div.hint p.admonition-title,
+div.important p.admonition-title, div.note p.admonition-title,
+div.tip p.admonition-title {
+  font-weight: bold ;
+  font-family: sans-serif }
+
+div.attention p.admonition-title, div.caution p.admonition-title,
+div.danger p.admonition-title, div.error p.admonition-title,
+div.warning p.admonition-title, .code .error {
+  color: red ;
+  font-weight: bold ;
+  font-family: sans-serif }
+
+/* Uncomment (and remove this text!) to get reduced vertical space in
+   compound paragraphs.
+div.compound .compound-first, div.compound .compound-middle {
+  margin-bottom: 0.5em }
+
+div.compound .compound-last, div.compound .compound-middle {
+  margin-top: 0.5em }
+*/
+
+div.dedication {
+  margin: 2em 5em ;
+  text-align: center ;
+  font-style: italic }
+
+div.dedication p.topic-title {
+  font-weight: bold ;
+  font-style: normal }
+
+div.figure {
+  margin-left: 2em ;
+  margin-right: 2em }
+
+div.footer, div.header {
+  clear: both;
+  font-size: smaller }
+
+div.line-block {
+  display: block ;
+  margin-top: 1em ;
+  margin-bottom: 1em }
+
+div.line-block div.line-block {
+  margin-top: 0 ;
+  margin-bottom: 0 ;
+  margin-left: 1.5em }
+
+div.sidebar {
+  margin: 0 0 0.5em 1em ;
+  border: medium outset ;
+  padding: 1em ;
+  background-color: #ffffee ;
+  width: 40% ;
+  float: right ;
+  clear: right }
+
+div.sidebar p.rubric {
+  font-family: sans-serif ;
+  font-size: medium }
+
+div.system-messages {
+  margin: 5em }
+
+div.system-messages h1 {
+  color: red }
+
+div.system-message {
+  border: medium outset ;
+  padding: 1em }
+
+div.system-message p.system-message-title {
+  color: red ;
+  font-weight: bold }
+
+div.topic {
+  margin: 2em }
+
+h1.section-subtitle, h2.section-subtitle, h3.section-subtitle,
+h4.section-subtitle, h5.section-subtitle, h6.section-subtitle {
+  margin-top: 0.4em }
+
+h1.title {
+  text-align: center }
+
+h2.subtitle {
+  text-align: center }
+
+hr.docutils {
+  width: 75% }
+
+img.align-left, .figure.align-left, object.align-left, table.align-left {
+  clear: left ;
+  float: left ;
+  margin-right: 1em }
+
+img.align-right, .figure.align-right, object.align-right, table.align-right {
+  clear: right ;
+  float: right ;
+  margin-left: 1em }
+
+img.align-center, .figure.align-center, object.align-center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+table.align-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.align-left {
+  text-align: left }
+
+.align-center {
+  clear: both ;
+  text-align: center }
+
+.align-right {
+  text-align: right }
+
+/* reset inner alignment in figures */
+div.align-right {
+  text-align: inherit }
+
+/* div.align-center * { */
+/*   text-align: left } */
+
+.align-top    {
+  vertical-align: top }
+
+.align-middle {
+  vertical-align: middle }
+
+.align-bottom {
+  vertical-align: bottom }
+
+ol.simple, ul.simple {
+  margin-bottom: 1em }
+
+ol.arabic {
+  list-style: decimal }
+
+ol.loweralpha {
+  list-style: lower-alpha }
+
+ol.upperalpha {
+  list-style: upper-alpha }
+
+ol.lowerroman {
+  list-style: lower-roman }
+
+ol.upperroman {
+  list-style: upper-roman }
+
+p.attribution {
+  text-align: right ;
+  margin-left: 50% }
+
+p.caption {
+  font-style: italic }
+
+p.credits {
+  font-style: italic ;
+  font-size: smaller }
+
+p.label {
+  white-space: nowrap }
+
+p.rubric {
+  font-weight: bold ;
+  font-size: larger ;
+  color: maroon ;
+  text-align: center }
+
+p.sidebar-title {
+  font-family: sans-serif ;
+  font-weight: bold ;
+  font-size: larger }
+
+p.sidebar-subtitle {
+  font-family: sans-serif ;
+  font-weight: bold }
+
+p.topic-title {
+  font-weight: bold }
+
+pre.address {
+  margin-bottom: 0 ;
+  margin-top: 0 ;
+  font: inherit }
+
+pre.literal-block, pre.doctest-block, pre.math, pre.code {
+  margin-left: 2em ;
+  margin-right: 2em }
+
+pre.code .ln { color: gray; } /* line numbers */
+pre.code, code { background-color: #eeeeee }
+pre.code .comment, code .comment { color: #5C6576 }
+pre.code .keyword, code .keyword { color: #3B0D06; font-weight: bold }
+pre.code .literal.string, code .literal.string { color: #0C5404 }
+pre.code .name.builtin, code .name.builtin { color: #352B84 }
+pre.code .deleted, code .deleted { background-color: #DEB0A1}
+pre.code .inserted, code .inserted { background-color: #A3D289}
+
+span.classifier {
+  font-family: sans-serif ;
+  font-style: oblique }
+
+span.classifier-delimiter {
+  font-family: sans-serif ;
+  font-weight: bold }
+
+span.interpreted {
+  font-family: sans-serif }
+
+span.option {
+  white-space: nowrap }
+
+span.pre {
+  white-space: pre }
+
+span.problematic, pre.problematic {
+  color: red }
+
+span.section-subtitle {
+  /* font-size relative to parent (h1..h6 element) */
+  font-size: 80% }
+
+table.citation {
+  border-left: solid 1px gray;
+  margin-left: 1px }
+
+table.docinfo {
+  margin: 2em 4em }
+
+table.docutils {
+  margin-top: 0.5em ;
+  margin-bottom: 0.5em }
+
+table.footnote {
+  border-left: solid 1px black;
+  margin-left: 1px }
+
+table.docutils td, table.docutils th,
+table.docinfo td, table.docinfo th {
+  padding-left: 0.5em ;
+  padding-right: 0.5em ;
+  vertical-align: top }
+
+table.docutils th.field-name, table.docinfo th.docinfo-name {
+  font-weight: bold ;
+  text-align: left ;
+  white-space: nowrap ;
+  padding-left: 0 }
+
+/* "booktabs" style (no vertical lines) */
+table.docutils.booktabs {
+  border: 0px;
+  border-top: 2px solid;
+  border-bottom: 2px solid;
+  border-collapse: collapse;
+}
+table.docutils.booktabs * {
+  border: 0px;
+}
+table.docutils.booktabs th {
+  border-bottom: thin solid;
+  text-align: left;
+}
+
+h1 tt.docutils, h2 tt.docutils, h3 tt.docutils,
+h4 tt.docutils, h5 tt.docutils, h6 tt.docutils {
+  font-size: 100% }
+
+ul.auto-toc {
+  list-style-type: none }
+
+</style>
+</head>
+<body>
+<div class="document">
+
+
+<a class="reference external image-reference" href="https://odoo-community.org/get-involved?utm_source=readme">
+<img alt="Odoo Community Association" src="https://odoo-community.org/readme-banner-image" />
+</a>
+<div class="section" id="email-otp-login">
+<h1>Email OTP Login</h1>
+<!-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!! This file is generated by oca-gen-addon-readme !!
+!! changes will be overwritten.                   !!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!! source digest: sha256:d28e53655e6c91874b3cf38d1f17a1a90956e9766f2a75b7b4b426e0e616818c
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/server-auth/tree/20.0/auth_email_otp"><img alt="OCA/server-auth" src="https://img.shields.io/badge/github-OCA%2Fserver--auth-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/server-auth-20-0/server-auth-20-0-auth_email_otp"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/server-auth&amp;target_branch=20.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
+<p>Passwordless login with a code sent by email, off until an administrator
+turns it on.</p>
+<ul class="simple">
+<li>The login page offers <em>Email me a login code</em>: the user enters their
+email or login and receives a login code by email.</li>
+<li>Login codes are digits, expire after a few minutes (5 by default) and
+work once. Asking for a new code cancels the previous one.</li>
+<li>Too many wrong tries cancel the code, and the user is emailed that it
+was cancelled and from which IP address.</li>
+<li>Code requests and wrong codes are limited per user and per IP address.</li>
+<li>The page answers the same for known and unknown emails.</li>
+<li>Codes already sent stop working when the user’s email, login or
+password changes, or when the user is archived.</li>
+<li>Optionally, internal users can no longer log in with a password.</li>
+<li>Identity checks for sensitive actions, such as creating an API key,
+accept a login code for users without two-factor authentication or
+without password login.</li>
+<li>Signup and password reset are unchanged.</li>
+</ul>
+<p><strong>Table of contents</strong></p>
+<div class="contents local topic" id="contents">
+<ul class="simple">
+<li><a class="reference internal" href="#configuration" id="toc-entry-1">Configuration</a></li>
+<li><a class="reference internal" href="#usage" id="toc-entry-2">Usage</a></li>
+<li><a class="reference internal" href="#known-issues-roadmap" id="toc-entry-3">Known issues / Roadmap</a></li>
+<li><a class="reference internal" href="#bug-tracker" id="toc-entry-4">Bug Tracker</a></li>
+<li><a class="reference internal" href="#credits" id="toc-entry-5">Credits</a><ul>
+<li><a class="reference internal" href="#authors" id="toc-entry-6">Authors</a></li>
+<li><a class="reference internal" href="#contributors" id="toc-entry-7">Contributors</a></li>
+<li><a class="reference internal" href="#maintainers" id="toc-entry-8">Maintainers</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="section" id="configuration">
+<h2><a class="toc-backref" href="#toc-entry-1">Configuration</a></h2>
+<p>Turn email codes on in <em>Settings &gt; General Settings &gt; Integrations &gt;
+Email OTP login</em>. They are off by default.</p>
+<p>Outgoing mail must work. The scheduled action <em>Email OTP Login: send
+login codes</em> sends the codes, so it needs a free cron worker within the
+code validity, or codes arrive late.</p>
+<p>Settings:</p>
+<ul class="simple">
+<li><strong>Code validity (minutes)</strong>: how long a code works (default 5).</li>
+<li><strong>Code length</strong>: digits in a code, 6 to 10 (default 6).</li>
+<li><strong>Wrong tries per code</strong>: wrong codes that cancel a code (default 3).</li>
+<li><strong>Codes per user and IP</strong>: codes sent to a user per window for one IP
+address (default 5).</li>
+<li><strong>Codes per user from all IPs</strong>: codes sent to a user per window
+(default 20).</li>
+<li><strong>Code requests per IP</strong>: requests from one IP address per window
+(default 20).</li>
+<li><strong>Wrong codes per IP</strong>: wrong codes from one IP address per window
+(default 20). An IP address at this limit cannot request codes either.</li>
+<li><strong>Wrong codes per user</strong>: wrong codes for one user per window, from
+any IP address (default 10). Each other IP address counts for at most
+<em>Wrong tries per code</em> (and always below this limit), so that one
+address cannot lock a user out.</li>
+</ul>
+<p>The two limits per user from all IPs do not block an IP address the user
+had a session from in the last 30 days: other addresses cannot lock a
+user out where they usually log in. The limits per IP still apply there.</p>
+<ul class="simple">
+<li><strong>Limit window (minutes)</strong>: how long the limits count (default 15).</li>
+<li><strong>No password login for internal users</strong>: see below (default off).</li>
+</ul>
+<p>Turning <em>Email OTP login</em> off also turns <em>No password login for internal
+users</em> off. The send job drops the waiting code requests the next time
+it runs.</p>
+<p><em>No password login for internal users</em> applies to internal users with an
+email address who are not in the group <em>Keep password login</em>. Portal
+users and users without an email address keep their password. Whoever
+turns the option on is added to <em>Keep password login</em>; add other
+administrators and service accounts too. RPC accepts only API keys from
+affected users. Affected users cannot change or remove their own email
+address: an administrator does it for them.</p>
+<p>If codes are not being sent (the scheduled action is stopped or deleted,
+or it has not run since a request that waits longer than a code is
+valid), the code page tells users to log in with their password,
+password login comes back for affected users until codes are sent again
+(RPC still takes only API keys), the settings page says so, and the log
+warns once an hour per worker process. A send job busy with many
+requests still counts as running. When a user’s code cannot be sent
+until it expires (the mail server refuses it, or sending fails), that
+user alone gets password login back for an hour.</p>
+<p>The old address is told of every change of a user’s email address. When
+a user changes their own address, or a non-administrator changes it, no
+login codes are sent to that user for 24 hours. <em>Settings &gt; Technical &gt;
+Security &gt; Login Code Attempts</em> (developer mode) lists code requests,
+wrong codes and email changes: delete entries to lift a limit or the
+wait.</p>
+<p>Two-factor authentication still applies after a login code. Users whose
+second factor is an email code (<tt class="docutils literal">auth_totp_mail</tt>) get no login code
+unless password login is off for them; then the login code is their only
+factor, as a second code would go to the same mailbox.</p>
+<p>With 6-digit codes and the default limits, guessing a user’s code is
+slow but possible over days: use longer codes on exposed sites. Install
+a captcha module (such as <tt class="docutils literal">google_recaptcha</tt>) on public sites. Behind
+a reverse proxy, run Odoo with <tt class="docutils literal"><span class="pre">--proxy-mode</span></tt>, and have the proxy set
+both <tt class="docutils literal"><span class="pre">X-Forwarded-For</span></tt> and <tt class="docutils literal"><span class="pre">X-Forwarded-Host</span></tt>: Odoo ignores the
+client address without the latter, and the per-IP limits would then
+count every user as the proxy. IPv6 addresses are limited per /64
+network.</p>
+<p>If mail breaks while password login is off, turn password login back on
+in <tt class="docutils literal">odoo shell</tt>:
+<tt class="docutils literal"><span class="pre">env[&quot;ir.config_parameter&quot;].set_bool(&quot;auth_email_otp.disable_password&quot;,</span> False)</tt>
+then <tt class="docutils literal">env.cr.commit()</tt>.</p>
+<p><em>Login Code Attempts</em> keeps IP addresses and browser names for at least
+24 hours, and a typed login only until its request is handled.</p>
+<p>Neutralizing a database turns email codes and <em>No password login for
+internal users</em> off. Uninstalling the module removes its settings; users
+who never set a password then need a password reset.</p>
+</div>
+<div class="section" id="usage">
+<h2><a class="toc-backref" href="#toc-entry-2">Usage</a></h2>
+<p>Once an administrator has turned on <em>Email OTP login</em>:</p>
+<ol class="arabic simple">
+<li>On the login page, click <strong>Email me a login code</strong>.</li>
+<li>Enter your email (or your login) and click <strong>Send me a code</strong>.</li>
+<li>Enter the code from the email and click <strong>Log in</strong>.</li>
+</ol>
+<p>To confirm your identity with a login code, for example in <em>Preferences
+&gt; Security</em>, click <strong>Email me a code</strong> and enter the code.</p>
+</div>
+<div class="section" id="known-issues-roadmap">
+<h2><a class="toc-backref" href="#toc-entry-3">Known issues / Roadmap</a></h2>
+<ul class="simple">
+<li>Wrong codes or code requests from a few IP addresses (four, with the
+default limits) can block a user’s codes for one limit window, at an
+IP address the user had no session from in the last 30 days.</li>
+<li>The identity check on the portal’s <em>Security</em> page (<tt class="docutils literal">/my/security</tt>)
+only asks for a password: users without password login use
+<em>Preferences &gt; Security</em> instead.</li>
+</ul>
+</div>
+<div class="section" id="bug-tracker">
+<h2><a class="toc-backref" href="#toc-entry-4">Bug Tracker</a></h2>
+<p>Bugs are tracked on <a class="reference external" href="https://github.com/OCA/server-auth/issues">GitHub Issues</a>.
+In case of trouble, please check there if your issue has already been reported.
+If you spotted it first, help us to smash it by providing a detailed and welcomed
+<a class="reference external" href="https://github.com/OCA/server-auth/issues/new?body=module:%20auth_email_otp%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**">feedback</a>.</p>
+<p>Do not contact contributors directly about support or help with technical issues.</p>
+</div>
+<div class="section" id="credits">
+<h2><a class="toc-backref" href="#toc-entry-5">Credits</a></h2>
+<div class="section" id="authors">
+<h3><a class="toc-backref" href="#toc-entry-6">Authors</a></h3>
+<ul class="simple">
+<li>Ra Mänd</li>
+</ul>
+</div>
+<div class="section" id="contributors">
+<h3><a class="toc-backref" href="#toc-entry-7">Contributors</a></h3>
+<ul class="simple">
+<li>Ra Mänd <a class="reference external" href="mailto:ram4nd&#64;gmail.com">ram4nd&#64;gmail.com</a></li>
+</ul>
+</div>
+<div class="section" id="maintainers">
+<h3><a class="toc-backref" href="#toc-entry-8">Maintainers</a></h3>
+<p>This module is maintained by the OCA.</p>
+<a class="reference external image-reference" href="https://odoo-community.org">
+<img alt="Odoo Community Association" src="https://odoo-community.org/logo.png" />
+</a>
+<p>OCA, or the Odoo Community Association, is a nonprofit organization whose
+mission is to support the collaborative development of Odoo features and
+promote its widespread use.</p>
+<p>Current <a class="reference external" href="https://odoo-community.org/page/maintainer-role">maintainer</a>:</p>
+<p><a class="reference external image-reference" href="https://github.com/ram4nd"><img alt="ram4nd" src="https://github.com/ram4nd.png?size=40px" /></a></p>
+<p>This module is part of the <a class="reference external" href="https://github.com/OCA/server-auth/tree/20.0/auth_email_otp">OCA/server-auth</a> project on GitHub.</p>
+<p>You are welcome to contribute. To learn how please visit <a class="reference external" href="https://odoo-community.org/page/Contribute">https://odoo-community.org/page/Contribute</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

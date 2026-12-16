@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Ra Mänd
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t t-name="auth_email_otp.CheckIdentityFormEmailOtp">
+        <p t-if="this.state.emailOtpSent">
+            We sent a code to <strong t-esc="this.state.emailOtpSent" />.
+        </p>
+        <p t-else="">Confirm it is you with a login code sent by email.</p>
+        <button
+            type="button"
+            class="btn btn-secondary w-100 mb-2"
+            t-on-click="this.onSendEmailOtp"
+        >
+            <t t-if="this.state.emailOtpSent">Send another code</t>
+            <t t-else="">Email me a code</t>
+        </button>
+        <input
+            name="email_otp_code"
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            class="form-control mb-2 text-center"
+            placeholder="Code"
+            aria-label="Code from the email"
+        />
+        <button type="submit" class="btn btn-primary w-100">Confirm</button>
+    </t>
+    <t
+        t-name="auth_email_otp.CheckIdentityLinkStringEmailOtp"
+    >Use a login code sent by email</t>
+</templates>

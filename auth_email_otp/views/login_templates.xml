@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Ra Mänd
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template
+        id="login_oauth"
+        inherit_id="web.login_oauth"
+        name="Email login code link"
+    >
+        <xpath expr="//t[@t-set='auth_btns']" position="after">
+            <!-- email_otp_body set in plain HTML for translations -->
+            <t t-set="email_otp_body">Email me a login code</t>
+            <t
+                t-set="auth_btns"
+                t-value="auth_btns + ([{
+                    'css_class': 'oi oi-fw',
+                    'icon': 'mail',
+                    'body': email_otp_body,
+                    'auth_link': '/web/login/email_otp?' + keep_query('redirect'),
+                    'list_item_class': 'o_auth_email_otp_link',
+                }] if request.env['res.users'].sudo()._auth_email_otp_enabled() else [])"
+            />
+        </xpath>
+    </template>
+
+    <template
+        id="login_password_hint"
+        inherit_id="web.login"
+        name="Email login code hint"
+    >
+        <xpath expr="//p[hasclass('alert-danger')][@t-if='error']" position="after">
+            <p
+                t-if="error and request.env['res.users'].sudo()._auth_email_otp_password_login_off()"
+                class="alert alert-info"
+                role="status"
+            >
+                Internal users log in with a code sent by email: use
+                <i>Email me a login code</i>.
+            </p>
+        </xpath>
+    </template>
+
+    <template id="login" name="Email login code">
+        <t t-call="web.login_layout">
+            <h1 class="visually-hidden">Login</h1>
+            <form
+                class="oe_login_form o_auth_email_otp_form"
+                role="form"
+                action="/web/login/email_otp"
+                method="post"
+                data-captcha="email_otp_login"
+            >
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    t-att-value="request.csrf_token()"
+                />
+                <input type="hidden" name="redirect" t-att-value="redirect" />
+                <t t-if="step == 'email'">
+                    <div class="mb-3 field-login">
+                        <label for="login" class="form-label">Email</label>
+                        <input
+                            id="login"
+                            class="form-control"
+                            type="text"
+                            placeholder="Enter your email"
+                            name="login"
+                            t-att-value="login"
+                            required="required"
+                            autofocus="autofocus"
+                            autocapitalize="off"
+                            autocomplete="username"
+                        />
+                    </div>
+                </t>
+                <t t-else="">
+                    <input type="hidden" name="login" t-att-value="login" />
+                    <p class="alert alert-info" role="status">
+                        If an account exists for <strong t-out="login" />,
+                        we are emailing it a login code.
+                        The code expires in <t t-out="validity" /> minutes.
+                    </p>
+                    <div class="mb-3">
+                        <label for="email_otp_code" class="form-label">Code</label>
+                        <input
+                            id="email_otp_code"
+                            class="form-control"
+                            type="text"
+                            name="email_otp_code"
+                            required="required"
+                            autofocus="autofocus"
+                            inputmode="numeric"
+                            pattern="[0-9 \-]*"
+                            autocomplete="one-time-code"
+                            maxlength="16"
+                        />
+                    </div>
+                </t>
+                <p t-if="error" class="alert alert-danger" role="alert">
+                    <t t-out="error" />
+                </p>
+                <div class="oe_login_buttons text-center d-grid mb-1 pt-3">
+                    <button
+                        t-if="step == 'email'"
+                        class="btn btn-primary"
+                        type="submit"
+                    >Send me a code</button>
+                    <button
+                        t-else=""
+                        class="btn btn-primary"
+                        type="submit"
+                    >Log in</button>
+                    <a
+                        t-if="step == 'code'"
+                        class="btn btn-link btn-sm mt-2"
+                        t-attf-href="/web/login/email_otp?{{ keep_query('redirect') }}"
+                    >Send a new code</a>
+                    <a
+                        class="btn btn-link btn-sm mt-2"
+                        t-attf-href="/web/login?{{ keep_query('redirect') }}"
+                    >Log in with a password</a>
+                </div>
+            </form>
+        </t>
+    </template>
+</odoo>
