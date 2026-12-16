@@ -25,6 +25,7 @@ addon | version | maintainers | summary
 [auth_oauth_multi_token](auth_oauth_multi_token/) | 20.0.1.0.0 |  | Allow multiple connection with the same OAuth account
 [impersonate_login](impersonate_login/) | 20.0.1.0.0 | <a href='https://github.com/Kev-Roche'><img src='https://github.com/Kev-Roche.png' width='32' height='32' style='border-radius:50%;' alt='Kev-Roche'/></a> | tools
 [vault](vault/) | 20.0.1.0.0 |  | Password vault integration in Odoo
+[vault_share](vault_share/) | 20.0.1.0.0 |  | Implementation of a mechanism to share secrets
 
 [//]: # (end addons)
 

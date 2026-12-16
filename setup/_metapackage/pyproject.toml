@@ -1,10 +1,11 @@
 [project]
 name = "odoo-addons-oca-server-auth"
-version = "20.0.20261214.0"
+version = "20.0.20261216.0"
 dependencies = [
     "odoo-addon-auth_oauth_multi_token==20.0.*",
     "odoo-addon-impersonate_login==20.0.*",
     "odoo-addon-vault==20.0.*",
+    "odoo-addon-vault_share==20.0.*",
 ]
 classifiers=[
     "Programming Language :: Python",
