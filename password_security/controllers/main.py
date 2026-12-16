@@ -17,8 +17,14 @@ _logger = logging.getLogger(__name__)
 class PasswordSecurityHome(AuthSignupHome):
     def do_signup(self, qcontext):
         password = qcontext.get("password")
+        # Preliminary checks only. ``request.env.user`` is the public user, or
+        # whoever is logged in when opening someone else's reset link: it is
+        # not the target account, so the contextual and history checks are
+        # left to ``_set_password``, which runs on the target user on both
+        # sign-up (create) and reset (write).
         user = request.env.user
-        user._check_password(password)
+        user._check_password_rules(password)
+        user._check_password_common(password)
         return super().do_signup(qcontext)
 
     @http.route()
