@@ -82,6 +82,10 @@ Contributors
 
   - Laura Cazorla <laura.cazorla@forgeflow.com>
 
+- `Nagarro <https://www.nagarro.com>`__:
+
+  - Sara Zambrano <shirashirodriguez@gmail.com>
+
 Maintainers
 -----------
 
