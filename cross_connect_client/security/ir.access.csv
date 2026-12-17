@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_cross_connect_server_manager,Cross Connect Server: Manager RW access,cross.connect.server,base.group_system,crud,
