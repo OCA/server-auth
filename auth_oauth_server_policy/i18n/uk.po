@@ -1,0 +1,340 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* auth_oauth_server_policy
+# Standard mail terms adapted from Odoo 17 mail/i18n/uk.po.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:10+0000\n"
+"PO-Revision-Date: 2026-12-21 13:10+0000\n"
+"Last-Translator: \n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 "
+"? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > "
+"14) ? 1 : n % 1 == 0 && (n % 10 == 0 || (n % 10 >= 5 && n % 10 <= 9) || "
+"(n % 100 >= 11 && n % 100 <= 14)) ? 2 : 3);\n"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__message_needaction
+msgid "Action Needed"
+msgstr "Необхідна дія"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__activity_ids
+msgid "Activities"
+msgstr "Дії"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Оформлення виняткової дії"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__activity_state
+msgid "Activity State"
+msgstr "Стан дії"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Значок типу дії"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__approval_state
+msgid "Approval State"
+msgstr "Стан схвалення"
+
+#. module: auth_oauth_server_policy
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.oauth_server_client_view_form
+msgid "Approve"
+msgstr "Схвалити"
+
+#. module: auth_oauth_server_policy
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.res_config_settings_view_form
+msgid ""
+"Approve CIMD clients from explicitly listed domains. Other accepted domains "
+"still require approval."
+msgstr "Автоматично схвалювати клієнтів CIMD із явно зазначених доменів. Клієнти з інших дозволених доменів усе ще потребують схвалення."
+
+#. module: auth_oauth_server_policy
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.pending_page
+msgid "Approve and continue"
+msgstr "Схвалити та продовжити"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields.selection,name:auth_oauth_server_policy.selection__oauth_server_client__approval_state__approved
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.oauth_server_client_view_search
+msgid "Approved"
+msgstr "Схвалено"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__message_attachment_count
+msgid "Attachment Count"
+msgstr "Кількість вкладень"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_res_config_settings__oauth_policy_cimd_auto_approve_domains
+msgid "CIMD Auto-approval Domains"
+msgstr "Домени автосхвалення CIMD"
+
+#. module: auth_oauth_server_policy
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.pending_page
+msgid "Client metadata:"
+msgstr "Метадані клієнта:"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,help:auth_oauth_server_policy.field_res_config_settings__oauth_policy_cimd_auto_approve_domains
+msgid ""
+"Comma-separated domains and their subdomains. Empty means no automatic "
+"approval."
+msgstr "Домени та їхні піддомени, розділені комами. Порожнє поле вимикає автоматичне схвалення."
+
+#. module: auth_oauth_server_policy
+#: model:ir.model,name:auth_oauth_server_policy.model_res_config_settings
+msgid "Config Settings"
+msgstr "Налаштування"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__message_follower_ids
+msgid "Followers"
+msgstr "Підписники"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Підписники (партнери)"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,help:auth_oauth_server_policy.field_oauth_server_client__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Значок Font Awesome, наприклад fa-tasks"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__has_message
+msgid "Has Message"
+msgstr "Є повідомлення"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__activity_exception_icon
+msgid "Icon"
+msgstr "Значок"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,help:auth_oauth_server_policy.field_oauth_server_client__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Значок для позначення виняткової дії."
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,help:auth_oauth_server_policy.field_oauth_server_client__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Якщо позначено, нові повідомлення потребують вашої уваги."
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,help:auth_oauth_server_policy.field_oauth_server_client__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Якщо позначено, деякі повідомлення мають помилку доставки."
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__message_is_follower
+msgid "Is Follower"
+msgstr "Стежить"
+
+#. module: auth_oauth_server_policy
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.res_config_settings_view_form
+msgid "Limit the number of clients waiting for administrator approval."
+msgstr "Обмежити кількість клієнтів, які очікують схвалення адміністратора."
+
+#. module: auth_oauth_server_policy
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.res_config_settings_view_form
+msgid "Limit the number of pending clients from the same address."
+msgstr "Обмежити кількість клієнтів, які очікують схвалення, з однієї адреси."
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_res_config_settings__oauth_policy_max_pending_clients
+msgid "Maximum Pending Clients"
+msgstr "Максимальна кількість клієнтів, які очікують схвалення"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_res_config_settings__oauth_policy_max_pending_per_source
+msgid "Maximum Pending Clients per Source"
+msgstr "Максимальна кількість клієнтів, які очікують схвалення, з однієї адреси"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__message_has_error
+msgid "Message Delivery error"
+msgstr "Помилка доставлення повідомлення"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__message_ids
+msgid "Messages"
+msgstr "Повідомлення"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Термін виконання моєї дії"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Термін виконання наступної дії"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__activity_summary
+msgid "Next Activity Summary"
+msgstr "Підсумок наступної дії"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__activity_type_id
+msgid "Next Activity Type"
+msgstr "Тип наступної дії"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Кількість дій"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__message_has_error_counter
+msgid "Number of errors"
+msgstr "Кількість помилок"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,help:auth_oauth_server_policy.field_oauth_server_client__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Кількість повідомлень, які потребують дії"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,help:auth_oauth_server_policy.field_oauth_server_client__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Кількість повідомлень із помилкою доставки"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model,name:auth_oauth_server_policy.model_oauth_server_authorization
+msgid "OAuth Authorization"
+msgstr "Авторизація OAuth"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model,name:auth_oauth_server_policy.model_oauth_server_client
+msgid "OAuth Client"
+msgstr "Клієнт OAuth"
+
+#. module: auth_oauth_server_policy
+#. odoo-python
+#: code:addons/auth_oauth_server_policy/models/oauth_server_client.py:0
+#, python-format
+msgid "Only an administrator can approve or reject OAuth clients."
+msgstr "Лише адміністратор може схвалювати або відхиляти клієнтів OAuth."
+
+#. module: auth_oauth_server_policy
+#. odoo-python
+#: code:addons/auth_oauth_server_policy/models/res_config_settings.py:0
+#, python-format
+msgid "Pending client limits must be positive."
+msgstr "Ліміти клієнтів, які очікують схвалення, мають бути додатними."
+
+#. module: auth_oauth_server_policy
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.pending_page
+msgid "Registered redirect URIs:"
+msgstr "Зареєстровані URI перенаправлення:"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__registration_source
+msgid "Registration Source"
+msgstr "Джерело реєстрації"
+
+#. module: auth_oauth_server_policy
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.oauth_server_client_view_form
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.pending_page
+msgid "Reject"
+msgstr "Відхилити"
+
+#. module: auth_oauth_server_policy
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.oauth_server_client_view_form
+msgid "Reject this application and revoke all its authorizations?"
+msgstr "Відхилити цей застосунок і відкликати всі його авторизації?"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields.selection,name:auth_oauth_server_policy.selection__oauth_server_client__approval_state__rejected
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.oauth_server_client_view_search
+msgid "Rejected"
+msgstr "Відхилено"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,field_description:auth_oauth_server_policy.field_oauth_server_client__activity_user_id
+msgid "Responsible User"
+msgstr "Відповідальний користувач"
+
+#. module: auth_oauth_server_policy
+#: model:mail.activity.type,name:auth_oauth_server_policy.mail_activity_type_client_approval
+msgid "Review OAuth Client"
+msgstr "Перевірити клієнта OAuth"
+
+#. module: auth_oauth_server_policy
+#. odoo-python
+#: code:addons/auth_oauth_server_policy/models/oauth_server_client.py:0
+#, python-format
+msgid "Review OAuth client"
+msgstr "Перевірити клієнта OAuth"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,help:auth_oauth_server_policy.field_oauth_server_client__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Стан на основі дій\n"
+"Протерміновано: термін виконання вже минув\n"
+"Сьогодні: дія запланована на сьогодні\n"
+"Заплановано: майбутні дії."
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,help:auth_oauth_server_policy.field_oauth_server_client__registration_source
+msgid "The address the client registered from."
+msgstr "Адреса, з якої зареєструвався клієнт."
+
+#. module: auth_oauth_server_policy
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.pending_page
+msgid ""
+"This application must be approved by an administrator before you can connect"
+" it to"
+msgstr "Адміністратор має схвалити цей застосунок, перш ніж ви зможете підключити його до ресурсу"
+
+#. module: auth_oauth_server_policy
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.pending_page
+msgid "This application registered itself: its name is not verified."
+msgstr "Цей застосунок зареєструвався самостійно: його назву не перевірено."
+
+#. module: auth_oauth_server_policy
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.pending_page
+msgid "Try again after approval"
+msgstr "Повторити спробу після схвалення"
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields,help:auth_oauth_server_policy.field_oauth_server_client__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Тип виняткової дії для запису."
+
+#. module: auth_oauth_server_policy
+#: model:ir.model.fields.selection,name:auth_oauth_server_policy.selection__oauth_server_client__approval_state__pending
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.oauth_server_client_view_search
+msgid "Waiting for approval"
+msgstr "Очікує схвалення"
+
+#. module: auth_oauth_server_policy
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.res_config_settings_view_form
+msgid "example.com, example.org"
+msgstr "example.com, example.org"
+
+#. module: auth_oauth_server_policy
+#: model_terms:ir.ui.view,arch_db:auth_oauth_server_policy.pending_page
+msgid "is not approved yet."
+msgstr "ще не схвалено."
