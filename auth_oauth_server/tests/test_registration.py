@@ -47,14 +47,33 @@ def metadata_document(**values):
 class TestRegistration(common.OAuthServerMixin, TransactionCase):
     @classmethod
     def setUpClass(cls):
+        """Prepare registration fixtures independently of optional approval policies."""
         super().setUpClass()
         cls.setup_oauth_server()
         cls.clients = cls.env["oauth.server.client"]
+
+        if "approval_state" in cls.clients._fields:
+            params = cls.env["ir.config_parameter"].sudo()
+            pending_count = cls.clients.with_context(active_test=False).search_count(
+                [("approval_state", "=", "pending")]
+            )
+            params.set_param(
+                "auth_oauth_server_policy.max_pending_clients", pending_count + 50
+            )
+            params.set_param("auth_oauth_server_policy.max_pending_per_source", 5)
+            params.set_param(
+                "auth_oauth_server_policy.cimd_auto_approve_domains", False
+            )
 
     def assertOAuthError(self, error, function, *args, **kwargs):
         with self.assertRaises(OAuthError) as raised:
             function(*args, **kwargs)
         self.assertEqual(raised.exception.error, error, raised.exception.description)
+
+    def _approve_registered_client(self, client):
+        """Approve a registered client if an installed policy requires it."""
+        if "approval_state" in client._fields and client.approval_state == "pending":
+            client.action_approve()
 
     def test_registration_off_at_installation(self):
         """Applications neither register themselves nor present metadata
@@ -104,6 +123,7 @@ class TestRegistration(common.OAuthServerMixin, TransactionCase):
         self.assertEqual(client.name, "web.example.com")
         self.assertFalse(client.client_uri)
         self.assertEqual(response["client_secret_expires_at"], 0)
+        self._approve_registered_client(client)
         self.assertEqual(
             self.env["oauth.server"]._authenticate_client(
                 response["client_id"], response["client_secret"]
@@ -202,6 +222,7 @@ class TestRegistration(common.OAuthServerMixin, TransactionCase):
             client._get_redirect_uris(),
             ["https://chatgpt.com/connector_platform_oauth_redirect"],
         )
+        self._approve_registered_client(client)
         # identified by its client_id alone, without a client assertion
         self.assertEqual(
             self.env["oauth.server"]._authenticate_client(url, None), client
@@ -295,6 +316,7 @@ class TestRegistration(common.OAuthServerMixin, TransactionCase):
             (document, "auth_oauth_server.cimd_enabled"),
         ):
             with self.subTest(key=key):
+                self._approve_registered_client(client)
                 authorization, tokens = self.tokens(client=client)
                 params.set_param(key, False)
                 self.assertOAuthError(
@@ -380,6 +402,7 @@ class TestRegistration(common.OAuthServerMixin, TransactionCase):
             {"redirect_uris": ["https://web.example.com/callback"]}
         )
         used = self.clients.search([("identifier", "=", response["client_id"])])
+        self._approve_registered_client(used)
         self.approve(client=used)
         clients = unused | used | self.client
         clients.flush_recordset()
