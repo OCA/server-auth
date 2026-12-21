@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- OAuth client admission defaults and the administrator activity type. -->
+<odoo noupdate="1">
+    <record id="param_max_pending_clients" model="ir.config_parameter">
+        <field name="key">auth_oauth_server_policy.max_pending_clients</field>
+        <field name="value">50</field>
+    </record>
+    <record id="mail_activity_type_client_approval" model="mail.activity.type">
+        <field name="name">Review OAuth Client</field>
+        <field name="res_model">oauth.server.client</field>
+        <field name="default_user_id" ref="base.user_admin" />
+        <field name="delay_count">0</field>
+    </record>
+</odoo>
