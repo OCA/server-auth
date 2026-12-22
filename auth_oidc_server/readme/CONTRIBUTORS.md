@@ -1,0 +1,2 @@
+- [Vortex Dimensión Digital](https://www.dimensionvortex.com/):
+  - Juan L. Sánchez \<<juan.sanchez@dimensionvortex.com>\>
