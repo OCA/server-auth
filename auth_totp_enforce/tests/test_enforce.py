@@ -4,13 +4,14 @@
 import base64
 import time
 
-from odoo.tests import TransactionCase, new_test_user, tagged
+from odoo.tests import new_test_user, tagged
+from odoo.tests.common import SavepointCase
 
-from odoo.addons.auth_totp.models.totp import TIMESTEP, hotp
+from odoo.addons.auth_totp.models.res_users import TIMESTEP, hotp
 
 
 @tagged("post_install", "-at_install")
-class TestEnforce(TransactionCase):
+class TestEnforce(SavepointCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -19,6 +20,23 @@ class TestEnforce(TransactionCase):
             login="totp_internal",
             password="totp_internal_pwd",
         )
+        cls.exempt_user = new_test_user(
+            cls.env,
+            login="totp_exempt",
+            password="totp_exempt_pwd",
+            groups="base.group_user,auth_totp_enforce.group_mfa_exempt",
+        )
+        cls.portal_user = new_test_user(
+            cls.env,
+            login="totp_portal",
+            password="totp_portal_pwd",
+            groups="base.group_portal",
+        )
+
+    def test_mfa_enforcement_scope(self):
+        self.assertTrue(self.internal_user._mfa_enforced())
+        self.assertFalse(self.exempt_user._mfa_enforced())
+        self.assertFalse(self.portal_user._mfa_enforced())
 
     def _valid_code(self, secret):
         key = base64.b32decode(secret.replace(" ", "").upper())

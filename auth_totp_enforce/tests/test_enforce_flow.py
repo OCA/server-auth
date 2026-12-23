@@ -6,10 +6,11 @@ import json
 import re
 import time
 
-from odoo.tests import HttpCase, get_db_name, new_test_user, tagged
+from odoo.tests import get_db_name, new_test_user, tagged
+from odoo.tests.common import HttpCase
 from odoo.tools import mute_logger
 
-from odoo.addons.auth_totp.models.totp import TIMESTEP, hotp
+from odoo.addons.auth_totp.models.res_users import TIMESTEP, hotp
 
 
 @tagged("post_install", "-at_install")
@@ -76,7 +77,7 @@ class TestEnforceFlow(HttpCase):
         response = self.url_open("/web/login/totp/setup", data=response_data)
         self.assertEqual(response.status_code, 200)
         # The secret is now stored on the user
-        self.enforced.invalidate_recordset(["totp_secret", "totp_enabled"])
+        self.enforced.invalidate_cache(fnames=["totp_secret", "totp_enabled"])
         self.assertTrue(self.enforced.totp_enabled)
         # We were redirected to standard MFA (still not logged in)
         self.assertNotIn("Set up MFA", response.text)
@@ -84,6 +85,7 @@ class TestEnforceFlow(HttpCase):
 
     def test_setup_page_redirects_when_no_partial_session(self):
         # Setup URL without a pre-authenticated session bounce back to login page
+        self.url_open("/web/login?db=%s" % get_db_name())
         response = self.url_open("/web/login/totp/setup", allow_redirects=False)
         self.assertIn(response.status_code, (302, 303))
         # Location may be absolute (http://host/web/login) or relative.

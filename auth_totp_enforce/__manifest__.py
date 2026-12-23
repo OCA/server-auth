@@ -4,12 +4,12 @@
 {
     "name": "Enforce Two-Factor Authentication",
     "summary": "Force users to set up an authenticator app before they can log in.",
-    "version": "18.0.1.0.0",
+    "version": "15.0.1.0.0",
     "author": "ForgeFlow, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/server-auth",
     "category": "Authentication",
     "license": "AGPL-3",
-    "depends": ["auth_totp"],
+    "depends": ["auth_totp", "http_routing"],
     "data": [
         "security/res_groups.xml",
         "views/templates.xml",

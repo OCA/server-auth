@@ -40,9 +40,8 @@ class Home(odoo.addons.auth_totp.controllers.home.Home):
             if user._totp_enforce_setup(secret, kwargs["totp_token"]):
                 request.session.pop(SESSION_KEY, None)
                 # Persist secret, session stays partial and delegate to standard MFA
-                request.env.flush_all()
-                user.invalidate_recordset(["totp_secret", "totp_enabled"])
-                request.session.touch()
+                user.flush()
+                user.invalidate_cache(fnames=["totp_secret", "totp_enabled"])
                 return request.redirect(
                     self._login_redirect(user.id, redirect=redirect)
                 )
@@ -57,7 +56,6 @@ class Home(odoo.addons.auth_totp.controllers.home.Home):
                 }
             )
         )
-        request.session.touch()
         return request.render(
             "auth_totp_enforce.auth_totp_setup_form",
             {
