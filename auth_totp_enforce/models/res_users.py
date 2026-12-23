@@ -35,7 +35,7 @@ class ResUsers(models.Model):
 
     def _generate_totp_setup_secret(self):
         secret = base64.b32encode(os.urandom(TOTP_SECRET_SIZE // 8)).decode()
-        return " ".join(map("".join, zip(*[iter(secret)] * 4, strict=False)))
+        return " ".join(map("".join, zip(*[iter(secret)] * 4)))
 
     def _totp_enforce_setup(self, secret, code):
         self.ensure_one()
