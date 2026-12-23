@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 mytime.click
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- Reject devices with an unlocked bootloader or an unverified system. -->
+    <record id="ir_config_parameter_require_verified_boot" model="ir.config_parameter">
+        <field name="key">auth_signup_app_attest_android.require_verified_boot</field>
+        <field name="value">True</field>
+    </record>
+</odoo>

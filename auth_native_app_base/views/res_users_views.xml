@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 mytime.click
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_users_tree" model="ir.ui.view">
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_tree" />
+        <field name="arch" type="xml">
+            <field name="role" position="after">
+                <field name="app_signup_platform" optional="hide" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_users_search" model="ir.ui.view">
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_search" />
+        <field name="arch" type="xml">
+            <filter name="filter_share" position="after">
+                <filter
+                    name="filter_app_signup"
+                    string="Signed up in an app"
+                    domain="[('app_signup_platform', '!=', False)]"
+                />
+                <filter
+                    name="group_app_signup_platform"
+                    string="App"
+                    context="{'group_by': 'app_signup_platform'}"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>

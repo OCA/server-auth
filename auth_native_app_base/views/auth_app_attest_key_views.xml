@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 mytime.click
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="auth_app_attest_key_view_list" model="ir.ui.view">
+        <field name="model">auth.app.attest.key</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false">
+                <field name="create_date" />
+                <field name="user_id" />
+                <field name="environment" />
+                <field name="key_id" />
+            </list>
+        </field>
+    </record>
+
+    <record id="auth_app_attest_key_view_search" model="ir.ui.view">
+        <field name="model">auth.app.attest.key</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id" />
+                <field name="key_id" />
+                <filter
+                    name="group_environment"
+                    string="Environment"
+                    context="{'group_by': 'environment'}"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="auth_app_attest_key_action" model="ir.actions.act_window">
+        <field name="name">App Signups</field>
+        <field name="res_model">auth.app.attest.key</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="auth_app_attest_key_menu"
+        action="auth_app_attest_key_action"
+        parent="base.menu_users"
+        sequence="90"
+        groups="base.group_system"
+    />
+</odoo>

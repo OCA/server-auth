@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 mytime.click
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="auth_app_attest_key_view_search" model="ir.ui.view">
+        <field name="model">auth.app.attest.key</field>
+        <field
+            name="inherit_id"
+            ref="auth_native_app_base.auth_app_attest_key_view_search"
+        />
+        <field name="arch" type="xml">
+            <filter name="group_environment" position="before">
+                <filter
+                    name="filter_android"
+                    string="Android"
+                    domain="[('environment', 'in', ('android_tee', 'android_strongbox', 'android_software'))]"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>
