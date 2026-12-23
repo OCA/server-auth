@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 mytime.click
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- "Sign in with Apple" with the other login options, on the login and signup
+         pages. The controller sets apple_auth_btns once a Services ID is set. -->
+    <template id="login_oauth_apple" inherit_id="web.login_oauth" name="Apple Sign-In">
+        <xpath expr="//div[hasclass('o_login_auth')]" position="before">
+            <t t-set="auth_btns" t-value="auth_btns + (apple_auth_btns or [])" />
+        </xpath>
+    </template>
+</odoo>
