@@ -106,3 +106,20 @@ class TestAuthApiKey(TransactionCase):
         self.assertEqual(
             self.env["auth.api.key"]._retrieve_uid_from_api_key("api_key"), demo_user.id
         )
+
+    def test_archived_key_stops_authenticating(self):
+        """Archiving an API key must stop it from authenticating.
+
+        The key id is cached by ``_retrieve_api_key_id``/
+        ``_retrieve_uid_from_api_key``; the cache has to be cleared when the
+        ``active`` flag changes, otherwise an archived (revoked) key keeps
+        resolving to its user.
+        """
+        self.assertEqual(
+            self.AuthApiKey._retrieve_uid_from_api_key("api_key"),
+            self.demo_user.id,
+        )
+        self.api_key_good.action_archive()
+        self.assertFalse(self.api_key_good.active)
+        with self.assertRaises(ValidationError):
+            self.AuthApiKey._retrieve_uid_from_api_key("api_key")
