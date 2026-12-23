@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_auth_app_attest_key_system,auth.app.attest.key.system,auth.app.attest.key,base.group_system,r,
