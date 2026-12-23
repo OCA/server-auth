@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Vortex Dimensión Digital
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="oidc_server_client_view_list" model="ir.ui.view">
+        <field name="name">oidc.server.client.list</field>
+        <field name="model">oidc.server.client</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="identifier" />
+                <field name="redirect_uris" />
+                <button
+                    name="action_generate_secret"
+                    type="object"
+                    string="Generate Secret"
+                    confirm="The current secret of this app, if it has one, will stop working."
+                />
+            </list>
+        </field>
+    </record>
+    <record id="oidc_server_client_action" model="ir.actions.act_window">
+        <field name="name">OpenID Connect Clients</field>
+        <field name="res_model">oidc.server.client</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem
+        id="oidc_server_client_menu"
+        parent="base.menu_users"
+        action="oidc_server_client_action"
+        sequence="100"
+    />
+</odoo>
