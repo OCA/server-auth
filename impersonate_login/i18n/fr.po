@@ -6,15 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-02-18 15:12+0000\n"
-"Last-Translator: Yann Papouin <ypa@decgroupe.com>\n"
+"PO-Revision-Date: 2026-12-24 07:21+0000\n"
+"Last-Translator: Guillaume Masson <guillaume.masson@meta-it.fr>\n"
 "Language-Team: none\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: impersonate_login
 #. odoo-javascript
@@ -79,6 +79,8 @@ msgid ""
 "If enabled, users with the 'Administration: Settings' access right cannot be "
 "impersonated."
 msgstr ""
+"Si activé, il est impossible de se connecter en tant qu'un utilisateur ayant "
+"le droit « Administration : Paramètres »."
 
 #. module: impersonate_login
 #: model:ir.actions.act_window,name:impersonate_login.impersonate_log_action
@@ -109,7 +111,7 @@ msgstr "Journaux de l'usurpation d'identité"
 #. module: impersonate_login
 #: model_terms:ir.ui.view,arch_db:impersonate_login.view_res_config_settings_impersonate
 msgid "Impersonation Login"
-msgstr ""
+msgstr "Connexion en tant qu'un autre utilisateur"
 
 #. module: impersonate_login
 #. odoo-python
@@ -149,12 +151,16 @@ msgid ""
 "Prevents impersonating users that have the 'Administration: Settings' access "
 "rights."
 msgstr ""
+"Empêche de se connecter en tant qu'un utilisateur ayant le droit « "
+"Administration : Paramètres »."
 
 #. module: impersonate_login
 #: model:ir.model.fields,field_description:impersonate_login.field_res_config_settings__restrict_impersonate_admin_settings
 #: model_terms:ir.ui.view,arch_db:impersonate_login.view_res_config_settings_impersonate
 msgid "Restrict Impersonation of 'Administration: Settings' Users"
 msgstr ""
+"Interdire de se connecter en tant qu'un utilisateur « Administration : "
+"Paramètres »"
 
 #. module: impersonate_login
 #: model:ir.model.fields,field_description:impersonate_login.field_impersonate_log__date_start
