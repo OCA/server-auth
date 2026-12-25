@@ -26,6 +26,7 @@ class ResUsers(models.Model):
         comodel_name="res.users.pass.history",
         inverse_name="user_id",
         readonly=True,
+        groups=fields.NO_ACCESS,
     )
 
     def write(self, vals):
@@ -202,7 +203,7 @@ class ResUsers(models.Model):
         """It saves password crypt history for history rules"""
         res = super()._set_encrypted_password(uid, pw)
 
-        self.env["res.users.pass.history"].create(
+        self.env["res.users.pass.history"].sudo().create(
             {
                 "user_id": uid,
                 "password_crypt": pw,
