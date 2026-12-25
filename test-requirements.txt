@@ -7,3 +7,8 @@ pysaml2==7.1.0 ; python_version <= '3.12'  # jammy, noble
 pysaml2==7.5.0 ; python_version == '3.13'  # trixie
 pysaml2==7.5.4 ; python_version >= '3.14'  # question
 #: }}}
+#: cross_connect_server {{{
+# fastapi < 0.168 (the last release for Python 3.10) imports the deprecated
+# opentelemetry._logs; the DeprecationWarning fails the Odoo log check.
+opentelemetry-api<1.46 ; python_version < '3.11'
+#: }}}
