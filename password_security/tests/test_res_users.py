@@ -3,8 +3,8 @@
 
 import time
 
-from odoo.exceptions import UserError
-from odoo.tests.common import TransactionCase
+from odoo.exceptions import AccessError, UserError
+from odoo.tests.common import TransactionCase, new_test_user
 
 
 class TestResUsers(TransactionCase):
@@ -80,6 +80,25 @@ class TestResUsers(TransactionCase):
             1,
             len(rec_id.password_history_ids),
         )
+
+    def test_password_history_access(self):
+        """The history is only used by the module itself"""
+        for group in ("base.group_user", "base.group_portal"):
+            user = new_test_user(
+                self.env, login=group, password=self.password, groups=group
+            )
+            self.assertEqual(len(user.password_history_ids), 1)
+            user_self = user.with_user(user)
+            with self.assertRaises(AccessError):
+                user_self.env["res.users.pass.history"].search([])
+            # Odoo renews outdated hashes with the rights of the user
+            crypt = user._crypt_context().hash(self.password)
+            user_self._set_encrypted_password(user.id, crypt)
+            user.invalidate_recordset()
+            self.assertEqual(len(user.password_history_ids), 2)
+        # reading all fields of a user still works
+        admin = self.env.ref("base.user_admin")
+        self.assertNotIn("password_history_ids", admin.with_user(admin).read()[0])
 
     def test_check_password_crypt(self):
         """It should raise UserError if previously used"""
