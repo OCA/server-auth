@@ -40,7 +40,7 @@
                     name="user_log_view.action_user_log"
                     type="action"
                     string="Authentication logs"
-                    icon="fa-user-secret"
+                    icon="oi_user-secret"
                 />
             </xpath>
         </field>
