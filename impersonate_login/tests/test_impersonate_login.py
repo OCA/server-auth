@@ -373,3 +373,78 @@ class TestImpersonateLogin(HttpCase):
             "You cannot impersonate users with "
             "'Administration: Settings' access rights.",
         )
+
+    def _call_kw(self, model, method, args, kwargs=None):
+        response = self.url_open(
+            f"/web/dataset/call_kw/{model}/{method}",
+            data=json.dumps(
+                {
+                    "params": {
+                        "model": model,
+                        "method": method,
+                        "args": args,
+                        "kwargs": kwargs or {},
+                    },
+                }
+            ),
+            headers={"Content-Type": "application/json"},
+        )
+        self.assertEqual(response.status_code, 200)
+        return response.json()
+
+    def test_07_attachment_without_record(self):
+        """An attachment linked to no record stays readable by its creator
+        during an impersonated session"""
+        self.authenticate(user="admin", password="admin")
+        self._impersonate_user(self.demo_user)
+
+        # Like a report rendered before composing an email: no res_model,
+        # so read access relies on the creator of the attachment.
+        data = self._call_kw(
+            "ir.attachment",
+            "create",
+            [[{"name": "report.txt", "datas": "aGVsbG8=", "res_model": False}]],
+        )
+        self.assertNotIn("error", data)
+        attachment_id = data["result"][0]
+        attachment = self.env["ir.attachment"].browse(attachment_id)
+        self.assertEqual(attachment.create_uid, self.demo_user)
+
+        data = self._call_kw("ir.attachment", "read", [[attachment_id], ["name"]])
+        self.assertNotIn("error", data)
+        self.assertEqual(data["result"][0]["name"], "report.txt")
+
+    def test_08_back_to_origin_without_access_to_impersonator(self):
+        """Going back works when the impersonated user cannot read the
+        partner of the impersonating user"""
+        admin_partner = self.admin_user.partner_id
+        self.env["ir.rule"].create(
+            {
+                "name": "Hide the admin partner from other users",
+                "model_id": self.env.ref("base.model_res_partner").id,
+                "domain_force": (
+                    f"['|', ('id', '!=', {admin_partner.id}),"
+                    " ('id', '=', user.partner_id.id)]"
+                ),
+            }
+        )
+        self.assertFalse(
+            self.env["res.partner"]
+            .with_user(self.demo_user)
+            .search([("id", "=", admin_partner.id)])
+        )
+
+        self.authenticate(user="admin", password="admin")
+        self._impersonate_user(self.demo_user)
+        data = self._get_session_info()
+        self.assertEqual(data["result"]["uid"], self.demo_user.id)
+
+        data = self._impersonate_user(self.admin_user)
+        self.assertNotIn("error", data)
+        self.assertEqual(data["result"]["tag"], "reload")
+
+        data = self._get_session_info()
+        self.assertEqual(data["result"]["uid"], self.admin_user.id)
+        self.assertFalse(data["result"]["impersonate_from_uid"])
+        log = self.env["impersonate.log"].search([], order="id desc", limit=1)
+        self.assertTrue(log.date_end)
