@@ -1,17 +1,19 @@
 # Copyright 2021 ACSONE SA/NV <https://acsone.eu>
 # License: AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
 
+import base64
 import contextlib
+import hashlib
 import json
 import logging
+import time
 from urllib.parse import parse_qs, urlparse
 
+import jwt
 import responses
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
-from jose import jwt
-from jose.exceptions import JWTError
-from jose.utils import long_to_base64
+from jwt.algorithms import RSAAlgorithm
 
 import odoo
 from odoo.exceptions import AccessDenied
@@ -36,12 +38,8 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        (
-            cls.rsa_key_pem,
-            cls.rsa_key_public_pem,
-            cls.rsa_key_public_jwk,
-        ) = cls._generate_key()
-        _, cls.second_key_public_pem, _ = cls._generate_key()
+        cls.rsa_key_pem, cls.rsa_key_public_jwk = cls._generate_key()
+        _, cls.second_key_public_jwk = cls._generate_key()
 
     @staticmethod
     def _generate_key():
@@ -54,19 +52,14 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
             serialization.PrivateFormat.TraditionalOpenSSL,
             serialization.NoEncryption(),
         ).decode("utf8")
-        rsa_key_public = rsa_key.public_key()
-        rsa_key_public_pem = rsa_key_public.public_bytes(
-            serialization.Encoding.PEM,
-            serialization.PublicFormat.SubjectPublicKeyInfo,
-        ).decode("utf8")
-        jwk = {
-            # https://datatracker.ietf.org/doc/html/rfc7518#section-6.1
-            "kty": "RSA",
-            "use": "sig",
-            "n": long_to_base64(rsa_key_public.public_numbers().n).decode("utf-8"),
-            "e": long_to_base64(rsa_key_public.public_numbers().e).decode("utf-8"),
-        }
-        return rsa_key_pem, rsa_key_public_pem, jwk
+        # https://datatracker.ietf.org/doc/html/rfc7518#section-6.3
+        jwk = RSAAlgorithm.to_jwk(rsa_key.public_key(), as_dict=True)
+        jwk["use"] = "sig"
+        return rsa_key_pem, jwk
+
+    @staticmethod
+    def _with_kid(jwk, kid):
+        return dict(jwk, kid=kid)
 
     def setUp(self):
         super().setUp()
@@ -118,7 +111,13 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
         return user
 
     def _prepare_login_test_responses(
-        self, access_token="42", id_token_body=None, id_token_headers=None, keys=None
+        self,
+        access_token="42",
+        id_token_body=None,
+        id_token_headers=None,
+        keys=None,
+        algorithm="RS256",
+        signing_key=None,
     ):
         if id_token_body is None:
             id_token_body = {}
@@ -131,17 +130,17 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
                 "access_token": access_token,
                 "id_token": jwt.encode(
                     id_token_body,
-                    self.rsa_key_pem,
-                    algorithm="RS256",
+                    signing_key or self.rsa_key_pem,
+                    algorithm=algorithm,
                     headers=id_token_headers,
                 ),
             },
         )
         if keys is None:
             if "kid" in id_token_headers:
-                keys = [{"kid": "the_key_id", "keys": [self.rsa_key_public_pem]}]
+                keys = [self._with_kid(self.rsa_key_public_jwk, "the_key_id")]
             else:
-                keys = [{"keys": [self.rsa_key_public_pem]}]
+                keys = [self.rsa_key_public_jwk]
         responses.add(
             responses.GET,
             "http://localhost:8080/auth/realms/master/protocol/openid-connect/certs",
@@ -212,14 +211,14 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
             id_token_headers={},
             access_token="6*7",
             keys=[
-                {"kid": "other_key_id", "keys": [self.second_key_public_pem]},
-                {"kid": "the_key_id", "keys": [self.rsa_key_public_pem]},
+                self._with_kid(self.second_key_public_jwk, "other_key_id"),
+                self._with_kid(self.rsa_key_public_jwk, "the_key_id"),
             ],
         )
 
-        with self.assertRaises(
-            JWTError,
-            msg="OpenID Connect requires kid to be set if there is"
+        with self.assertRaisesRegex(
+            jwt.InvalidTokenError,
+            "OpenID Connect requires kid to be set if there is"
             " more than one key in the JWKS",
         ):
             with MockRequest(self.env):
@@ -236,10 +235,10 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
             id_token_body={"user_id": user.login},
             id_token_headers={},
             access_token="168/4",
-            keys=[{"kid": "other_key_id", "keys": [self.second_key_public_pem]}],
+            keys=[self._with_kid(self.second_key_public_jwk, "other_key_id")],
         )
 
-        with self.assertRaises(JWTError):
+        with self.assertRaises(jwt.InvalidSignatureError):
             with MockRequest(self.env):
                 self.env["res.users"].auth_oauth(
                     self.provider_rec.id,
@@ -280,8 +279,8 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
             id_token_body={"user_id": user.login},
             access_token="2*3*7",
             keys=[
-                {"kid": "other_key_id", "keys": [self.second_key_public_pem]},
-                {"kid": "the_key_id", "keys": [self.rsa_key_public_pem]},
+                self._with_kid(self.second_key_public_jwk, "other_key_id"),
+                self._with_kid(self.rsa_key_public_jwk, "the_key_id"),
             ],
         )
 
@@ -301,8 +300,8 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
             id_token_body={"user_id": user.login},
             access_token="84/2",
             keys=[
-                {"kid": "the_key_id", "keys": [self.second_key_public_pem]},
-                {"kid": "the_key_id", "keys": [self.rsa_key_public_pem]},
+                self._with_kid(self.second_key_public_jwk, "the_key_id"),
+                self._with_kid(self.rsa_key_public_jwk, "the_key_id"),
             ],
         )
 
@@ -318,10 +317,9 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
     def test_login_with_jwk_format(self):
         """Test that login works with proper jwks format"""
         user = self._prepare_login_test_user()
-        self.rsa_key_public_jwk["kid"] = "the_key_id"
         self._prepare_login_test_responses(
             id_token_body={"user_id": user.login},
-            keys=[self.rsa_key_public_jwk],
+            keys=[self._with_kid(self.rsa_key_public_jwk, "the_key_id")],
             access_token="122/3",
         )
 
@@ -332,3 +330,101 @@ class TestAuthOIDCAuthorizationCodeFlow(common.HttpCase):
             )
         self.assertEqual(token, "122/3")
         self.assertEqual(login, user.login)
+
+    def _login(self):
+        with MockRequest(self.env):
+            return self.env["res.users"].auth_oauth(
+                self.provider_rec.id,
+                {"state": json.dumps({})},
+            )
+
+    @staticmethod
+    def _at_hash(access_token):
+        digest = hashlib.sha256(access_token.encode()).digest()
+        return base64.urlsafe_b64encode(digest[:16]).rstrip(b"=").decode()
+
+    @responses.activate
+    def test_login_with_at_hash(self):
+        """Test that login works when the at_hash claim matches the access token"""
+        user = self._prepare_login_test_user()
+        self._prepare_login_test_responses(
+            id_token_body={"user_id": user.login, "at_hash": self._at_hash("42")},
+        )
+        db, login, token = self._login()
+        self.assertEqual(login, user.login)
+
+    @responses.activate
+    def test_login_with_wrong_at_hash(self):
+        """Test that login fails when the at_hash claim does not match"""
+        user = self._prepare_login_test_user()
+        self._prepare_login_test_responses(
+            id_token_body={"user_id": user.login, "at_hash": self._at_hash("43")},
+        )
+        with self.assertRaisesRegex(
+            jwt.InvalidTokenError, "at_hash claim does not match access_token"
+        ):
+            self._login()
+
+    @responses.activate
+    def test_login_with_audience(self):
+        """Test that login works when the aud claim contains the client id"""
+        user = self._prepare_login_test_user()
+        self._prepare_login_test_responses(
+            id_token_body={"user_id": user.login, "aud": ["other", "auth_oidc-test"]},
+        )
+        db, login, token = self._login()
+        self.assertEqual(login, user.login)
+
+    @responses.activate
+    def test_login_with_wrong_audience(self):
+        """Test that login fails when the aud claim is for another client"""
+        user = self._prepare_login_test_user()
+        self._prepare_login_test_responses(
+            id_token_body={"user_id": user.login, "aud": "other"},
+        )
+        with self.assertRaises(jwt.InvalidAudienceError):
+            self._login()
+
+    @responses.activate
+    def test_login_expired(self):
+        """Test that login fails when the ID Token has expired"""
+        user = self._prepare_login_test_user()
+        self._prepare_login_test_responses(
+            id_token_body={"user_id": user.login, "exp": int(time.time()) - 60},
+        )
+        with self.assertRaises(jwt.ExpiredSignatureError):
+            self._login()
+
+    @responses.activate
+    def test_login_issued_in_the_future(self):
+        """Test that a small clock difference with the provider is accepted"""
+        user = self._prepare_login_test_user()
+        self._prepare_login_test_responses(
+            id_token_body={"user_id": user.login, "iat": int(time.time()) + 60},
+        )
+        db, login, token = self._login()
+        self.assertEqual(login, user.login)
+
+    @responses.activate
+    def test_login_with_invalid_iat(self):
+        """Test that login fails when the iat claim is not a number"""
+        user = self._prepare_login_test_user()
+        self._prepare_login_test_responses(
+            id_token_body={"user_id": user.login, "iat": "yesterday"},
+        )
+        with self.assertRaises(jwt.InvalidIssuedAtError):
+            self._login()
+
+    @responses.activate
+    def test_login_with_unsupported_algorithm(self):
+        """Test that login fails when the ID Token is not signed with RS256"""
+        user = self._prepare_login_test_user()
+        self._prepare_login_test_responses(
+            id_token_body={"user_id": user.login},
+            algorithm="HS256",
+            signing_key="a" * 32,
+        )
+        with self.assertRaisesRegex(
+            jwt.InvalidAlgorithmError, "The specified alg value is not allowed"
+        ):
+            self._login()
