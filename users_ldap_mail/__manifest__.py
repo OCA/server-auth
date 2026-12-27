@@ -6,7 +6,7 @@
     "name": "LDAP mapping for user name and e-mail",
     "version": "18.0.1.0.0",
     "depends": ["auth_ldap"],
-    "author": "Daniel Reis," "Odoo Community Association (OCA)",
+    "author": "Daniel Reis,Odoo Community Association (OCA)",
     "maintainers": ["joao-p-marques"],
     "website": "https://github.com/OCA/server-auth",
     "license": "AGPL-3",
