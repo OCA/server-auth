@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_oidc_server_client,access_oidc_server_client,model_oidc_server_client,base.group_system,1,1,1,1
+access_oidc_server_code,access_oidc_server_code,model_oidc_server_code,base.group_system,0,0,0,0
