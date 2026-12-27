@@ -31,7 +31,7 @@ class Users(models.Model):
             )
             if config_restrict:
                 admin_settings_group = self.env.ref("base.group_system")
-                if admin_settings_group in self.group_ids:
+                if admin_settings_group in self.all_group_ids:
                     raise UserError(
                         self.env._(
                             "You cannot impersonate users with"
