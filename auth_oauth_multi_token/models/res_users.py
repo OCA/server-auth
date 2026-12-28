@@ -35,29 +35,31 @@ class ResUsers(models.Model):
         return self.env["auth.oauth.multi.token"]
 
     @api.model
-    def _generate_signup_values(self, provider, validation, params):
-        """Because access_token was replaced in
-        _auth_oauth_signin we need to replace it here."""
-        res = super()._generate_signup_values(provider, validation, params)
-        res["oauth_access_token"] = params["access_token_multi"]
-        return res
-
-    @api.model
     def _auth_oauth_signin(self, provider, validation, params):
         """Override to handle sign-in with multi token."""
         params["access_token_multi"] = params["access_token"]
 
         # Lookup for user by oauth uid and provider
         oauth_uid = validation["user_id"]
-        user = self.search(
-            [("oauth_uid", "=", oauth_uid), ("oauth_provider_id", "=", provider)]
-        )
+        domain = [("oauth_uid", "=", oauth_uid), ("oauth_provider_id", "=", provider)]
+        user = self.search(domain)
 
-        # Because access_token is automatically written to the user, we need to replace
-        # this by the existing oauth_access_token which acts as oauth_master_uuid
-        params["access_token"] = user.oauth_access_token
+        # Because access_token is automatically written to the user (or used as its
+        # oauth_access_token on signup), we need to replace it by the
+        # oauth_access_token which acts as oauth_master_uuid: the existing one, or a
+        # fresh one for a user created or linked during super(). The provider token
+        # must not become the master uuid, which core accepts as a credential on its
+        # own and which would outlive the pruning of its multi token.
+        if user:
+            params["access_token"] = user.oauth_access_token
+        else:
+            params["access_token"] = self._generate_oauth_master_uuid()
         res = super()._auth_oauth_signin(provider, validation, params)
 
+        if not user:
+            # the user may have been created (signup) or linked to this oauth uid
+            # by another module during super()
+            user = self.search(domain)
         if not user:
             raise exceptions.AccessDenied()
         user.ensure_one()
