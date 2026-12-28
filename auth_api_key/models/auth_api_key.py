@@ -102,6 +102,6 @@ class AuthApiKey(models.Model):
 
     def write(self, vals):
         super().write(vals)
-        if "key" in vals or "user_id" in vals:
+        if "key" in vals or "user_id" in vals or "active" in vals:
             self._clear_key_cache()
         return True
