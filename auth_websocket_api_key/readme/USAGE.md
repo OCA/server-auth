@@ -1,3 +1,13 @@
+For direct WebSocket connections, a client can pass
+`Authorization: Bearer WEBSOCKET_API_KEY` in the opening HTTP request.
+Use an anonymous database session if database selection is required.
+The key is validated against the WebSocket scope without setting the
+session user.
+
+For hosting proxies that do not forward the Authorization header to
+notification polling requests, the following session exchange remains
+available.
+
 On a server with multiple databases, select the database first by requesting
 `/web/login?db=DATABASE`. Keep the resulting session cookie.
 

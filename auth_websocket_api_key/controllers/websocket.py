@@ -44,8 +44,18 @@ class WebsocketAPIKeyController(WebsocketController):
 
     def _authenticate_websocket_session(self):
         session = request.session
-        if not session.uid and SESSION_KEY in session:
-            uid = request.env["res.users.apikeys"]._websocket_session_user(session)
+        if session.uid:
+            return
+        keys = request.env["res.users.apikeys"]
+        try:
+            uid = keys._websocket_header_user(request.httprequest.headers)
+        except AccessDenied as exc:
+            raise SessionExpiredException() from exc
+        if uid:
+            request.update_env(user=uid, su=False)
+            request._websocket_header_uid = uid
+        elif SESSION_KEY in session:
+            uid = keys._websocket_session_user(session)
             if not uid:
                 raise SessionExpiredException()
             request.update_env(user=uid, su=False)

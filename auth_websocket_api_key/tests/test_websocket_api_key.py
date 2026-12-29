@@ -120,6 +120,7 @@ class TestWebsocketApiKey(TransactionCase):
     def test_native_websocket_authentication(self):
         ws = SimpleNamespace(
             session=self._session(),
+            httprequest=SimpleNamespace(headers={}),
             env=self.env,
             update_env=Mock(),
         )
@@ -131,6 +132,37 @@ class TestWebsocketApiKey(TransactionCase):
             ws.session[SESSION_KEY] = -1
             with self.assertRaises(SessionExpiredException):
                 self.env["ir.websocket"]._authenticate()
+
+    def test_header_authentication_without_scoped_cookie(self):
+        ws = SimpleNamespace(
+            session=Session({"uid": None, "db": self.env.cr.dbname}, "test-session"),
+            httprequest=SimpleNamespace(
+                headers={"Authorization": f"Bearer {self.key}"}
+            ),
+            env=self.env,
+            update_env=Mock(),
+        )
+        with patch(
+            "odoo.addons.auth_websocket_api_key.models.ir_websocket.wsrequest", ws
+        ):
+            self.env["ir.websocket"]._authenticate()
+            ws.update_env.assert_called_once_with(user=self.user.id, su=False)
+            self.assertEqual(ws._websocket_header_uid, self.user.id)
+            self.assertFalse(ws.session.uid)
+            self.assertNotIn(SESSION_KEY, ws.session)
+            ws.httprequest.headers["Authorization"] = f"Bearer {self.rpc_key}"
+            with self.assertRaises(SessionExpiredException):
+                self.env["ir.websocket"]._authenticate()
+
+    def test_header_uses_native_scope_and_rechecks_revocation(self):
+        headers = {"Authorization": f"Bearer {self.key}"}
+        self.assertEqual(self.keys._websocket_header_user(headers), self.user.id)
+        for token in (self.rpc_key, "invalid", ""):
+            with self.assertRaises(AccessDenied):
+                self.keys._websocket_header_user({"Authorization": f"Bearer {token}"})
+        self.keys.browse(self.key_id).unlink()
+        with self.assertRaises(AccessDenied):
+            self.keys._websocket_header_user(headers)
 
 
 @tagged("post_install", "-at_install")
@@ -147,9 +179,10 @@ class TestWebsocketApiKeyHttp(HttpCase):
         cls.env.flush_all()
         cls.key_id = keys._websocket_key_id(cls.key)
 
-    def _jsonrpc(self, path, params=None):
+    def _jsonrpc(self, path, params=None, headers=None):
         response = self.url_open(
             path,
+            headers=headers,
             json={
                 "jsonrpc": "2.0",
                 "method": "call",
@@ -241,3 +274,49 @@ class TestWebsocketApiKeyHttp(HttpCase):
         self.authenticate(self.user.login, self.user.login)
         _response, data = self._jsonrpc("/web/session/get_session_info")
         self.assertEqual(data["result"]["uid"], self.user.id)
+
+    def test_header_poll_and_no_http_session(self):
+        self.authenticate(None, None)
+        headers = {"Authorization": f"Bearer {self.key}"}
+        last = self.env["bus.bus"].sudo()._bus_last_id()
+        own, other = (
+            self.env["bus.bus"]
+            .sudo()
+            .create(
+                [
+                    {
+                        "channel": json_dump(
+                            (self.env.cr.dbname, "res.users", user.id)
+                        ),
+                        "message": json_dump(
+                            {
+                                "type": "websocket_api_key_header_test",
+                                "payload": user.id,
+                            }
+                        ),
+                    }
+                    for user in (self.user, self.other_user)
+                ]
+            )
+        )
+        response, data = self._jsonrpc(
+            "/websocket/peek_notifications",
+            {"channels": [], "last": last, "is_first_poll": True},
+            headers=headers,
+        )
+        ids = {item["id"] for item in data["result"]["notifications"]}
+        self.assertIn(own.id, ids)
+        self.assertNotIn(other.id, ids)
+        self.session = response.session
+        self.assertFalse(self.session.uid)
+        self.assertNotIn(SESSION_KEY, self.session)
+        _response, data = self._jsonrpc(
+            "/web/session/get_session_info", headers=headers
+        )
+        self.assertIn("error", data)
+        _response, data = self._jsonrpc(
+            "/websocket/peek_notifications",
+            {"channels": [], "last": 0, "is_first_poll": True},
+            headers={"Authorization": f"Bearer {self.rpc_key}"},
+        )
+        self.assertIn("error", data)

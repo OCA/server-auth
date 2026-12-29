@@ -34,9 +34,9 @@ WebSocket API Keys
 
 Adds a WebSocket scope to Odoo's native API keys for internal users.
 
-A key can be exchanged for a scoped session cookie that authenticates
-WebSocket subscriptions without granting access to ordinary
-authenticated HTTP or RPC endpoints.
+A key can authenticate WebSocket subscriptions directly via a bearer
+header or via a scoped session cookie without granting access to
+ordinary authenticated HTTP or RPC endpoints.
 
 **Table of contents**
 
@@ -58,6 +58,16 @@ to create a non-expiring API key.
 
 Usage
 =====
+
+For direct WebSocket connections, a client can pass
+``Authorization: Bearer WEBSOCKET_API_KEY`` in the opening HTTP request.
+Use an anonymous database session if database selection is required. The
+key is validated against the WebSocket scope without setting the session
+user.
+
+For hosting proxies that do not forward the Authorization header to
+notification polling requests, the following session exchange remains
+available.
 
 On a server with multiple databases, select the database first by
 requesting ``/web/login?db=DATABASE``. Keep the resulting session
