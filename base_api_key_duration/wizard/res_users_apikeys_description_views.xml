@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="form_res_users_key_description_duration" model="ir.ui.view">
+        <field name="name">res.users.apikeys.description.duration.form</field>
+        <field name="model">res.users.apikeys.description</field>
+        <field name="inherit_id" ref="base.form_res_users_key_description" />
+        <field name="arch" type="xml">
+            <field name="duration" position="after">
+                <field name="custom_expiration_date" invisible="duration != '-1'" />
+            </field>
+        </field>
+    </record>
+</odoo>
