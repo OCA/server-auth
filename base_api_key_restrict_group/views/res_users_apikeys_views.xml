@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_unauthorized_apikeys" model="ir.actions.server">
+        <field name="name">Unauthorized API Keys</field>
+        <field name="model_id" ref="base.model_res_users_apikeys" />
+        <field name="group_ids" eval="[Command.link(ref('base.group_system'))]" />
+        <field name="state">code</field>
+        <field name="code">action = model._action_unauthorized_keys()</field>
+    </record>
+    <record id="view_apikeys" model="ir.ui.view">
+        <field name="model">res.users.apikeys</field>
+        <field name="inherit_id" ref="base.view_apikeys" />
+        <field name="arch" type="xml">
+            <field name="user_id" position="before">
+                <header>
+                    <button
+                        name="%(action_unauthorized_apikeys)d"
+                        type="action"
+                        string="Unauthorized Keys"
+                        display="always"
+                    />
+                    <button
+                        name="remove"
+                        type="object"
+                        string="Revoke"
+                        confirm="The integrations that use these keys will stop working. Do you want to revoke them?"
+                    />
+                </header>
+            </field>
+        </field>
+    </record>
+</odoo>

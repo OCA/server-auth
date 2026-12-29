@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_users_form" model="ir.ui.view">
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form" />
+        <field name="arch" type="xml">
+            <!-- Container of the buttons for regular and read-only keys -->
+            <xpath expr="//button[@name='api_key_wizard']/.." position="attributes">
+                <attribute
+                    name="groups"
+                >base.group_system,base_api_key_restrict_group.group_api_key_generate</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_users_form_simple_modif" model="ir.ui.view">
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif" />
+        <field name="arch" type="xml">
+            <!-- Container of the buttons for regular and read-only keys -->
+            <xpath expr="//button[@name='api_key_wizard']/.." position="attributes">
+                <attribute
+                    name="groups"
+                >base.group_system,base_api_key_restrict_group.group_api_key_generate</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
