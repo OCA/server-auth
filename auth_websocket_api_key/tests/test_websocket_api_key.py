@@ -78,8 +78,13 @@ class TestWebsocketApiKey(TransactionCase):
                 .with_user(self.user)
                 ._build_bus_channel_list([])
             )
-        self.assertIn(self.user, channels)
-        self.assertIn(self.user.partner_id, channels)
+        for record in (self.user, self.user.partner_id):
+            matching = [
+                channel
+                for channel in channels
+                if getattr(channel, "_name", None) == record._name
+            ]
+            self.assertIn(record, matching)
 
     def test_native_header_authentication(self):
         ws = SimpleNamespace(
