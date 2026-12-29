@@ -1,37 +1,28 @@
-For direct WebSocket connections, a client can pass
-`Authorization: Bearer WEBSOCKET_API_KEY` in the opening HTTP request.
-Use an anonymous database session if database selection is required.
-The key is validated against the WebSocket scope without setting the
-session user.
-
-For hosting proxies that do not forward the Authorization header to
-notification polling requests, the following session exchange remains
-available.
-
 On a server with multiple databases, select the database first by requesting
-`/web/login?db=DATABASE`. Keep the resulting session cookie.
+`/web/login?db=DATABASE`. Keep the anonymous session cookie.
 
-Send a JSON-RPC POST request to `/websocket/authenticate?db=DATABASE`
-with the following parameters:
+Send `Authorization: Bearer WEBSOCKET_API_KEY` in the opening HTTP request
+to `/websocket`. The key is also accepted by the WebSocket notification
+polling and closure endpoints.
+
+A client that persists the notification cursor can obtain the current bus ID
+before opening the socket by sending a JSON-RPC POST to
+`/websocket/peek_notifications` with the same Authorization header:
 
 ```json
 {
   "jsonrpc": "2.0",
   "method": "call",
-  "params": {
-    "db": "DATABASE",
-    "key": "WEBSOCKET_API_KEY"
-  },
+  "params": {"channels": [], "last": null, "is_first_poll": true},
   "id": 1
 }
 ```
 
-The response contains `authenticated: true` and `bus_info` with the current
-bus notification ID. Use the returned session cookie for the WebSocket
-connection and the bus notification ID for the initial subscription.
+For an authenticated WebSocket key the response includes `last_id`.
+Use it as the initial cursor if no saved cursor exists.
 
-The scoped cookie does not authenticate ordinary HTTP or RPC routes.
-An ordinary RPC API key cannot be exchanged for this cookie.
+The session remains anonymous on ordinary HTTP or RPC routes. An ordinary
+RPC key does not authenticate WebSocket subscriptions.
 
-Revoke the WebSocket key from the user's Security preferences. Treat the
-session cookie as a credential and do not share or log it.
+Revoke the key from the user's Security preferences and disconnect the client.
+Do not share or log the key.
