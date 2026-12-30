@@ -66,6 +66,24 @@
                             <field name="password_special" />
                         </span>
                     </setting>
+                    <setting
+                        id="password_common"
+                        help="Reject common passwords such as admin or P@ssw0rd, and their variants."
+                    >
+                        <field name="password_common" />
+
+                        <span class="mt8" invisible="not password_common">
+                            Additional common passwords
+                            <br />
+                            <field name="password_common_extra" />
+                        </span>
+                    </setting>
+                    <setting
+                        id="password_contextual"
+                        help="Reject passwords based on the user's login, email, name, phone number or company name, or on the database name."
+                    >
+                        <field name="password_contextual" />
+                    </setting>
                 </block>
             </xpath>
 
