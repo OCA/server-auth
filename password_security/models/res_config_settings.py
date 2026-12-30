@@ -1,6 +1,8 @@
 # Copyright 2018 Modoolar <info@modoolar.com>
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html).
-from odoo import fields, models
+from odoo import api, fields, models
+
+COMMON_EXTRA_PARAM = "password_security.common_extra"
 
 
 class ResConfigSettings(models.TransientModel):
@@ -62,3 +64,45 @@ class ResConfigSettings(models.TransientModel):
         config_parameter="password_security.special",
         help="Require number of unique special characters",
     )
+    # Opt-in checks: OFF by default, on fresh installs and on upgrades alike.
+    # Unchecking a box deletes the parameter, so OFF has a single
+    # representation: no parameter.
+    password_common = fields.Boolean(
+        string="Reject common passwords",
+        default=False,
+        config_parameter="password_security.common",
+        help="Reject common passwords such as admin or P@ssw0rd, and their "
+        "variants (case, years, trailing symbols, leetspeak)",
+    )
+    password_common_extra = fields.Text(
+        string="Additional common passwords",
+        help="One entry per line, rejected with their variants like the "
+        "built-in ones, e.g. the project's default passwords. Entries shorter "
+        "than the password_security.min_token_length system parameter "
+        "(4 characters by default) are ignored. Stored in plain text in the system "
+        "parameters.",
+    )
+    password_contextual = fields.Boolean(
+        string="Reject passwords containing user or company information",
+        default=False,
+        config_parameter="password_security.contextual",
+        help="Reject passwords based on the user's login, email, name, phone "
+        "number or company name, or on the database name",
+    )
+
+    @api.model
+    def get_values(self):
+        res = super().get_values()
+        res["password_common_extra"] = (
+            self.env["ir.config_parameter"].sudo().get_param(COMMON_EXTRA_PARAM, "")
+        )
+        return res
+
+    def set_values(self):
+        res = super().set_values()
+        # ``config_parameter`` does not support Text fields. An empty value
+        # deletes the parameter, like the Boolean fields.
+        self.env["ir.config_parameter"].sudo().set_param(
+            COMMON_EXTRA_PARAM, (self.password_common_extra or "").strip() or False
+        )
+        return res
